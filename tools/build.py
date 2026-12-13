@@ -130,49 +130,6 @@ def _rv_steps(steps: list[tuple[str, str]]) -> str:
     return '<ol class="rv-steps">' + "".join(f'<li style="--i:{i}"><b>{esc(a)}</b><span>{esc(c)}</span></li>' for i, (a, c) in enumerate(steps)) + "</ol>"
 
 
-def reno_sketch(query: str, title: str, url: str = "yourbusiness.co.za") -> str:
-    """Website pages: a tired old site is renovated into a clean new one, then an
-    enquiry comes in. Renovo's name is the idea (renovo: I renew). Pure CSS, one
-    12s loop, pause button, still frame of the new site for reduced motion."""
-    head = title.split(" · ")[0]
-    extra = title.split(" · ")[1] if " · " in title else "Call today"
-    old = (f'<div class="rv-old" aria-hidden="true"><div class="rv-old-bar">Welcome to our website</div>'
-           f'<div class="rv-old-body"><div class="rv-old-img">✕</div><div><b>{esc(head)}</b><i></i><i></i><i></i><u>Click here for more info</u></div></div>'
-           f'<div class="rv-old-foot">Last updated 2014 · Page under construction</div></div>')
-    new = (f'<div class="rv-new" aria-hidden="true"><div class="rv-nav"><span class="rv-logo"></span><i></i><i></i><span class="rv-pill">Call now</span></div>'
-           f'<div class="rv-hero"><b>{esc(head)}</b><span>{esc(extra)}</span><div class="rv-btns"><span class="rv-call">{PHONE_SVG}Call now</span><span class="rv-wa">WhatsApp</span></div></div>'
-           f'<div class="rv-cards"><i></i><i></i><i></i></div><div class="rv-text"><i></i><i></i><i></i></div></div>')
-    steps = [("Before", "Your old site, or none at all"), ("1–3 days", "I rebuild it and write the words"), ("After", "Customers find you and call")]
-    return f'''<div class="rv rv-reno" data-rv>
-<div class="rv-stage" role="img" aria-label="Animation: an old, dated website is swept away and replaced by a clean new one, and then a new enquiry comes in.">
- <div class="rv-browser"><div class="rv-chrome"><i></i><i></i><i></i><span>{esc(url)}</span></div>
-  <div class="rv-view">{old}{new}<span class="rv-sweep"></span></div></div>
- <div class="rv-toast"><span class="rv-av">{PHONE_SVG}</span><span><b>New enquiry</b><small>From your website</small></span></div>
-</div>
-<div class="rv-foot">{_rv_steps(steps)}{PAUSE_BTN}</div>
-</div>'''
-
-
-def growth_sketch(query: str, title: str, url: str = "yourbusiness.co.za") -> str:
-    """SEO pages: visits from Google climbing month by month as pages are added.
-    An illustration, labelled as one: no numbers on it."""
-    head = title.split(" · ")[0]
-    marks = [(14, 88, "Site fixes"), (38, 72, f"New page: {head}"), (62, 50, "Google profile updated"), (86, 26, "Another new page")]
-    dots = "".join(f'<li class="gr-mark" style="--x:{x}%;--y:{y}%;--i:{i}"><span>{esc(t)}</span></li>' for i, (x, y, t) in enumerate(marks))
-    months = "".join(f"<span>Month {m}</span>" for m in (1, 2, 3, 4, 5, 6))
-    steps = [("Month 1", "Fixes and a plan"), ("Every month", "New pages and profile updates"), ("Over time", "More people find you")]
-    return f'''<div class="rv rv-grow" data-rv>
-<div class="rv-stage" role="img" aria-label="Illustration: visits from Google rising month by month as new pages, fixes and Google Business Profile updates are added. Not real data.">
- <div class="gr-card"><div class="gr-head"><b>Visits from Google</b><span>{esc(query)}</span><em>Illustration</em></div>
-  <div class="gr-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="gr-area" d="M0 92 C2.3 91.3 7.7 91.3 14 88 C20.3 84.7 30 78.3 38 72 C46 65.7 54 57.7 62 50 C70 42.3 79.7 31.7 86 26 C92.3 20.3 97.7 17.7 100 16 L100 100 L0 100Z"/><path class="gr-line" pathLength="1" d="M0 92 C2.3 91.3 7.7 91.3 14 88 C20.3 84.7 30 78.3 38 72 C46 65.7 54 57.7 62 50 C70 42.3 79.7 31.7 86 26 C92.3 20.3 97.7 17.7 100 16"/></svg>
-   <ol class="gr-marks">{dots}</ol></div>
-  <div class="gr-months" aria-hidden="true">{months}</div></div>
- <div class="rv-toast"><span class="rv-av">{PHONE_SVG}</span><span><b>New enquiry</b><small>From Google</small></span></div>
-</div>
-<div class="rv-foot">{_rv_steps(steps)}{PAUSE_BTN}</div>
-</div>'''
-
-
 def compare_block(h2: str = "The usual way, and the Renovo way") -> str:
     rows = [("Time to launch", "Often weeks or months", "Usually 1–3 days"),
             ("Who writes the words", "Often you", "I do"),
@@ -197,6 +154,57 @@ def _visit(w: dict, label: str = "Visit the site") -> str:
     if not w.get("url"):
         return ""
     return f'<a class="visit" href="{esc(w["url"])}" target="_blank" rel="noopener">{label} {ICON_EXT}<span class="sr"> ({esc(w["name"])}, opens in a new tab)</span></a>'
+
+
+def search_sketch(query: str, title: str, url: str = "yourbusiness.co.za") -> str:
+    """Hero animation, Renovo's own story: day 1 you message me, day 2 I build it,
+    day 3 it's live, then the phone rings. Pure CSS, one 14s loop, pause button,
+    still frame for reduced motion."""
+    head = title.split(" · ")[0]
+    extra = title.split(" · ")[1] if " · " in title else "Call today"
+    phone_icon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
+    steps = [("Day 1", "You tell me what you do"), ("Day 2", "I build it and write the words"), ("Day 3", "Your new site goes live"), ("After that", "Customers find you and call")]
+    steps_html = "".join(f'<li style="--i:{i}"><span class="jr-n">{i + 1}</span><span><b>{esc(a)}</b><small>{esc(c)}</small></span></li>' for i, (a, c) in enumerate(steps))
+    site = (f'<div class="jr-addr">{esc(url)}</div><div class="jr-hero jr-b" style="--d:1"><b>{esc(head)}</b><span>{esc(extra)}</span></div>'
+            f'<div class="jr-btns jr-b" style="--d:2"><span class="jr-call">{phone_icon}Call now</span><span class="jr-wa">WhatsApp</span></div>'
+            f'<div class="jr-ghost jr-b" style="--d:3"><i></i><i></i></div><div class="jr-tiles jr-b" style="--d:4"><i></i><i></i><i></i></div>')
+    return f'''<div class="journey" data-journey>
+<div class="jr-stage" role="img" aria-label="Animation: on day 1 a business owner sends Matthew a message, on day 2 the website is built, on day 3 it goes live, and then a customer calls.">
+ <div class="jr-phone"><div class="jr-notch"></div><div class="jr-screen">
+  <div class="jr-scene jr-chat" style="--i:0"><div class="jr-chat-head"><span class="jr-dot">M</span><span><b>Matthew</b><small>Renovo Studio</small></span></div>
+   <p class="jr-msg me">Hi Matthew. {esc(head)}. Can you build our website?</p>
+   <p class="jr-msg">Yes. Send me a few photos and I’ll do the rest.</p>
+   <p class="jr-msg me jr-late">Great, sending them now.</p></div>
+  <div class="jr-scene jr-site jr-building" style="--i:1">{site}<span class="jr-badge build">Building…</span></div>
+  <div class="jr-scene jr-site" style="--i:2">{site}<span class="jr-badge live">Live</span></div>
+  <div class="jr-scene jr-calling" style="--i:3"><span class="jr-av">{phone_icon}</span><b>Incoming call</b><span>New customer</span></div>
+ </div></div>
+ <div class="jr-toast"><span class="jr-av sm">{phone_icon}</span><span><b>New enquiry</b><small>From your website</small></span></div>
+</div>
+<div class="jr-side"><ol class="jr-steps">{steps_html}</ol>
+<button class="jr-pause" type="button" aria-pressed="false" onclick="var j=this.closest('[data-journey]'),p=j.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play':'Pause'">Pause</button></div>
+</div>'''
+
+
+def where_you_show(query: str = "geyser repairs bryanston", url: str = "yourbusiness.co.za", slug: str = "geyser-repairs-bryanston", head: str = "Geyser repairs in Bryanston") -> str:
+    """Illustration: the places your business can show up on a Google results page."""
+    return f'''<div class="serp" role="img" aria-label="Example Google results page for “{esc(query)}”, showing your business in the map results and in the normal results, linking to a page about that service.">
+ <div class="jr-bar serp-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>{esc(query)}</span></div>
+ <div class="serp-block"><span class="serp-label">Google Business Profile</span>
+  <div class="serp-map"><i class="pin"></i><i class="pin you"></i><i class="pin"></i></div>
+  <div class="serp-row"><b>Your Business</b><span class="stars">★★★★★</span><span class="chip">Call</span></div></div>
+ <div class="serp-block"><span class="serp-label">A page for that search</span>
+  <span class="jr-url">{esc(url)} › {esc(slug)}</span><span class="jr-title">{esc(head)}</span><div class="jr-ghost"><i></i><i></i></div></div>
+ <div class="serp-block"><span class="serp-label">Your website</span>
+  <div class="serp-site"><b>{esc(head)}</b><div class="jr-btns"><span class="jr-call">Call now</span><span class="jr-wa">WhatsApp</span></div></div></div>
+</div>'''
+
+
+def seo_hero_visual(query: str, title: str, url: str = "yourbusiness.co.za") -> str:
+    """SEO pages get their own hero: the results page for one search, not the build story."""
+    head = title.split(" · ")[0]
+    slug = re.sub(r"[^a-z0-9]+", "-", head.lower()).strip("-")
+    return f'<div class="seo-visual">{where_you_show(query, url, slug, head)}</div>'
 
 
 def _domain(w: dict) -> str:
@@ -508,7 +516,7 @@ def landing_body(p: dict) -> str:
 <p class="lede">{inline(p["lede"])}</p>
 <ul class="facts">{"".join(f"<li>{inline(f)}</li>" for f in facts)}</ul>
 {cta_buttons(label)}
-</div>{growth_sketch(*p["search"]) if seo else reno_sketch(*p["search"])}</div></section>'''
+</div>{seo_hero_visual(*p["search"]) if seo else search_sketch(*p["search"])}</div></section>'''
     glance = f'<section class="tight"><div class="wrap narrow">{md(p["answer"])}{at_a_glance(glance_rows, p["glance_caption"])}</div></section>'
     proof = proof_block(intro=p.get("proof_intro")) + f'<div class="wrap after-proof">{cta_buttons(label)}</div>'
     problem = section(p["problem"][0], p["problem"][1])
