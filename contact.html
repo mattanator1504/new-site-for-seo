@@ -392,6 +392,20 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 .rv-grow .rv-toast{left:auto;right:-14px;bottom:auto;top:-18px}
 .gr-mark:first-child span{transform:translateX(-12%)}
 @media (max-width:899px){.rv-grow .rv-toast{top:auto;bottom:-14px;right:-6px}.hero-grid:has(.rv-grow) .lede{font-size:.98rem}}
+
+/* work: the real site scrolling, in a browser frame */
+.frame{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -18px rgba(11,11,11,.28),0 0 0 1px var(--line)}
+.frame-bar{height:30px;background:#e9e7e0;display:flex;align-items:center;gap:5px;padding:0 10px}
+.frame-bar i{width:9px;height:9px;border-radius:50%;background:#c9c6bd}
+.frame-bar span{margin:0 auto;width:min(60%,260px);background:#fff;border-radius:999px;font-size:.7rem;color:var(--muted);text-align:center;padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame video,.frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:0;box-shadow:none;background:#f0eee8}
+.feature-media img{box-shadow:none}
+.tile-media{position:relative;border-radius:6px;overflow:hidden}
+.tile-media img{border-radius:0}
+.tile-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.tile-media.on video{opacity:1}
+.tile-media{aspect-ratio:16/10;background:#efece4}
+.tile-media img{width:100%;height:100%;object-fit:cover}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "ContactPage", "@id": "https://renovostudio.co/contact#page", "url": "https://renovostudio.co/contact", "name": "Get Your Website Started | Renovo Studio", "description": "Get your website started with Renovo Studio. Tell me what you do and where you work, and I’ll get back to you with a quote and a date.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/contact#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/contact#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "Get started", "item": "https://renovostudio.co/contact"}]}]}</script>
 </head>

@@ -202,33 +202,53 @@ def _visit(w: dict, label: str = "Visit the site") -> str:
     return f'<a class="visit" href="{esc(w["url"])}" target="_blank" rel="noopener">{label} <span aria-hidden="true">↗</span><span class="sr"> ({esc(w["name"])}, opens in a new tab)</span></a>'
 
 
+def _domain(w: dict) -> str:
+    return re.sub(r"^https?://(www\.)?", "", w.get("url") or "").rstrip("/") or w["name"]
+
+
 def work_tiles(slugs: list[str] | None = None, heading_level: int = 3) -> str:
-    """Logo tiles, like matthewrissik.com/projects."""
+    """Logo tiles, like matthewrissik.com/projects. Tiles with a video play the
+    site scrolling on hover (in view on touch screens)."""
     items = [_proj(x) for x in slugs] if slugs else O.PROJECTS
     h = f"h{heading_level}"
     out = []
     for w in items:
         img = f"/assets/img/work/{w['slug']}-card"
+        vid = (f'<video muted loop playsinline preload="none" data-src="/assets/video/{w["slug"]}.mp4" data-hover aria-hidden="true" tabindex="-1"></video>'
+               if w.get("video") else "")
         out.append(
-            f'<li class="tile"><img src="{img}.webp" srcset="{img}-480.webp 480w, {img}.webp 800w" sizes="(min-width: 900px) 340px, 92vw" '
-            f'width="800" height="600" alt="{esc(w["name"])} logo" loading="lazy" decoding="async">'
+            f'<li class="tile"><div class="tile-media"><img src="{img}.webp" srcset="{img}-480.webp 480w, {img}.webp 800w" sizes="(min-width: 900px) 340px, 92vw" '
+            f'width="800" height="600" alt="{esc(w["name"])} logo" loading="lazy" decoding="async">{vid}</div>'
             f'<div class="tile-head"><{h}>{esc(w["name"])}</{h}><span class="pill">{esc(w.get("kind", "Website"))}</span></div>'
             f'<p>{esc(w["note"])}</p>{_visit(w)}</li>')
     return '<ul class="tiles">' + "".join(out) + "</ul>"
 
 
 def featured_work(limit: int | None = None, heading_level: int = 3) -> str:
-    """Big live-site previews, alternating sides, like the matthewrissik.com home page."""
+    """Big previews, alternating sides, like the matthewrissik.com home page: the
+    real site scrolling, played when it comes into view."""
     h = f"h{heading_level}"
     out = []
     for w in [x for x in O.PROJECTS if x.get("preview")][:limit]:
         img = f"/assets/img/work/{w['slug']}-preview"
-        pic = (f'<img src="{img}.webp" srcset="{img}-600.webp 600w, {img}.webp 960w" sizes="(min-width: 900px) 600px, 92vw" '
-               f'width="960" height="600" alt="{esc(w["name"])} website home page" loading="lazy" decoding="async">')
-        out.append(f'<article class="feature"><div class="feature-media">{pic}</div><div class="feature-text">'
+        if w.get("video"):
+            media = (f'<video muted loop playsinline preload="none" poster="{img}.webp" data-src="/assets/video/{w["slug"]}.mp4" data-auto '
+                     f'width="960" height="600" aria-label="{esc(w["name"])} website, scrolling from the top of the home page down"></video>')
+        else:
+            media = (f'<img src="{img}.webp" srcset="{img}-600.webp 600w, {img}.webp 960w" sizes="(min-width: 900px) 600px, 92vw" '
+                     f'width="960" height="600" alt="{esc(w["name"])} website home page" loading="lazy" decoding="async">')
+        out.append(f'<article class="feature"><div class="feature-media"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>{esc(_domain(w))}</span></div>{media}</div></div><div class="feature-text">'
                    f'<p class="tag">{esc(w.get("kind", "Website"))} · {esc(w["sector"])}</p><{h}>{esc(w["name"])}</{h}>'
                    f'<p>{esc(w["note"])}</p>{_visit(w)}</div></article>')
     return '<div class="features">' + "".join(out) + "</div>"
+
+
+VIDEO_JS = ("(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,hov=matchMedia('(hover: hover)').matches;"
+            "function play(v){if(rm)return;if(!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}"
+            "var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else e.target.pause()})},{threshold:.5});"
+            "document.querySelectorAll('video[data-src]').forEach(function(v){v.addEventListener('playing',function(){v.parentNode.classList.add('on')});"
+            "if(v.hasAttribute('data-hover')&&hov){var t=v.closest('.tile');t.addEventListener('mouseenter',function(){play(v)});"
+            "t.addEventListener('mouseleave',function(){v.pause();v.parentNode.classList.remove('on')})}else io.observe(v)})})();")
 
 
 def proof_block(h2: str = "Websites I’ve built, and how one did on Google", intro: str | None = None, work: bool = True) -> str:
@@ -388,6 +408,8 @@ def render(page: dict) -> str:
     robots = '<meta name="robots" content="noindex">' if page.get("noindex") else ""
     og_type = "article" if page.get("post") else "website"
     js = f"<script>{page['js']}</script>" if page.get("js") else ""
+    if "<video" in page.get("body", ""):
+        js += f"<script>{VIDEO_JS}</script>"
     return f'''<!doctype html>
 <html lang="en-ZA">
 <head>

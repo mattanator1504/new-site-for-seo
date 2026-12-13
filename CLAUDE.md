@@ -18,6 +18,7 @@
 
 ## Work
 - Projects come from matthewrissik.com/projects and live in `O.PROJECTS`: logo tiles (`assets/img/work/<slug>-card.webp`) and, for `"preview": True`, a screenshot of the live site (`<slug>-preview.webp`). Never link Silver Solutions.
+- Projects with `"video": True` have `assets/video/<slug>.mp4` (the live site scrolling, from matthewrissik.com/videos/<slug>/video.mp4) and a poster `<slug>-preview.webp` (first frame). Featured previews autoplay when in view; tiles play on hover, or in view on touch screens. Nothing plays with reduced motion.
 
 ## Building
 - Pages are generated. Edit `content/` (core pages in `content/core.py`, landing pages in `content/landing/*.py`, guides in `content/blog/*.py`), never the HTML.
