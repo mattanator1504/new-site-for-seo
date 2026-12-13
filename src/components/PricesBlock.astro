@@ -1,0 +1,10 @@
+---
+import { PACKAGES, TERMS } from '../data/offer';
+import { inline } from '../lib/markup';
+import CtaButtons from './CtaButtons.astro';
+interface Props { h2?: string; note?: string }
+const { h2 = 'Website prices', note = TERMS } = Astro.props;
+---
+<section id="prices"><div class="wrap">
+<h2>{h2}</h2><ul class="prices">{PACKAGES.map((p) => <li class={`price${p.featured ? ' featured' : ''}`}><h3>{p.name}</h3><p class="amount">{p.price}</p><p>{p.what}</p><p class="small">{p.time}</p></li>)}</ul><p class="terms" set:html={inline(note)} /><CtaButtons />
+</div></section>

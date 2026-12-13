@@ -1,0 +1,5 @@
+---
+import { inline } from '../lib/markup';
+interface Props { items: string[] }
+---
+<ul class="facts">{Astro.props.items.map((f) => <li set:html={inline(f)} />)}</ul>

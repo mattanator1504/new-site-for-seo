@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Chips from '../components/Chips.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import Facts from '../components/Facts.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import ProofBlock from '../components/ProofBlock.astro';
+import SeoVisual from '../components/SeoVisual.astro';
+import StepsBlock from '../components/StepsBlock.astro';
+import { CORE, seoFaqs } from '../data/core';
+import { FOOTER_SEO, INTL_SEO_FACTS } from '../data/offer';
+---
+<Base page={CORE.seo}>
+<section class="hero"><div class="wrap hero-grid"><div>
+<h1>SEO for small businesses</h1>
+<p class="lede">SEO helps more of the right people find you on Google. Each month we add pages for the services and areas you want to be found for, fix anything holding the site back and keep your Google Business Profile up to date. Then we send you a report showing what was done.</p>
+<Facts items={INTL_SEO_FACTS} />
+<CtaButtons label="Ask us about SEO" />
+</div><SeoVisual query="physio rondebosch" title="Physiotherapist in Rondebosch" /></div></section>
+<ProofBlock h2="How one site did on Google" work={false} />
+<section><div class="wrap narrow">
+<h2>What we do each month</h2>
+<h3>Pages for the searches you’re missing</h3>
+<p>Most small business sites have a single services page. But people search for one thing in one place, like “geyser repairs Bryanston” or “deck repair Pelham”. A page written for that search stands a much better chance of showing up.</p>
+<h3>Fixes to the site</h3>
+<p>Slow pages, broken links, missing titles and pages Google can’t read properly. It isn’t glamorous, but it’s often what keeps a good site off the first page.</p>
+<h3>Your Google Business Profile</h3>
+<p>That’s the listing that appears in the map results. We keep it complete, consistent with your website and regularly updated.</p>
+<h3>A report you can actually read</h3>
+<p>Each month you get a short summary of what we did, which pages went live and what Google Search Console is showing. Plain English, no jargon.</p>
+</div></section>
+<StepsBlock seo />
+<FaqBlock faqs={seoFaqs} h2="Common questions about SEO" />
+<section><div class="wrap"><h2 class="h3">SEO in South Africa</h2><Chips items={FOOTER_SEO} /></div></section>
+<CtaBand h2="Not sure where to start?" text="Send us your website and we’ll tell you what we’d work on first and what it would cost each month." label="Ask us about SEO" />
+</Base>

@@ -1,0 +1,13 @@
+---
+/** The process as a planner: tear-off calendar tiles (Day 1, 2, 3 for a website; week and month for SEO). */
+import { SEO_STEPS, SEO_STEP_TILES, STEPS, STEP_AFTER, STEP_TILES } from '../data/offer';
+import { inline } from '../lib/markup';
+interface Props { h2?: string; seo?: boolean }
+const { seo = false } = Astro.props;
+const h2 = Astro.props.h2 ?? (seo ? 'How a month of SEO goes' : 'How your week goes');
+const steps = seo ? SEO_STEPS : STEPS;
+const tiles = seo ? SEO_STEP_TILES : STEP_TILES;
+---
+<section class="planner-sec"><div class="wrap"><h2>{h2}</h2><ol class="planner">{steps.map(([a, c], i) => (
+  <li><span class="pl-tile" aria-hidden="true"><small>{tiles[i][0]}</small><b class={tiles[i][1].length > 2 ? 'word' : undefined}>{tiles[i][1]}</b></span><div><h3><span class="sr">{tiles[i][0]} {tiles[i][1]}: </span>{a}</h3><p set:html={inline(c)} /></div></li>
+))}</ol>{!seo && <p class="pl-after" set:html={inline(STEP_AFTER)} />}</div></section>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import ProofBlock from '../components/ProofBlock.astro';
+import Showcase from '../components/Showcase.astro';
+import WorkTiles from '../components/WorkTiles.astro';
+import { CORE } from '../data/core';
+import { FEATURED } from '../data/offer';
+---
+<Base page={CORE.work}>
+<section class="hero"><div class="wrap narrow">
+<h1>Websites we’ve built</h1>
+<p class="lede">Builders, roofers, a dental practice, an artwork installer, logistics companies and more, in South Africa and the US. Here are some recent projects.</p>
+<CtaButtons />
+</div></section>
+<section><div class="wrap">
+<h2>Recent projects</h2>
+<Showcase />
+</div></section>
+<ProofBlock h2="How one site did on Google" work={false} />
+<section><div class="wrap">
+<h2>More projects</h2>
+<p class="lead">Click through to see the ones that are live. You’ll find case studies on our founder’s site, <a href="https://matthewrissik.com/projects" target="_blank" rel="noopener">matthewrissik.com</a>.</p>
+<WorkTiles exclude={FEATURED} />
+</div></section>
+<CtaBand h2="Want your business here next?" text="Tell us what you do and where you work, and we’ll send you a quote." />
+</Base>

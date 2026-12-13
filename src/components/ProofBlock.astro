@@ -1,0 +1,16 @@
+---
+import { SILVER } from '../data/offer';
+import { inline } from '../lib/markup';
+import GscPanel from './GscPanel.astro';
+import Showcase from './Showcase.astro';
+interface Props { h2?: string; intro?: string; work?: boolean }
+const {
+  h2 = 'Websites we’ve built, and how one did on Google',
+  intro = 'Silver Solutions, a logistics company, came to us for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months.',
+  work = true,
+} = Astro.props;
+---
+<section id="proof"><div class="wrap">
+<h2>{h2}</h2>{work && <Showcase />}
+<div class="result"><div><h3>{SILVER.name}</h3><p set:html={inline(intro)} /></div><GscPanel /></div>
+</div></section>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import { CORE } from '../data/core';
+---
+<Base page={CORE.about}>
+<section class="hero"><div class="wrap split about-hero">
+<img src="/assets/img/site/matthew-rissik.webp" width="480" height="640" alt="Matthew Rissik, smiling with arms crossed, in front of vineyards and mountains" fetchpriority="high">
+<div><h1>About Renovo Studio</h1>
+<p class="lede">Renovo Studio is a web design and SEO agency in Cape Town, founded by Matthew Rissik. We design websites and do SEO for small businesses in South Africa and abroad.</p>
+<CtaButtons />
+</div></div></section>
+<section><div class="wrap narrow">
+<h2>How we work</h2>
+<p>You’ll deal with us from the first message until your site goes live, and we bring in specialists when a project needs them. You’ll know the price before any work starts, and you’ll see the site before it goes live.</p>
+<p>We work with clients across South Africa and in the US, mostly over WhatsApp, email and video calls.</p>
+</div></section>
+<section><div class="wrap narrow">
+<h2>What you can expect</h2>
+<ul class="expect"><li>A fixed price before anything starts.</li><li>Honest advice, even if it means doing less.</li><li>No made-up reviews or numbers on your site.</li><li>No promises about rankings, because Google decides those.</li></ul>
+</div></section>
+<section><div class="wrap narrow">
+<h2>Who founded Renovo</h2>
+<p>Matthew Rissik founded Renovo Studio. Before that, he built websites and did SEO for businesses in South Africa and the US. Some of that work is on <a href="/work">the work page</a>. The full list, with case studies, is on <a href="https://matthewrissik.com" target="_blank" rel="noopener">matthewrissik.com</a>, and you can find Matthew on <a href="https://www.linkedin.com/in/matthew-rissik/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+</div></section>
+<CtaBand h2="Want to talk about your site?" text="Tell us what you do and where you work, and we’ll get back to you." />
+</Base>

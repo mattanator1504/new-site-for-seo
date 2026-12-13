@@ -1,0 +1,8 @@
+---
+/** Silver Solutions' numbers as Search Console shows them: its three totals in Google's own
+ * colours. No chart line, because we only hold the totals. */
+import { SILVER } from '../data/offer';
+const tone: Record<string, string> = { 'Clicks from Google': 'clicks', 'Times shown on Google': 'impr', 'Average position': 'pos' };
+---
+<figure class="gsc"><div class="gsc-top"><b>Performance on Search results</b><span>{SILVER.name} · {SILVER.period}</span></div>
+<dl class="gsc-row">{SILVER.stats.map(([k, v]) => <div class={`gsc-m ${tone[k] ?? ''}`}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><figcaption>{SILVER.limit}</figcaption></figure>

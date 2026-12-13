@@ -1,0 +1,8 @@
+---
+import { landingNames } from '../lib/pages';
+interface Props { slugs: string[]; h2?: string }
+const { slugs, h2 = 'Other pages you might want' } = Astro.props;
+const names = await landingNames();
+const links = slugs.filter((s) => names.has(s));
+---
+{links.length > 0 && <section><div class="wrap"><h2 class="h3">{h2}</h2><ul class="chips">{links.map((s) => <li><a href={`/${s}`}>{names.get(s)}</a></li>)}</ul></div></section>}

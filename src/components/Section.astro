@@ -1,0 +1,7 @@
+---
+/** A plain section: heading and a body in the content markup. */
+import { md } from '../lib/markup';
+interface Props { h2: string; body: string; band?: boolean; id?: string; narrow?: boolean }
+const { h2, body, band = false, id, narrow = true } = Astro.props;
+---
+<section class={band ? 'band' : undefined} id={id}><div class={narrow ? 'wrap narrow' : 'wrap'}><h2>{h2}</h2><Fragment set:html={md(body)} /></div></section>

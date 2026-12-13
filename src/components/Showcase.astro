@@ -1,0 +1,16 @@
+---
+/** The work, shown big: four live sites in a 2×2 grid. Each frame plays the real site
+ * scrolling and links to it. */
+import { FEATURED, PROJECTS } from '../data/offer';
+import Frame from './Frame.astro';
+interface Props { slugs?: string[]; headingLevel?: number }
+const { slugs = FEATURED, headingLevel = 3 } = Astro.props;
+const items = slugs.map((s) => PROJECTS.find((p) => p.slug === s)!);
+const H = `h${headingLevel}`;
+---
+<div class="shows">{items.map((w) => (
+  <article class="show">{w.url
+    ? <a class="show-link" href={w.url} target="_blank" rel="noopener"><Frame w={w} /><span class="sr">Visit the {w.name} website (opens in a new tab)</span></a>
+    : <Frame w={w} />}<div class="show-meta"><H>{w.name}</H><p>{w.sector}</p></div></article>
+))}</div>
+<script src="../scripts/video.ts"></script>

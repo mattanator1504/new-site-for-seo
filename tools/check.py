@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check every generated page. Must report 0 problems before shipping.
+"""Check every built page in dist/. Must report 0 problems before shipping.
 
-    python3 tools/check.py           # problems + word counts
+    npm run build && python3 tools/check.py      # or: npm run check
 """
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
 SITE = "https://renovostudio.co"
 
 BANNED = [r"in today'?s digital", r"\bseamless", r"\belevat", r"\brobust\b", r"\bcomprehensive\b", r"\bjourney\b", r"\bdominat",
@@ -79,8 +80,8 @@ class P(HTMLParser):
 def resolve(href: str) -> bool:
     path = href.split("#")[0].split("?")[0]
     if path in ("", "/"):
-        return (ROOT / "index.html").exists()
-    p = ROOT / path.lstrip("/")
+        return (DIST / "index.html").exists()
+    p = DIST / path.lstrip("/")
     return p.exists() or p.with_suffix(".html").exists() or Path(str(p) + ".html").exists()
 
 
@@ -98,11 +99,14 @@ def main() -> int:
     problems: list[str] = []
     warns: list[str] = []
     kws = keywords()
-    files = sorted(p for p in ROOT.rglob("*.html") if not any(x in p.parts for x in ("node_modules", ".git", "tools", "_source", "content-guide")))
+    if not (DIST / "index.html").exists():
+        print("no dist/: run npm run build first")
+        return 1
+    files = sorted(DIST.rglob("*.html"))
     titles, descs = {}, {}
     counts = []
     for f in files:
-        rel = f.relative_to(ROOT).as_posix()
+        rel = f.relative_to(DIST).as_posix()
         path = "/" if rel == "index.html" else "/" + rel[:-5]
         src = f.read_text()
         p = P()
@@ -131,7 +135,7 @@ def main() -> int:
         if p.meta.get("canonical") != canon and rel != "404.html":
             err(f"canonical {p.meta.get('canonical')} != {canon}")
         og = p.meta.get("og:image", "")
-        if not og.startswith(SITE) or not (ROOT / og[len(SITE) + 1:]).exists():
+        if not og.startswith(SITE) or not (DIST / og[len(SITE) + 1:]).exists():
             err(f"og:image missing: {og}")
         for block in p.ld:
             try:
@@ -144,7 +148,7 @@ def main() -> int:
             if not im.get("width") or not im.get("height"):
                 err(f"img without width/height: {im.get('src')}")
             s = im.get("src", "")
-            if s.startswith("/") and not (ROOT / s.lstrip("/")).exists():
+            if s.startswith("/") and not (DIST / s.lstrip("/")).exists():
                 err(f"missing image {s}")
         for a in p.links:
             h = a.get("href", "")
@@ -171,12 +175,12 @@ def main() -> int:
                 err(f"keyword '{kw}' not near the top")
         words = len(body.split())
         counts.append((words, rel))
-        landing = (ROOT / "content/landing" / (rel[:-5].replace("-", "_") + ".py")).exists()
+        landing = (ROOT / "src/content/landing" / (rel[:-5] + ".yaml")).exists()
         if landing and not (1800 <= words <= 2600):
             warns.append(f"{rel}: {words} words (landing pages aim for 1,800–2,500)")
 
     for u in OLD_URLS:
-        if not (ROOT / u).exists() and u.replace(".html", "") not in json.dumps(json.loads((ROOT / "vercel.json").read_text())):
+        if not (DIST / u).exists() and u.replace(".html", "") not in json.dumps(json.loads((ROOT / "vercel.json").read_text())):
             problems.append(f"old URL /{u} has no page and no redirect")
     old_cs = subprocess.run(["git", "ls-tree", "--name-only", "HEAD~0", "case-studies/"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     vj = (ROOT / "vercel.json").read_text()
@@ -184,7 +188,7 @@ def main() -> int:
         problems.append("case-study URLs have no redirect")
 
     for f in ["robots.txt", "sitemap.xml", "llms.txt", "feed.xml"]:
-        if not (ROOT / f).exists():
+        if not (DIST / f).exists():
             problems.append(f"missing {f}")
 
     print("\n".join(f"{w:>5}  {r}" for w, r in sorted(counts, key=lambda x: x[1])))

@@ -1,0 +1,29 @@
+---
+/** Close every page with a two-field enquiry, not just a button. */
+import { CTA, EMAIL } from '../data/offer';
+import { inline } from '../lib/markup';
+import { waLink } from '../lib/site';
+import Arrow from './icons/Arrow.astro';
+interface Props { h2: string; text: string; label?: string }
+const { h2, text, label = CTA } = Astro.props;
+const wa = waLink();
+---
+<section class="closer" id="enquire"><div class="wrap closer-grid">
+<div><h2>{h2}</h2><p set:html={inline(text)} /><p class="small">{wa ? <><a href={wa}>WhatsApp us</a> or email </> : 'Or email '}<a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p></div>
+<form class="quick" data-quick action={`mailto:${EMAIL}`} method="post" enctype="text/plain">
+<label>What you do and where<input name="about" required placeholder="e.g. Electrician in Durbanville"></label>
+<label>Your phone or email<input name="reply" required autocomplete="email"></label>
+<button class="btn" type="submit">{label} <Arrow /></button>
+<p class="small">This opens your email app with your message filled in. Nothing is stored on this website.</p>
+</form></div></section>
+<script>
+  // The form opens the visitor's email app with the message filled in; nothing is stored.
+  document.querySelectorAll<HTMLFormElement>('form[data-quick]').forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const to = f.action.replace(/^mailto:/, '');
+      const v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
+      location.href = `mailto:${to}?subject=${encodeURIComponent('Enquiry: ' + v('about'))}&body=${encodeURIComponent('What we do and where: ' + v('about') + '\nReply to: ' + v('reply'))}`;
+    });
+  });
+</script>

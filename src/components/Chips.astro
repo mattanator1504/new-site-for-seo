@@ -1,0 +1,4 @@
+---
+interface Props { items: [string, string][] }
+---
+<ul class="chips">{Astro.props.items.map(([s, n]) => <li><a href={`/${s}`}>{n}</a></li>)}</ul>

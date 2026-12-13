@@ -1,0 +1,11 @@
+---
+/** A browser frame holding the real site: its scrolling video, or its screenshot. */
+import type { Project } from '../data/offer';
+import { domainOf } from '../lib/site';
+interface Props { w: Project; eager?: boolean }
+const { w, eager = false } = Astro.props;
+const img = `/assets/img/work/${w.slug}-preview`;
+---
+<div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>{domainOf(w.url, w.name)}</span></div>{w.video
+  ? <video muted loop playsinline preload="none" poster={`${img}.webp`} data-src={`/assets/video/${w.slug}.mp4`} data-auto width="960" height="600" aria-label={`${w.name} website, scrolling down the home page`}></video>
+  : <img src={`${img}.webp`} srcset={`${img}-600.webp 600w, ${img}.webp 960w`} sizes="(min-width: 900px) 700px, 92vw" width="960" height="600" alt={`${w.name} website home page`} loading={eager ? 'eager' : 'lazy'} decoding="async">}</div>

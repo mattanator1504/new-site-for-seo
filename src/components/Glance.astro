@@ -1,0 +1,6 @@
+---
+import { inline } from '../lib/markup';
+interface Props { rows: { label: string; value: string }[]; caption: string }
+const { rows, caption } = Astro.props;
+---
+<div class="table-wrap glance"><table><caption>{caption}</caption><tbody>{rows.map((r) => <tr><th scope="row">{r.label}</th><td set:html={inline(r.value)} /></tr>)}</tbody></table></div>

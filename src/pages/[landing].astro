@@ -1,0 +1,48 @@
+---
+/** City and service landing pages, built from src/content/landing/*.yaml. Anatomy from brief §6. */
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import Facts from '../components/Facts.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import Glance from '../components/Glance.astro';
+import Journey from '../components/Journey.astro';
+import PricesBlock from '../components/PricesBlock.astro';
+import ProofBlock from '../components/ProofBlock.astro';
+import RelatedBlock from '../components/RelatedBlock.astro';
+import Section from '../components/Section.astro';
+import SeoVisual from '../components/SeoVisual.astro';
+import StepsBlock from '../components/StepsBlock.astro';
+import { CTA, HOSTING, SEO_FACTS, WEB_FACTS } from '../data/offer';
+import { inline, md } from '../lib/markup';
+import { landingMeta, landings, type Landing } from '../lib/pages';
+
+export async function getStaticPaths() {
+  return (await landings()).map((entry) => ({ params: { landing: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: Landing };
+const p = entry.data;
+const seo = p.kind === 'seo';
+const za = p.market === 'za'; // SA prices, hosting and rands only on SA pages
+const label = seo ? 'Ask us about SEO' : CTA;
+const facts = za ? (seo ? SEO_FACTS : WEB_FACTS) : p.facts ?? [];
+const glance = [...p.glance, ...(za && !seo && !p.glance.some((r) => r.label === 'Hosting') ? [{ label: 'Hosting', value: HOSTING }] : [])];
+---
+<Base page={landingMeta(entry)}>
+<section class="hero"><div class="wrap hero-grid"><div>
+<h1>{p.h1}</h1>
+<p class="lede" set:html={inline(p.lede)} />
+<Facts items={facts} />
+<CtaButtons label={label} />
+</div>{seo ? <SeoVisual {...p.search} /> : <Journey {...p.search} />}</div></section>
+<section class="tight"><div class="wrap narrow"><Fragment set:html={md(p.answer)} /><Glance rows={glance} caption={p.glanceCaption} /></div></section>
+<ProofBlock intro={p.proofIntro} />
+<div class="wrap after-proof"><CtaButtons label={label} /></div>
+<Section h2={p.problem.h2} body={p.problem.body} />
+{seo && p.monthly ? <Section h2={p.monthly.h2} body={p.monthly.body} band id="prices" /> : za && <PricesBlock h2={p.pricesH2} />}
+<StepsBlock seo={seo} />
+{p.sections.map((s, i) => <Section h2={s.h2} body={s.body} band={i % 2 === 1} />)}
+<FaqBlock faqs={p.faqs} h2={p.faqH2} />
+<RelatedBlock slugs={p.related} />
+<CtaBand h2={p.cta.h2} text={p.cta.text} label={label} />
+</Base>
