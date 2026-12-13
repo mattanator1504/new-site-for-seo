@@ -1,0 +1,22 @@
+---
+/** Which searches get a page of their own: the 3–5 page site against the 10 page site.
+ * A switch (two radio buttons, no script) moves between the two. */
+import { PACKAGES } from '../../data/offer';
+import Figure from './Figure.astro';
+interface Props { searches: { q: string; page: string }[]; id: string }
+const { searches, id } = Astro.props;
+const [small, big] = PACKAGES;
+const bigPages = ['Home', ...searches.map((s) => s.page), 'About', 'Contact'];
+---
+<Figure cls="fg-pages" caption="Google matches each search to one page. On the smaller site, every service shares the Services page. On the bigger one, the searches that bring you the most work get a page each.">
+<input type="radio" name={`fgp-${id}`} id={`fgp-${id}-s`} class="fgp-s" checked><input type="radio" name={`fgp-${id}`} id={`fgp-${id}-b`} class="fgp-b">
+<div class="fg-switch" role="group" aria-label="Site size"><label for={`fgp-${id}-s`}>{small.name}</label><label for={`fgp-${id}-b`}>{big.name}</label></div>
+<div class="fg-head"><span>What they search</span><span>Where Google sends them</span></div>
+<ul class="fgp-rows">{searches.map((s) => (
+ <li><span class="fg-q"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>{s.q}</span>
+ <span class="fg-to" aria-hidden="true"></span>
+ <span class="fgp-page"><span class="fgp-sm">Services</span><span class="fgp-bg">{s.page}</span></span></li>))}</ul>
+<div class="fgp-map"><span class="fg-k">Pages on the site</span>
+ <span class="fgp-sm">Home · About · Services · Contact</span>
+ <span class="fgp-bg">{bigPages.join(' · ')}</span></div>
+</Figure>

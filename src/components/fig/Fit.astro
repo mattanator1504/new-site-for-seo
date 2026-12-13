@@ -1,0 +1,24 @@
+---
+/** Which size of site fits: one or several services, one or several areas. */
+import { PACKAGES } from '../../data/offer';
+import Figure from './Figure.astro';
+interface Props { examples: [string, string, string, string] }
+const { examples } = Astro.props;
+const [small, big] = PACKAGES;
+const cells = [
+  [small.name, examples[0]],
+  [big.name, examples[1]],
+  [big.name, examples[2]],
+  [`${big.name}, or a custom quote`, examples[3]],
+];
+---
+<Figure cls="fg-fit" caption="The size of the site follows how many things you sell and how many places you sell them in. Each page has one job.">
+<div class="fgt-grid">
+ <span class="fgt-c"></span><span class="fg-k">One service</span><span class="fg-k">Several services</span>
+ <span class="fg-k fgt-r">One area</span>
+ <div class="fgt-cell"><b>{cells[0][0]}</b><span>{cells[0][1]}</span></div>
+ <div class="fgt-cell"><b>{cells[1][0]}</b><span>{cells[1][1]}</span></div>
+ <span class="fg-k fgt-r">Several areas</span>
+ <div class="fgt-cell"><b>{cells[2][0]}</b><span>{cells[2][1]}</span></div>
+ <div class="fgt-cell on"><b>{cells[3][0]}</b><span>{cells[3][1]}</span></div>
+</div></Figure>

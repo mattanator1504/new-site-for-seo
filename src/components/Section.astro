@@ -1,7 +1,11 @@
 ---
-/** A plain section: heading and a body in the content markup. */
+/** A plain section: heading and a body in the content markup. With a `figure`, the text sits
+ * beside an explainer graphic (src/components/fig/). */
 import { md } from '../lib/markup';
-interface Props { h2: string; body: string; band?: boolean; id?: string; narrow?: boolean }
-const { h2, body, band = false, id, narrow = true } = Astro.props;
+import Fig from './fig/Fig.astro';
+interface Props { h2: string; body: string; band?: boolean; id?: string; narrow?: boolean; figure?: any; figId?: string }
+const { h2, body, band = false, id, narrow = true, figure, figId = 'f' } = Astro.props;
 ---
-<section class={band ? 'band' : undefined} id={id}><div class={narrow ? 'wrap narrow' : 'wrap'}><h2>{h2}</h2><Fragment set:html={md(body)} /></div></section>
+{figure
+  ? <section class={`explain${band ? ' band' : ''}`} id={id}><div class="wrap explain-grid"><div class="explain-text"><h2>{h2}</h2><Fragment set:html={md(body)} /></div><Fig f={figure} id={figId} /></div></section>
+  : <section class={band ? 'band' : undefined} id={id}><div class={narrow ? 'wrap narrow' : 'wrap'}><h2>{h2}</h2><Fragment set:html={md(body)} /></div></section>}

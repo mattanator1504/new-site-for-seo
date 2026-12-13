@@ -9,7 +9,8 @@ export const SITE_URL = 'https://renovostudio.co';
 export const EMAIL = 'matt@renovostudio.co'; // ⚠ mailbox being set up by Matthew
 export const WHATSAPP: string | null = null; // ⚠ digits only, e.g. "27821234567". When set, every CTA becomes one tap to WhatsApp.
 export const SEO_PRICE_ZAR: number | null = 600; // SEO from R600 a month (Matthew, 13 Dec 2026)
-export const SEO_MIN_TERM: string | null = null; // ⚠ minimum term for SEO, e.g. "3 months".
+/** No minimum term. We recommend at least 3 months before judging results (owner, 13 Dec 2026). */
+export const SEO_MIN_TERM: string | null = 'No minimum term. We recommend at least 3 months, which is usually how long before you start to see improvements.';
 export const HOSTING = 'Free while your site is with us'; // hosting is free for as long as the client stays with Renovo
 export const PRICE_INCLUDES: string | null = null; // ⚠ domain? edits after launch? who owns it? Unanswered: no copy about those.
 export const US_CHARTS_OK = false; // ⚠ Extreme Makeover / JB Custom Design / Wayland numbers stay off until confirmed.

@@ -3,7 +3,18 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const faq = z.object({ q: z.string(), a: z.string() });
-const titled = z.object({ h2: z.string(), body: z.string() });
+/** An explainer graphic beside a section (src/components/fig/), filled with that page's local data. */
+const search = z.object({ q: z.string(), page: z.string() });
+const figure = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('pages'), searches: z.array(search).min(3).max(6) }),
+  z.object({ type: z.literal('firstscreen'), name: z.string(), headline: z.string(), line: z.string(), jobs: z.string().optional() }),
+  z.object({ type: z.literal('fit'), examples: z.tuple([z.string(), z.string(), z.string(), z.string()]) }),
+  z.object({ type: z.literal('serp'), query: z.string(), page: z.string() }),
+  z.object({ type: z.literal('matrix'), searches: z.array(z.object({ q: z.string(), demand: z.number().min(1).max(5), competition: z.number().min(1).max(5) })).min(4).max(7) }),
+  z.object({ type: z.literal('months') }),
+  z.object({ type: z.literal('mapbox'), category: z.string(), wrong: z.string(), near: z.string(), far: z.string() }),
+]);
+const titled = z.object({ h2: z.string(), body: z.string(), figure: figure.optional() });
 
 /** City and service landing pages (brief §6). One YAML file each; the file name is the URL. */
 const landing = defineCollection({
