@@ -28,7 +28,7 @@ An SEO company in South Africa should be able to tell you, every month, which pa
     "problem": ("Knowing what your SEO money paid for", """
 If you’ve paid for SEO before, you may have found it hard to tell what you were getting for the money. The fee goes off your card each month and a report arrives full of graphs, but there’s no list of what was actually done. When you ask, you’re told it’s “ongoing optimisation”, and the next month’s report looks much the same.
 
-When you pay someone every month, you should be able to see what they did that month, and that’s where I start. Each month you get a list of the pages I built and the fixes I made, with links you can click and check, next to the numbers from Google Search Console. If something didn’t get done, the report says so, along with what’s planned for next month.
+When you pay someone every month, you should be able to see what they did that month, and that’s where I start. Each month you get a list of the pages I built and the fixes I made, with links you can click and check, next to the numbers from Google Search Console.
 """),
     "monthly": ("What you get each month", """
 SEO starts from R600 a month. The exact price depends on how many services and areas you want covered and how much the site needs fixing. I look at your site first and tell you the price before anything starts.
