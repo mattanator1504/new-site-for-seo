@@ -9,15 +9,16 @@ EMAIL = "matt@renovostudio.co"   # ⚠ mailbox being set up by Matthew
 WHATSAPP = None                        # ⚠ digits only, e.g. "27821234567". When set, every CTA becomes one tap to WhatsApp.
 SEO_PRICE_ZAR = 600                    # SEO from R600 a month (Matthew, 13 Dec 2026)
 SEO_MIN_TERM = None                    # ⚠ minimum term for SEO, e.g. "3 months".
-HOSTING = "R49 a month"                # Matthew, 13 Dec 2026: the price includes hosting; hosting is R49 a month
+HOSTING = "R49 a month"                # Matthew, 13 Dec 2026: R49 a month on top of the build price (SA pages only)
 PRICE_INCLUDES = None                  # ⚠ domain? edits after launch? who owns it? Unanswered: no copy about those.
 US_CHARTS_OK = False                   # ⚠ Extreme Makeover / JB Custom Design / Wayland numbers stay off until confirmed.
 
 CTA = "Get your website started"
 
-ORG_DESCRIPTION = ("Website design and SEO for South African small businesses. Websites from R999, "
-                   "built in 1–3 days at a fixed price agreed before any work starts.")
-OG_SUB = "Renovo Studio · websites from R999, live in 1–3 days"
+ORG_DESCRIPTION = ("Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in "
+                   "South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.")
+OG_SUB = "Renovo Studio · websites and SEO, from Cape Town"
+OG_SUB_ZA = "Renovo Studio · websites from R999, live in 1–3 days"   # SA landing pages
 ORG_SAME_AS: list[str] = []            # add Google Business Profile, Clutch, GoodFirms etc. as they go live
 PERSON_SAME_AS = [
     "https://matthewrissik.com",
@@ -49,6 +50,9 @@ SEO_STEPS = [
 ]
 
 WEB_FACTS = ["From **R999**", "Live in **1–3 days**", "Fixed price, agreed first"]
+# Facts for the core pages, which are read by businesses anywhere: no prices.
+INTL_WEB_FACTS = ["Live in **1–3 days**", "Fixed price, agreed **before** any work starts", "Based in Cape Town, working with businesses **anywhere**"]
+INTL_SEO_FACTS = ["A fixed monthly price, agreed **before** anything starts", "New pages and fixes every month", "A report you can read, every month"]
 SEO_FACTS = ["From **R600** a month", "Exact price agreed **before** anything starts", "A report every month"]
 
 SILVER = {
@@ -57,19 +61,41 @@ SILVER = {
     "note": "A website redesign of mine. Google Search Console, 16 months from December 2024.",
     "stats": [("Clicks from Google", "2.11K"), ("Times shown on Google", "60.4K"), ("Average position", "7.2")],
     "limit": "Search Console numbers, not sales.",
-    "img": "/assets/img/site/silver-solutions.webp",
-    "alt": "Silver Solutions Logistics website home page with a row of white trucks, on a lilac background",
+    "img": "/assets/img/work/silver-solutions-card.webp",
+    "alt": "Silver Solutions logo",
 }
 
-WORK = [
-    {"name": "Cape Town Dentist", "what": "Emergency dental practice · Cape Town",
-     "note": "Headed “Emergency Dentist in Cape Town”, with the phone number and a booking form in the first screen.",
-     "img": "/assets/img/site/cape-town-dentist.webp", "alt": "Cape Town Dentist website home page, headed “Emergency Dentist in Cape Town”, on a green background"},
-    {"name": "Browns Picture Hanging", "what": "Artwork installation · Cape Town",
-     "note": "Picture hanging and artwork installation in Cape Town, with a quote request button and WhatsApp a tap away.",
-     "img": "/assets/img/site/browns-picture-hanging.webp", "url": "https://www.brownspicturehanging.co.za/",
-     "alt": "Browns Picture Hanging website home page, headed “Art deserves the perfect place”, on a charcoal background"},
+# Projects as listed on matthewrissik.com/projects (Matthew's own site). "preview" = a screenshot of the live
+# site's first screen; everything else shows the logo tile. Silver Solutions is never linked (domain hijacked).
+PROJECTS = [
+    {"slug": "browns-picture-hanging", "name": "Browns Picture Hanging", "sector": "Artwork installation", "preview": True,
+     "note": "Website for a Cape Town picture hanging and artwork installation service.", "url": "https://www.brownspicturehanging.co.za/"},
+    {"slug": "mahn-group", "name": "The M.A.H.N Group", "sector": "Construction", "preview": True,
+     "note": "Website for a San Antonio builder of custom homes, rentals and commercial projects.", "url": "https://www.mahnconstruction.com/"},
+    {"slug": "jb-custom-design", "name": "JB Custom Design", "sector": "Cabinetry and interiors", "preview": True,
+     "note": "Website for a Las Vegas custom cabinetry and interior design studio.", "url": "https://www.jbcustomdesign.com/"},
+    {"slug": "extreme-makeover", "name": "Extreme Makeover", "sector": "Home repair", "preview": True,
+     "note": "Website for a Pelham, NH contractor doing remodels, repairs and decks.", "url": "https://www.extrememakeovercustomhomerepair.com/"},
+    {"slug": "cape-town-dentist", "name": "Cape Town Dentist", "sector": "Dental",
+     "note": "Website for an emergency dental practice in Cape Town."},
+    {"slug": "silver-solutions", "name": "Silver Solutions Logistics", "sector": "Logistics",
+     "note": "A logistics website redesign that leads with the company’s main services, with a simple quote request."},
+    {"slug": "karpel-associates", "name": "Karpel Associates", "sector": "Executive search",
+     "note": "Website for an executive search firm that recruits for renewable energy.", "url": "https://karpelassociates.com/"},
+    {"slug": "a-better-quality-roofing", "name": "A Better Quality Roofing", "sector": "Roofing",
+     "note": "Website for a roofing company serving the St. Louis metro area and Illinois.", "url": "https://www.abetterqualityroofingllc.com/"},
+    {"slug": "wayland-kitchens", "name": "Wayland Kitchens & Baths", "sector": "Kitchens and baths",
+     "note": "Website for a kitchen and bath remodelling company in Needham, Massachusetts.", "url": "https://waylandkitchens.com/"},
+    {"slug": "lloyds-global-logistics", "name": "Lloyd’s Global Logistics", "sector": "Logistics", "kind": "Website and SEO",
+     "note": "Website and SEO for a logistics company."},
+    {"slug": "ramjee-aesthetics", "name": "Ramjee Aesthetics", "sector": "Medical aesthetics",
+     "note": "Website for a medical aesthetics clinic, with online booking."},
+    {"slug": "mike-k-realtor", "name": "Mike K Realtor", "sector": "Real estate",
+     "note": "A brand website for a new real estate agent."},
+    {"slug": "fractional-ceo", "name": "Fractional CEO", "sector": "Consulting", "kind": "Website and SEO",
+     "note": "A launch website and SEO plan for a new fractional executive firm."},
 ]
+LOCAL_TILES = ["browns-picture-hanging", "cape-town-dentist"]   # shown on South African pages
 
 FOOTER_WEB = [
     ("website-design-cape-town", "Website design Cape Town"),
@@ -93,7 +119,6 @@ def blockers() -> list[str]:
     out.append("Email matt@renovostudio.co must be receiving mail before launch.")
     if not PRICE_INCLUDES:
         out.append("What the website price includes besides hosting (domain, edits after launch, ownership). No copy about those yet.")
-    out.append("Hosting: pages say 'Hosting is R49 a month'. Confirm that's monthly and separate from the build price.")
     if not SEO_PRICE_ZAR:
         out.append("SEO monthly price. SEO pages say the price comes before anything starts.")
     if not SEO_MIN_TERM:

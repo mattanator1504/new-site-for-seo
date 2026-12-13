@@ -109,16 +109,26 @@ tbody th{font-weight:700;width:34%}
 
 /* proof + work */
 .proof{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:1.6em 0}
-.proof img,.work-card img{border-radius:var(--r);border:1px solid var(--line)}
+.proof-img{border-radius:var(--r)}
 .proof-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .proof-stat dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1em 0}
 .proof-stat dt{font-size:.8rem;color:var(--muted);font-weight:600}
 .proof-stat dd{margin:0;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em}
-.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.work-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 18px}
-.work-card h3{margin:.8em 0 .2em}
-.work-card p{font-size:.95rem;margin-bottom:.5em}
-.work-card a{font-weight:700;font-size:.92rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tiles{list-style:none;padding:0;margin:1.6em 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px 24px}
+.tile{margin:0}
+.tile img{border-radius:6px}
+.tile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:.9em 0 .25em}
+.tile-head h2,.tile-head h3{font-size:1.02rem;letter-spacing:-.01em;margin:0}
+.pill{flex:none;font-size:.74rem;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
+.tile p{font-size:.93rem;color:var(--muted);margin:0 0 .4em}
+.visit{font-weight:700;font-size:.92rem;color:var(--ink)}
+.features{display:grid;gap:clamp(40px,7vw,80px);margin-top:1.6em}
+.feature{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+.feature:nth-child(even) .feature-media{order:2}
+.feature-media img{border-radius:12px;box-shadow:0 18px 40px rgba(11,11,11,.12)}
+.feature-text p{color:var(--ink2)}
+@media (max-width:760px){.feature{grid-template-columns:1fr}.feature:nth-child(even) .feature-media{order:0}}
 .after-proof{margin-top:-24px;padding-bottom:8px}
 .band + .wrap.after-proof{background:none}
 @media (max-width:760px){.proof{grid-template-columns:1fr}.proof-stat dl{grid-template-columns:1fr 1fr 1fr}}

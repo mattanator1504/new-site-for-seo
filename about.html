@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Matthew Rissik · Renovo Studio, Cape Town</title>
-<meta name="description" content="Matthew Rissik runs Renovo Studio from Cape Town, designing websites and doing SEO for South African businesses. Websites from R999, live in 1–3 days.">
+<meta name="description" content="Matthew Rissik runs Renovo Studio from Cape Town, designing websites and doing SEO for small businesses in South Africa and abroad.">
 <meta name="author" content="Matthew Rissik">
 <link rel="canonical" href="https://renovostudio.co/about">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Renovo Studio"><meta property="og:locale" content="en_ZA">
-<meta property="og:title" content="About Matthew Rissik · Renovo Studio, Cape Town"><meta property="og:description" content="Matthew Rissik runs Renovo Studio from Cape Town, designing websites and doing SEO for South African businesses. Websites from R999, live in 1–3 days.">
+<meta property="og:title" content="About Matthew Rissik · Renovo Studio, Cape Town"><meta property="og:description" content="Matthew Rissik runs Renovo Studio from Cape Town, designing websites and doing SEO for small businesses in South Africa and abroad.">
 <meta property="og:url" content="https://renovostudio.co/about"><meta property="og:image" content="https://renovostudio.co/assets/img/og/about.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f5f1">
@@ -126,16 +126,26 @@ tbody th{font-weight:700;width:34%}
 
 /* proof + work */
 .proof{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:1.6em 0}
-.proof img,.work-card img{border-radius:var(--r);border:1px solid var(--line)}
+.proof-img{border-radius:var(--r)}
 .proof-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .proof-stat dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1em 0}
 .proof-stat dt{font-size:.8rem;color:var(--muted);font-weight:600}
 .proof-stat dd{margin:0;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em}
-.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.work-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 18px}
-.work-card h3{margin:.8em 0 .2em}
-.work-card p{font-size:.95rem;margin-bottom:.5em}
-.work-card a{font-weight:700;font-size:.92rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tiles{list-style:none;padding:0;margin:1.6em 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px 24px}
+.tile{margin:0}
+.tile img{border-radius:6px}
+.tile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:.9em 0 .25em}
+.tile-head h2,.tile-head h3{font-size:1.02rem;letter-spacing:-.01em;margin:0}
+.pill{flex:none;font-size:.74rem;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
+.tile p{font-size:.93rem;color:var(--muted);margin:0 0 .4em}
+.visit{font-weight:700;font-size:.92rem;color:var(--ink)}
+.features{display:grid;gap:clamp(40px,7vw,80px);margin-top:1.6em}
+.feature{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+.feature:nth-child(even) .feature-media{order:2}
+.feature-media img{border-radius:12px;box-shadow:0 18px 40px rgba(11,11,11,.12)}
+.feature-text p{color:var(--ink2)}
+@media (max-width:760px){.feature{grid-template-columns:1fr}.feature:nth-child(even) .feature-media{order:0}}
 .after-proof{margin-top:-24px;padding-bottom:8px}
 .band + .wrap.after-proof{background:none}
 @media (max-width:760px){.proof{grid-template-columns:1fr}.proof-stat dl{grid-template-columns:1fr 1fr 1fr}}
@@ -206,13 +216,13 @@ tbody th{font-weight:700;width:34%}
 .foot-base{color:var(--muted);font-size:.85rem;margin-top:24px}
 @media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for South African small businesses. Websites from R999, built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "areaServed": {"@type": "Country", "name": "South Africa"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "AboutPage", "@id": "https://renovostudio.co/about#page", "url": "https://renovostudio.co/about", "name": "About Matthew Rissik · Renovo Studio, Cape Town", "description": "Matthew Rissik runs Renovo Studio from Cape Town, designing websites and doing SEO for South African businesses. Websites from R999, live in 1–3 days.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/about#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/about#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://renovostudio.co/about"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "AboutPage", "@id": "https://renovostudio.co/about#page", "url": "https://renovostudio.co/about", "name": "About Matthew Rissik · Renovo Studio, Cape Town", "description": "Matthew Rissik runs Renovo Studio from Cape Town, designing websites and doing SEO for small businesses in South Africa and abroad.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/about#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/about#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://renovostudio.co/about"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-row">
 <a class="logo" href="/" aria-label="Renovo Studio home"><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio"></a>
-<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/websites#prices">Prices</a></li><li><a href="/about" aria-current="page">About</a></li><li><a href="/blog">Guides</a></li></ul></details><ul class="nav-wide"><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/websites#prices">Prices</a></li><li><a href="/about" aria-current="page">About</a></li><li><a href="/blog">Guides</a></li></ul></nav>
+<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about" aria-current="page">About</a></li><li><a href="/blog">Guides</a></li></ul></details><ul class="nav-wide"><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about" aria-current="page">About</a></li><li><a href="/blog">Guides</a></li></ul></nav>
 <a class="btn btn-sm" href="/contact">Get your website started</a>
 </div></header>
 <main id="main">
@@ -221,20 +231,20 @@ tbody th{font-weight:700;width:34%}
 <img src="/assets/img/site/matthew-rissik.webp" width="480" height="640" alt="Matthew Rissik, smiling with arms crossed, in front of vineyards and mountains" fetchpriority="high">
 <div><p class="eyebrow">About</p>
 <h1>Matthew Rissik, founder of Renovo Studio</h1>
-<p class="lede">I’m Matthew Rissik. I design websites and do SEO for South African businesses through Renovo Studio, from Cape Town. Websites start at R999 and go live in 1–3 days.</p>
+<p class="lede">I’m Matthew Rissik. I design websites and do SEO for small businesses through Renovo Studio, from Cape Town. Most sites go live in 1–3 days.</p>
 <h2>How I work</h2>
 <p>I lead every project, from the first message to the day your site goes live, and I bring in specialists when a job needs them. You get a fixed price before any work starts, and you see the site before it’s live.</p>
-<p>I work with businesses anywhere in South Africa. We talk on WhatsApp, a call or email. Nobody has to drive across town for a meeting about a meeting.</p>
+<p>I work with businesses in South Africa and abroad. We talk on a call, email or WhatsApp. Nobody has to drive across town for a meeting about a meeting.</p>
 <h2>What I won’t do</h2>
 <ul><li>Promise you a ranking. Google decides those.</li><li>Put reviews or numbers on your site that didn’t happen.</li><li>Send you a proposal with a table of contents.</li></ul>
 <h2>Before Renovo</h2>
-<p>I’ve built websites and done SEO for businesses in South Africa and the US. The South African sites are on <a href="/work">the work page</a>. The US case studies are on <a href="https://matthewrissik.com" target="_blank" rel="noopener">matthewrissik.com</a>, along with <a href="https://www.linkedin.com/in/matthew-rissik/" target="_blank" rel="noopener">my LinkedIn</a>.</p>
+<p>I’ve built websites and done SEO for businesses in South Africa and the US. Some of them are on <a href="/work">the work page</a>. The full list, with case studies, is on <a href="https://matthewrissik.com" target="_blank" rel="noopener">matthewrissik.com</a>, along with <a href="https://www.linkedin.com/in/matthew-rissik/" target="_blank" rel="noopener">my LinkedIn</a>.</p>
 <div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
 </div></div></section>
 </main>
 <footer class="site-foot"><div class="wrap foot-grid">
 <div><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio" loading="lazy">
-<p>Websites and SEO for South African businesses. Run by Matthew Rissik from Cape Town, for clients anywhere in South Africa.</p>
+<p>Websites and SEO for small businesses. Run by Matthew Rissik from Cape Town, for clients in South Africa and abroad.</p>
 <ul class="plain"><li><a href="mailto:matt@renovostudio.co">matt@renovostudio.co</a></li></ul></div>
 <div><p class="foot-h">Websites</p><ul class="plain"><li><a href="/website-design-cape-town">Website design Cape Town</a></li><li><a href="/web-design-pretoria">Web design Pretoria</a></li><li><a href="/web-design-sandton">Web design Sandton</a></li><li><a href="/website-design-durban">Website design Durban</a></li><li><a href="/wordpress-website-design-south-africa">Do you need WordPress?</a></li></ul></div>
 <div><p class="foot-h">SEO</p><ul class="plain"><li><a href="/seo-south-africa">SEO South Africa</a></li><li><a href="/seo-cape-town">SEO Cape Town</a></li><li><a href="/seo-johannesburg">SEO Johannesburg</a></li><li><a href="/seo-durban">SEO Durban</a></li></ul></div>
