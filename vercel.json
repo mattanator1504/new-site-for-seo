@@ -1,4 +1,38 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/websites",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/websites",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies",
+      "destination": "https://matthewrissik.com/projects",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/:slug([a-z0-9-]+)\\.html",
+      "destination": "https://matthewrissik.com/projects/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/:slug([a-z0-9-]+)",
+      "destination": "https://matthewrissik.com/projects/:slug",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -42,27 +76,6 @@
           "value": "public, max-age=2592000, stale-while-revalidate=86400"
         }
       ]
-    },
-    {
-      "source": "/assets/(css|js)/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
-        }
-      ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/index.html",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/index",
-      "destination": "/",
-      "permanent": true
     }
   ]
 }

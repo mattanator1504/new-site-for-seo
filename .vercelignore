@@ -1,9 +1,8 @@
 _source/
 tools/
+content/
 content-guide/
 CLAUDE.md
 README.md
+RENOVO-BRIEF.md
 .gitignore
-assets/img/work/source/cover-*.jpg
-assets/img/work/source/shot-*.jpg
-assets/img/work/logos/*.png

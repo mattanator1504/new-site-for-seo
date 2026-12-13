@@ -1,0 +1,507 @@
+#!/usr/bin/env python3
+"""Build renovostudio.co: every page is generated from the content/ modules.
+
+    python3 tools/build.py          # writes the HTML, sitemap, robots, llms.txt, OG images
+    python3 tools/check.py          # SEO + copy checks, must report 0 problems
+
+Facts live in content/offer.py. Anything still unconfirmed is a None there and the
+build prints it under "GO-LIVE BLOCKERS" instead of guessing.
+"""
+from __future__ import annotations
+
+import html
+import importlib
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from content import offer as O  # noqa: E402
+
+TODAY = date.today().isoformat()
+SITE = O.SITE_URL
+
+
+# --------------------------------------------------------------------------- markup
+
+def esc(s: str) -> str:
+    return html.escape(s, quote=True)
+
+
+def inline(s: str) -> str:
+    s = esc(s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+
+    def link(m):
+        text, url = m.group(1), html.unescape(m.group(2))
+        ext = url.startswith("http") and not url.startswith(SITE)
+        attrs = ' target="_blank" rel="noopener"' if ext else ""
+        return f'<a href="{esc(url)}"{attrs}>{text}</a>'
+
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, s)
+
+
+def md(text: str) -> str:
+    """Tiny markup: paragraphs, ### h3, - lists, 1. lists, | tables |."""
+    out = []
+    for block in re.split(r"\n\s*\n", text.strip()):
+        lines = [l.rstrip() for l in block.strip().splitlines()]
+        if not lines:
+            continue
+        first = lines[0]
+        if first.startswith("## "):
+            out.append(f"<h2>{inline(first[3:])}</h2>")
+            if len(lines) > 1:
+                out.append(md("\n".join(lines[1:])))
+        elif first.startswith("### "):
+            out.append(f"<h3>{inline(first[4:])}</h3>")
+            if len(lines) > 1:
+                out.append(md("\n".join(lines[1:])))
+        elif all(l.startswith("- ") for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        elif all(re.match(r"\d+\. ", l) for l in lines):
+            out.append("<ol>" + "".join(f"<li>{inline(l.split('. ', 1)[1])}</li>" for l in lines) + "</ol>")
+        elif first.startswith("|"):
+            rows = [[c.strip() for c in l.strip("|").split("|")] for l in lines if not re.match(r"^\|[\s:|-]+\|$", l)]
+            head, body = rows[0], rows[1:]
+            t = '<div class="table-wrap"><table><thead><tr>' + "".join(f"<th scope=\"col\">{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+            for r in body:
+                t += "<tr>" + "".join((f'<th scope="row">{inline(c)}</th>' if i == 0 else f"<td>{inline(c)}</td>") for i, c in enumerate(r)) + "</tr>"
+            out.append(t + "</tbody></table></div>")
+        else:
+            out.append("<p>" + inline(" ".join(lines)) + "</p>")
+    return "\n".join(out)
+
+
+def plain(text: str) -> str:
+    """Markup to plain text (for schema and word counts)."""
+    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    t = re.sub(r"^#{2,3} ", "", t.replace("**", ""), flags=re.M)
+    t = re.sub(r"^\s*(- |\d+\. )", "", t, flags=re.M)
+    t = re.sub(r"^\|[\s:|-]+\|$", "", t, flags=re.M).replace("|", " ")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+# --------------------------------------------------------------------------- contact
+
+def wa_link(text: str = "Hi Matthew, I'd like to get a website started.") -> str | None:
+    if not O.WHATSAPP:
+        return None
+    from urllib.parse import quote
+    return f"https://wa.me/{O.WHATSAPP}?text={quote(text)}"
+
+
+def cta_buttons(primary_label: str = O.CTA, wa_text: str | None = None, dark: bool = False) -> str:
+    wa = wa_link(wa_text) if wa_text else wa_link()
+    b2 = "btn-2 on-dark" if dark else "btn-2"
+    if wa:
+        first = f'<a class="btn btn-wa" href="{esc(wa)}" target="_blank" rel="noopener">{ICON_WA}WhatsApp me</a>'
+        second = f'<a class="{b2}" href="/contact">{esc(primary_label)}</a>'
+    else:
+        first = f'<a class="btn" href="/contact">{esc(primary_label)} <span aria-hidden="true">→</span></a>'
+        second = f'<a class="{b2}" href="mailto:{O.EMAIL}">Email me</a>'
+    return f'<div class="btns">{first}{second}</div>'
+
+
+ICON_WA = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>'
+
+
+# --------------------------------------------------------------------------- shared blocks
+
+def person_chip(note: str = "runs Renovo Studio, Cape Town") -> str:
+    return (
+        '<div class="person"><img src="/assets/img/site/matthew-rissik-sm.webp" width="56" height="75" '
+        'alt="Matthew Rissik, founder of Renovo Studio" fetchpriority="high">'
+        f'<p><strong>Matthew Rissik</strong><span>{esc(note)}</span></p></div>'
+    )
+
+
+def search_sketch(query: str, title: str, url: str = "yourbusiness.co.za") -> str:
+    n = len(query)
+    return f'''<div class="sketch" role="img" aria-label="Example Google search for “{esc(query)}”, with your business circled as the top result">
+  <div class="sk-bar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sk-q" style="--n:{n}">{esc(query)}</span></div>
+  <div class="sk-hit"><span class="sk-url">{esc(url)}</span><span class="sk-title">{esc(title)}</span><span class="sk-meta">Open now · <b>Call</b> · <b>WhatsApp</b></span>
+    <svg class="sk-ring" aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M34 9C130 3 300 4 370 10c22 3 27 28 26 52-1 30-7 50-34 52-100 6-240 5-328 0C10 111 4 92 4 62 4 30 9 11 34 9C60 7 84 6 104 6" pathLength="1"/></svg></div>
+  <div class="sk-ghost"><i></i><i></i></div><div class="sk-ghost"><i></i><i></i></div>
+  <p class="sk-cap">Example search. The top result is the one you want to own.</p>
+</div>'''
+
+
+def at_a_glance(rows: list[tuple[str, str]], caption: str) -> str:
+    body = "".join(f'<tr><th scope="row">{esc(a)}</th><td>{inline(b)}</td></tr>' for a, b in rows)
+    return f'<div class="table-wrap glance"><table><caption>{esc(caption)}</caption><tbody>{body}</tbody></table></div>'
+
+
+def work_cards(limit: int | None = None, heading_level: int = 3) -> str:
+    cards = []
+    for w in O.WORK[:limit]:
+        link = f'<a href="{esc(w["url"])}" target="_blank" rel="noopener">See the live site <span aria-hidden="true">↗</span></a>' if w.get("url") else ""
+        cards.append(
+            f'<article class="work-card"><img src="{w["img"]}" srcset="{w["img"][:-5]}-600.webp 600w, {w["img"]} 1200w" sizes="(min-width: 900px) 520px, 92vw" width="1200" height="{w.get("h", 900)}" alt="{esc(w["alt"])}" loading="lazy" decoding="async">'
+            f'<h{heading_level}>{esc(w["name"])}</h{heading_level}><p class="tag">{esc(w["what"])}</p><p>{inline(w["note"])}</p>{link}</article>'
+        )
+    return '<div class="work-grid">' + "".join(cards) + "</div>"
+
+
+def proof_block(h2: str = "Websites I’ve built, and what Google shows for them", intro: str | None = None, work: bool = True) -> str:
+    s = O.SILVER
+    intro = intro or "Straight from Google Search Console. Impressions are how often Google showed the site in its results. Clicks are people who came through. They’re not sales figures, but they’re where every enquiry from Google starts."
+    stats = "".join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in s["stats"])
+    out = f'''<section class="band" id="proof"><div class="wrap">
+<h2>{esc(h2)}</h2><p class="lead">{inline(intro)}</p>
+<div class="proof"><div class="proof-stat"><p class="tag">{esc(s["what"])}</p><h3>{esc(s["name"])}</h3><p>{inline(s["note"])}</p><dl>{stats}</dl><p class="small">{esc(s["limit"])}</p></div>
+<img src="{s["img"]}" srcset="{s["img"][:-5]}-600.webp 600w, {s["img"]} 1200w" sizes="(min-width: 900px) 520px, 92vw" width="1200" height="900" alt="{esc(s["alt"])}" loading="lazy" decoding="async"></div>'''
+    if work:
+        out += work_cards()
+    return out + "</div></section>"
+
+
+def prices_block(h2: str = "Website prices", note: str | None = None) -> str:
+    cards = "".join(
+        f'<li class="price{" featured" if p.get("featured") else ""}"><h3>{esc(p["name"])}</h3><p class="amount">{esc(p["price"])}</p>'
+        f'<p>{esc(p["what"])}</p><p class="small">{esc(p["time"])}</p></li>'
+        for p in O.PACKAGES
+    )
+    note = note or O.TERMS
+    return f'''<section id="prices"><div class="wrap">
+<h2>{esc(h2)}</h2><ul class="prices">{cards}</ul><p class="terms">{inline(note)}</p>{cta_buttons()}
+</div></section>'''
+
+
+def steps_block(h2: str = "How it works", steps=None) -> str:
+    items = "".join(f"<li><h3>{esc(a)}</h3><p>{inline(b)}</p></li>" for a, b in (steps or O.STEPS))
+    return f'<section class="band"><div class="wrap"><h2>{esc(h2)}</h2><ol class="steps">{items}</ol></div></section>'
+
+
+def faq_block(faqs: list[tuple[str, str]], h2: str) -> str:
+    items = "".join(f"<details><summary>{esc(q)}</summary><div>{md(a)}</div></details>" for q, a in faqs)
+    return f'<section id="faq"><div class="wrap narrow"><h2>{esc(h2)}</h2><div class="faq">{items}</div></div></section>'
+
+
+def cta_band(h2: str, text: str, label: str = O.CTA) -> str:
+    return f'<section class="cta-band"><div class="wrap narrow"><h2>{esc(h2)}</h2><p>{inline(text)}</p>{cta_buttons(label, dark=True)}</div></section>'
+
+
+def related_block(slugs: list[str], h2: str = "Other pages you might want") -> str:
+    links = "".join(f'<li><a href="/{s}">{esc(LANDING_NAMES.get(s, s))}</a></li>' for s in slugs if s in LANDING_NAMES)
+    return f'<section><div class="wrap"><h2 class="h3">{esc(h2)}</h2><ul class="chips">{links}</ul></div></section>' if links else ""
+
+
+def section(h2: str, body: str, band: bool = False, id_: str | None = None, narrow: bool = True) -> str:
+    cls = ' class="band"' if band else ""
+    idattr = f' id="{id_}"' if id_ else ""
+    return f'<section{cls}{idattr}><div class="wrap{" narrow" if narrow else ""}"><h2>{esc(h2)}</h2>{md(body)}</div></section>'
+
+
+# --------------------------------------------------------------------------- layout
+
+NAV = [("/websites", "Websites"), ("/seo", "SEO"), ("/work", "Work"), ("/websites#prices", "Prices"), ("/about", "About"), ("/blog", "Guides")]
+LANDING_NAMES: dict[str, str] = {}
+CSS = (ROOT / "assets/css/site.css").read_text()
+
+
+def header(active: str) -> str:
+    links = "".join(
+        f'<li><a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a></li>' for h, t in NAV
+    )
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-row">
+<a class="logo" href="/" aria-label="Renovo Studio home"><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio"></a>
+<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul>{links}</ul></details><ul class="nav-wide">{links}</ul></nav>
+<a class="btn btn-sm" href="/contact">{esc(O.CTA)}</a>
+</div></header>'''
+
+
+def footer(updated: str = TODAY) -> str:
+    web = "".join(f'<li><a href="/{s}">{esc(n)}</a></li>' for s, n in O.FOOTER_WEB)
+    seo = "".join(f'<li><a href="/{s}">{esc(n)}</a></li>' for s, n in O.FOOTER_SEO)
+    wa = wa_link()
+    wa_li = f'<li><a href="{esc(wa)}" target="_blank" rel="noopener">WhatsApp</a></li>' if wa else ""
+    return f'''<footer class="site-foot"><div class="wrap foot-grid">
+<div><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio" loading="lazy">
+<p>Websites and SEO for South African businesses. Run by Matthew Rissik from Cape Town, for clients anywhere in South Africa.</p>
+<ul class="plain"><li><a href="mailto:{O.EMAIL}">{O.EMAIL}</a></li>{wa_li}</ul></div>
+<div><p class="foot-h">Websites</p><ul class="plain">{web}</ul></div>
+<div><p class="foot-h">SEO</p><ul class="plain">{seo}</ul></div>
+<div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/work">Work</a></li><li><a href="/about">About Matthew</a></li><li><a href="/blog">Guides</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+</div><div class="wrap foot-base"><p>© {date.today().year} Renovo Studio · Written by Matthew Rissik · Page updated <time datetime="{updated}">{fmt_date(updated)}</time></p></div></footer>'''
+
+
+def breadcrumbs(trail: list[tuple[str, str]]) -> str:
+    if len(trail) < 2:
+        return ""
+    items = []
+    for i, (name, path) in enumerate(trail):
+        last = i == len(trail) - 1
+        items.append(f'<li>{esc(name)}</li>' if last else f'<li><a href="{path}">{esc(name)}</a></li>')
+    return f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{"".join(items)}</ol></nav>'
+
+
+def url_for(path: str) -> str:
+    return SITE + ("" if path == "/" else path)
+
+
+def schema_graph(page: dict) -> list[dict]:
+    org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Renovo Studio", "url": SITE + "/",
+           "logo": SITE + "/assets/img/renovo-logo.png", "email": O.EMAIL,
+           "description": O.ORG_DESCRIPTION, "founder": {"@id": SITE + "/#matthew"},
+           "areaServed": {"@type": "Country", "name": "South Africa"},
+           "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}
+    if O.ORG_SAME_AS:
+        org["sameAs"] = O.ORG_SAME_AS
+    if O.WHATSAPP:
+        org["contactPoint"] = {"@type": "ContactPoint", "contactType": "sales", "telephone": "+" + O.WHATSAPP, "email": O.EMAIL, "areaServed": "ZA", "availableLanguage": "en"}
+    person = {"@type": "Person", "@id": SITE + "/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder",
+              "url": SITE + "/about", "image": SITE + "/assets/img/site/matthew-rissik.webp",
+              "worksFor": {"@id": SITE + "/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"},
+              "sameAs": O.PERSON_SAME_AS}
+    website = {"@type": "WebSite", "@id": SITE + "/#website", "name": "Renovo Studio", "url": SITE + "/",
+               "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-ZA"}
+    url = url_for(page["path"])
+    webpage = {"@type": page.get("page_type", "WebPage"), "@id": url + "#page", "url": url, "name": page["title"],
+               "description": page["description"], "isPartOf": {"@id": SITE + "/#website"}, "inLanguage": "en-ZA",
+               "about": {"@id": SITE + "/#org"}, "dateModified": page.get("updated", TODAY)}
+    graph = [org, person, website, webpage]
+    trail = page.get("trail") or []
+    if len(trail) > 1:
+        graph.append({"@type": "BreadcrumbList", "@id": url + "#crumbs", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": url_for(p)} for i, (n, p) in enumerate(trail)]})
+        webpage["breadcrumb"] = {"@id": url + "#crumbs"}
+    if page.get("faqs"):
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in page["faqs"]]})
+    if page.get("service"):
+        sv = page["service"]
+        s = {"@type": "Service", "@id": url + "#service", "name": sv["name"], "serviceType": sv["type"],
+             "provider": {"@id": SITE + "/#org"}, "url": url,
+             "areaServed": [{"@type": sv.get("area_type", "City"), "name": a} for a in sv["areas"]]}
+        if page.get("market", "za") != "za":
+            pass
+        elif sv["type"] == "Website design":
+            s["offers"] = [{"@type": "Offer", "name": p["name"], "price": str(p["amount"]), "priceCurrency": "ZAR"} for p in O.PACKAGES if p.get("amount")]
+        elif O.SEO_PRICE_ZAR:
+            s["offers"] = {"@type": "Offer", "priceCurrency": "ZAR", "priceSpecification": {
+                "@type": "UnitPriceSpecification", "minPrice": O.SEO_PRICE_ZAR, "priceCurrency": "ZAR", "unitText": "MONTH"}}
+        graph.append(s)
+    if page.get("post"):
+        p = page["post"]
+        graph.append({"@type": "BlogPosting", "@id": url + "#post", "headline": page["h1"], "description": page["description"],
+                      "author": {"@id": SITE + "/#matthew"}, "publisher": {"@id": SITE + "/#org"},
+                      "datePublished": p["published"], "dateModified": p["updated"], "mainEntityOfPage": {"@id": url + "#page"},
+                      "image": SITE + page["og"], "inLanguage": "en-ZA"})
+    return graph
+
+
+def render(page: dict) -> str:
+    url = url_for(page["path"])
+    og = SITE + page["og"]
+    graph = json.dumps({"@context": "https://schema.org", "@graph": schema_graph(page)}, ensure_ascii=False).replace("</", "<\\/")
+    robots = '<meta name="robots" content="noindex">' if page.get("noindex") else ""
+    og_type = "article" if page.get("post") else "website"
+    js = f"<script>{page['js']}</script>" if page.get("js") else ""
+    return f'''<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(page["title"])}</title>
+<meta name="description" content="{esc(page["description"])}">
+<meta name="author" content="Matthew Rissik">
+<link rel="canonical" href="{url}">{robots}
+<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Renovo Studio"><meta property="og:locale" content="en_ZA">
+<meta property="og:title" content="{esc(page.get("og_title", page["title"]))}"><meta property="og:description" content="{esc(page["description"])}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Renovo Studio guides" href="/feed.xml">
+<style>{CSS}</style>
+<script type="application/ld+json">{graph}</script>
+</head>
+<body>
+{header(page.get("nav", ""))}
+<main id="main">
+{breadcrumbs(page.get("trail") or [])}
+{page["body"]}
+</main>
+{footer(page.get("updated", TODAY))}
+{js}
+</body>
+</html>
+'''
+
+
+# --------------------------------------------------------------------------- page builders
+
+def landing_body(p: dict) -> str:
+    """The anatomy from the brief, section 6."""
+    seo = p["kind"] == "seo"
+    za = p.get("market", "za") == "za"   # SA prices, hosting and rands only on SA pages
+    label = "Ask me about SEO" if seo else O.CTA
+    facts = (O.SEO_FACTS if seo else O.WEB_FACTS) if za else p.get("facts", [])
+    glance_rows = list(p["glance"]) + ([("Hosting", O.HOSTING)] if za and not seo and not any(r[0] == "Hosting" for r in p["glance"]) else [])
+    hero = f'''<section class="hero"><div class="wrap hero-grid"><div>
+<p class="eyebrow">{esc(p["eyebrow"])}</p>
+<h1>{esc(p["h1"])}</h1>
+<p class="lede">{inline(p["lede"])}</p>
+<ul class="facts">{"".join(f"<li>{inline(f)}</li>" for f in facts)}</ul>
+{cta_buttons(label)}
+{person_chip()}
+</div>{search_sketch(*p["search"])}</div></section>'''
+    glance = f'<section class="tight"><div class="wrap narrow">{md(p["answer"])}{at_a_glance(glance_rows, p["glance_caption"])}</div></section>'
+    proof = proof_block(intro=p.get("proof_intro")) + f'<div class="wrap after-proof">{cta_buttons(label)}</div>'
+    problem = section(p["problem"][0], p["problem"][1])
+    if seo:
+        money = section(p["monthly"][0], p["monthly"][1], band=True, id_="prices")
+    elif not za:
+        money = ""
+    else:
+        money = prices_block(p.get("prices_h2", "Website prices"), p.get("prices_note"))
+    extra = "".join(section(h, b, band=(i % 2 == 1)) for i, (h, b) in enumerate(p["sections"]))
+    return (hero + glance + proof + problem + money + steps_block(p.get("steps_h2", "How it works"), O.SEO_STEPS if seo else None) + extra
+            + faq_block(p["faqs"], p["faq_h2"]) + related_block(p.get("related", [])) + cta_band(p["cta"][0], p["cta"][1], label))
+
+
+def landing_page(mod) -> dict:
+    p = mod.PAGE
+    seo = p["kind"] == "seo"
+    parent = ("SEO", "/seo") if seo else ("Websites", "/websites")
+    return {
+        "path": "/" + p["slug"], "file": p["slug"] + ".html", "title": p["title"], "description": p["description"],
+        "h1": p["h1"], "trail": [("Home", "/"), parent, (p["crumb"], "/" + p["slug"])], "faqs": p["faqs"],
+        "service": {"name": p["service_name"], "type": "Search engine optimisation" if seo else "Website design",
+                    "areas": p["areas"], "area_type": p.get("area_type", "City")},
+        "nav": parent[1], "body": landing_body(p), "og_title": p.get("og_title", p["h1"]),
+        "keyword": p["keyword"], "priority": "0.9", "updated": p.get("updated", TODAY), "market": p.get("market", "za"),
+    }
+
+
+def post_page(mod) -> dict:
+    p = mod.POST
+    meta = f'<p class="byline">{person_chip("Renovo Studio, Cape Town")}<span>Published <time datetime="{p["published"]}">{fmt_date(p["published"])}</time> · Updated <time datetime="{p["updated"]}">{fmt_date(p["updated"])}</time></span></p>'
+    body = f'''<article class="post"><header class="wrap narrow post-head"><p class="eyebrow">Guide</p><h1>{esc(p["h1"])}</h1>{meta}</header>
+<div class="wrap narrow prose">{md(p["answer"])}{md(p["body"])}</div>
+{faq_block(p["faqs"], p.get("faq_h2", "Questions people ask"))}
+{cta_band(p["cta"][0], p["cta"][1])}</article>'''
+    return {"path": "/blog/" + p["slug"], "file": "blog/" + p["slug"] + ".html", "title": p["title"],
+            "description": p["description"], "h1": p["h1"], "trail": [("Home", "/"), ("Guides", "/blog"), (p["crumb"], "/blog/" + p["slug"])],
+            "faqs": p["faqs"], "post": {"published": p["published"], "updated": p["updated"]}, "nav": "/blog",
+            "body": body, "page_type": "WebPage", "keyword": p["keyword"], "priority": "0.7", "updated": p["updated"],
+            "summary": p["summary"]}
+
+
+def fmt_date(d: str) -> str:
+    y, m, dd = d.split("-")
+    months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    return f"{int(dd)} {months[int(m) - 1]} {y}"
+
+
+# --------------------------------------------------------------------------- OG images
+
+def og_image(slug: str, title: str, sub: str) -> str:
+    from PIL import Image, ImageDraw, ImageFont
+    out = ROOT / "assets/img/og" / f"{slug}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    W, H = 1200, 630
+    im = Image.new("RGB", (W, H), (246, 245, 241))
+    d = ImageDraw.Draw(im)
+    logo = Image.open(ROOT / "assets/img/renovo-logo.png").convert("RGBA")
+    logo = logo.resize((230, int(230 * logo.height / logo.width)))
+    im.paste(logo, (80, 70), logo)
+    big = ImageFont.truetype(str(ROOT / "tools/fonts/manrope-800.ttf"), 76)
+    small = ImageFont.truetype(str(ROOT / "tools/fonts/manrope-500.ttf"), 34)
+    words, lines, cur = title.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=big) > W - 160:
+            lines.append(cur); cur = w
+        else:
+            cur = t
+    lines.append(cur)
+    y = 210 if len(lines) <= 2 else 180
+    for l in lines[:3]:
+        d.text((80, y), l, font=big, fill=(11, 11, 11)); y += 92
+    d.rectangle([80, 540, 140, 546], fill=(23, 96, 63))
+    d.text((160, 522), sub, font=small, fill=(85, 85, 79))
+    im.save(out, optimize=True)
+    return "/assets/img/og/" + out.name
+
+
+# --------------------------------------------------------------------------- main
+
+def main() -> None:
+    from content import core
+    pages: list[dict] = []
+    landings = [importlib.import_module(f"content.landing.{m.stem}") for m in sorted((ROOT / "content/landing").glob("*.py")) if not m.stem.startswith("_")]
+    for m in landings:
+        LANDING_NAMES[m.PAGE["slug"]] = m.PAGE["crumb"]
+    posts = [importlib.import_module(f"content.blog.{m.stem}") for m in sorted((ROOT / "content/blog").glob("*.py")) if not m.stem.startswith("_")]
+
+    for m in landings:
+        pages.append(landing_page(m))
+    post_pages = [post_page(m) for m in posts]
+    pages += post_pages
+    pages += core.pages(sys.modules[__name__], post_pages)
+
+    used: dict[str, str] = {}
+    for p in pages:
+        slug = p["path"].strip("/").replace("/", "-") or "home"
+        p["og"] = og_image(slug, p.get("og_title", p["h1"]), O.OG_SUB if not p.get("post") else "A guide by Matthew Rissik · Renovo Studio")
+        kw = p.get("keyword")
+        if kw:
+            if kw in used:
+                raise SystemExit(f"keyword '{kw}' used twice: {used[kw]} and {p['path']}")
+            used[kw] = p["path"]
+        f = ROOT / p["file"]
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(render(p))
+
+    # sitemap
+    urls = [p for p in pages if not p.get("noindex")]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for p in urls:
+        sm.append(f'  <url><loc>{url_for(p["path"])}</loc><lastmod>{p.get("updated", TODAY)}</lastmod><priority>{p.get("priority", "0.6")}</priority></url>')
+    sm.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n")
+
+    # robots: allow everyone, AI crawlers named so the intent is explicit
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot"]
+    robots = "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n"
+    (ROOT / "robots.txt").write_text(robots)
+
+    # llms.txt
+    L = [f"# Renovo Studio", "", f"> {O.ORG_DESCRIPTION}", "",
+         "Renovo Studio is run by Matthew Rissik from Cape Town and works with businesses anywhere in South Africa, remotely.", "",
+         "## Prices", ""] + [f"- {p['name']}: {p['price']} ({p['time']})" for p in O.PACKAGES] + [f"- {O.TERMS}", "",
+         "## Pages", ""]
+    for p in urls:
+        L.append(f"- [{p['h1']}]({url_for(p['path'])}): {p['description']}")
+    L += ["", "## Contact", "", f"- Email: {O.EMAIL}"] + ([f"- WhatsApp: +{O.WHATSAPP}"] if O.WHATSAPP else [])
+    (ROOT / "llms.txt").write_text("\n".join(L) + "\n")
+
+    # RSS
+    items = "".join(
+        f"<item><title>{esc(p['h1'])}</title><link>{url_for(p['path'])}</link><guid>{url_for(p['path'])}</guid><description>{esc(p['description'])}</description><pubDate>{p['post']['published']}</pubDate></item>"
+        for p in post_pages)
+    (ROOT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Renovo Studio guides</title><link>{SITE}/blog</link><description>Guides for South African business owners about websites and Google.</description><language>en-za</language>{items}</channel></rss>\n')
+
+    # keyword log
+    kl = ["# Used keywords", "", "One primary keyword per page, never reused. Generated by tools/build.py.", "", "| Keyword | Page |", "|---|---|"]
+    kl += [f"| {k} | {v} |" for k, v in sorted(used.items())]
+    (ROOT / "content-guide/used-keywords.md").write_text("\n".join(kl) + "\n")
+
+    print(f"built {len(pages)} pages")
+    blockers = O.blockers()
+    if blockers:
+        print("\nGO-LIVE BLOCKERS (facts still to confirm, written around for now):")
+        for b in blockers:
+            print("  -", b)
+
+
+if __name__ == "__main__":
+    main()
