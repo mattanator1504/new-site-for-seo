@@ -121,31 +121,49 @@ def person_chip(note: str = "runs Renovo Studio, Cape Town") -> str:
 
 
 def search_sketch(query: str, title: str, url: str = "yourbusiness.co.za") -> str:
-    """Hero animation: a customer searches, finds you first, checks your site and calls.
-    Pure CSS, one 14s loop, with a pause button. Reduced motion shows a still frame."""
+    """Hero animation, Renovo's own story: day 1 you message me, day 2 I build it,
+    day 3 it's live, then the phone rings. Pure CSS, one 14s loop, pause button,
+    still frame for reduced motion."""
     head = title.split(" · ")[0]
     extra = title.split(" · ")[1] if " · " in title else "Call today"
-    n = len(query)
-    search_icon = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
     phone_icon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
-    ghost = '<div class="jr-ghost"><i></i><i></i><i></i></div>'
-    steps = [("They search", f"“{query}”"), ("They find you first", "Top of the results"), ("They check your site", "Clear, fast, one tap to call"), ("They call you", "A new customer")]
+    steps = [("Day 1", "You tell me what you do"), ("Day 2", "I build it and write the words"), ("Day 3", "Your new site goes live"), ("After that", "Customers find you and call")]
     steps_html = "".join(f'<li style="--i:{i}"><span class="jr-n">{i + 1}</span><span><b>{esc(a)}</b><small>{esc(c)}</small></span></li>' for i, (a, c) in enumerate(steps))
+    site = (f'<div class="jr-addr">{esc(url)}</div><div class="jr-hero jr-b" style="--d:1"><b>{esc(head)}</b><span>{esc(extra)}</span></div>'
+            f'<div class="jr-btns jr-b" style="--d:2"><span class="jr-call">{phone_icon}Call now</span><span class="jr-wa">WhatsApp</span></div>'
+            f'<div class="jr-ghost jr-b" style="--d:3"><i></i><i></i></div><div class="jr-tiles jr-b" style="--d:4"><i></i><i></i><i></i></div>')
     return f'''<div class="journey" data-journey>
-<div class="jr-stage" role="img" aria-label="Animation: a customer searches Google for “{esc(query)}”, finds your business at the top, opens your website and taps Call.">
+<div class="jr-stage" role="img" aria-label="Animation: on day 1 a business owner sends Matthew a message, on day 2 the website is built, on day 3 it goes live, and then a customer calls.">
  <div class="jr-phone"><div class="jr-notch"></div><div class="jr-screen">
-  <div class="jr-scene" style="--i:0"><div class="jr-bar">{search_icon}<span class="jr-q" style="--n:{n}">{esc(query)}</span></div>{ghost}{ghost}{ghost}</div>
-  <div class="jr-scene" style="--i:1"><div class="jr-bar">{search_icon}<span>{esc(query)}</span></div>
-   <div class="jr-hit"><span class="jr-url">{esc(url)}</span><span class="jr-title">{esc(head)}</span><span class="jr-meta">Open now · Call · WhatsApp</span><i class="jr-tap jr-tap1"></i></div>{ghost}{ghost}</div>
-  <div class="jr-scene jr-site" style="--i:2"><div class="jr-addr">{esc(url)}</div><div class="jr-hero"><b>{esc(head)}</b><span>{esc(extra)}</span></div>
-   <div class="jr-btns"><span class="jr-call">{phone_icon}Call now<i class="jr-tap jr-tap2"></i></span><span class="jr-wa">WhatsApp</span></div><div class="jr-ghost"><i></i><i></i></div><div class="jr-tiles"><i></i><i></i><i></i></div></div>
-  <div class="jr-scene jr-calling" style="--i:3"><span class="jr-av">{phone_icon}</span><b>Calling…</b><span>Your business</span></div>
+  <div class="jr-scene jr-chat" style="--i:0"><div class="jr-chat-head"><span class="jr-dot">M</span><span><b>Matthew</b><small>Renovo Studio</small></span></div>
+   <p class="jr-msg me">Hi Matthew. {esc(head)}. Can you build our website?</p>
+   <p class="jr-msg">Yes. Send me a few photos and I’ll do the rest.</p>
+   <p class="jr-msg me jr-late">Great, sending them now.</p></div>
+  <div class="jr-scene jr-site jr-building" style="--i:1">{site}<span class="jr-badge build">Building…</span></div>
+  <div class="jr-scene jr-site" style="--i:2">{site}<span class="jr-badge live">Live</span></div>
+  <div class="jr-scene jr-calling" style="--i:3"><span class="jr-av">{phone_icon}</span><b>Incoming call</b><span>New customer</span></div>
  </div></div>
- <div class="jr-toast"><span class="jr-av sm">{phone_icon}</span><span><b>New call</b><small>Found you on Google</small></span></div>
+ <div class="jr-toast"><span class="jr-av sm">{phone_icon}</span><span><b>New enquiry</b><small>From your website</small></span></div>
 </div>
 <div class="jr-side"><ol class="jr-steps">{steps_html}</ol>
 <button class="jr-pause" type="button" aria-pressed="false" onclick="var j=this.closest('[data-journey]'),p=j.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play':'Pause'">Pause</button></div>
 </div>'''
+
+
+def compare_block(h2: str = "The usual way, and the Renovo way") -> str:
+    rows = [("Time to launch", "Often weeks or months", "Usually 1–3 days"),
+            ("Who writes the words", "Often you", "I do"),
+            ("Price", "Can grow as the project goes", "Fixed before we start"),
+            ("Hosting", "A separate monthly bill", "Free while your site is with me"),
+            ("Who you deal with", "Different people at each stage", "Me, the whole way through")]
+    body = "".join(f'<tr><th scope="row">{esc(a)}</th><td class="old">{esc(b)}</td><td class="new">{esc(c)}</td></tr>' for a, b, c in rows)
+    return (f'<section><div class="wrap narrow"><h2>{esc(h2)}</h2><div class="table-wrap"><table class="compare"><thead><tr><th scope="col"><span class="sr">What</span></th>'
+            f'<th scope="col">The usual way</th><th scope="col">With Renovo</th></tr></thead><tbody>{body}</tbody></table></div></div></section>')
+
+
+def names_strip() -> str:
+    names = [w["name"] for w in O.PROJECTS if w.get("url") or w["slug"] in O.LOCAL_TILES][:7]
+    return '<div class="names"><div class="wrap"><span>Recent websites for</span> ' + " · ".join(f"<b>{esc(n)}</b>" for n in names) + "</div></div>"
 
 
 def where_you_show(query: str = "geyser repairs bryanston", url: str = "yourbusiness.co.za", slug: str = "geyser-repairs-bryanston", head: str = "Geyser repairs in Bryanston") -> str:
@@ -155,11 +173,18 @@ def where_you_show(query: str = "geyser repairs bryanston", url: str = "yourbusi
  <div class="serp-block"><span class="serp-label">Google Business Profile</span>
   <div class="serp-map"><i class="pin"></i><i class="pin you"></i><i class="pin"></i></div>
   <div class="serp-row"><b>Your Business</b><span class="stars">★★★★★</span><span class="chip">Call</span></div></div>
- <div class="serp-block"><span class="serp-label">A page for the search (SEO)</span>
+ <div class="serp-block"><span class="serp-label">A page for that search</span>
   <span class="jr-url">{esc(url)} › {esc(slug)}</span><span class="jr-title">{esc(head)}</span><div class="jr-ghost"><i></i><i></i></div></div>
  <div class="serp-block"><span class="serp-label">Your website</span>
   <div class="serp-site"><b>{esc(head)}</b><div class="jr-btns"><span class="jr-call">Call now</span><span class="jr-wa">WhatsApp</span></div></div></div>
 </div>'''
+
+
+def seo_hero_visual(query: str, title: str, url: str = "yourbusiness.co.za") -> str:
+    """SEO pages get their own hero: the results page for one search, not the build story."""
+    head = title.split(" · ")[0]
+    slug = re.sub(r"[^a-z0-9]+", "-", head.lower()).strip("-")
+    return f'<div class="seo-visual">{where_you_show(query, url, slug, head)}</div>'
 
 
 def at_a_glance(rows: list[tuple[str, str]], caption: str) -> str:
@@ -379,6 +404,7 @@ def render(page: dict) -> str:
 <meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Renovo Studio guides" href="/feed.xml">
 <style>{CSS}</style>
 <script type="application/ld+json">{graph}</script>
@@ -412,7 +438,7 @@ def landing_body(p: dict) -> str:
 <ul class="facts">{"".join(f"<li>{inline(f)}</li>" for f in facts)}</ul>
 {cta_buttons(label)}
 {person_chip()}
-</div>{search_sketch(*p["search"])}</div></section>'''
+</div>{seo_hero_visual(*p["search"]) if seo else search_sketch(*p["search"])}</div></section>'''
     glance = f'<section class="tight"><div class="wrap narrow">{md(p["answer"])}{at_a_glance(glance_rows, p["glance_caption"])}</div></section>'
     proof = proof_block(intro=p.get("proof_intro")) + f'<div class="wrap after-proof">{cta_buttons(label)}</div>'
     problem = section(p["problem"][0], p["problem"][1])

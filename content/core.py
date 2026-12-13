@@ -33,13 +33,14 @@ def pages(b, posts: list[dict]) -> list[dict]:
          "Yes. I’m based in Cape Town and work with clients in South Africa and the US. Everything happens over WhatsApp, email or video calls, so being in a different city or country isn’t a problem."),
     ]
     home = f'''<section class="hero"><div class="wrap hero-grid"><div>
-<p class="eyebrow">Website design and SEO · Cape Town</p>
-<h1>Websites and SEO for small businesses that want more calls</h1>
-<p class="lede">Someone near you is searching for what you do right now. I build the website they land on, write the words for it, and set it up so calling or messaging you takes one tap. Most sites are live within 1–3 days.</p>
+<p class="eyebrow">Websites and SEO for small businesses</p>
+<h1>A new website by <em>the end of the week</em></h1>
+<p class="lede">Tell me about your business on day one, and your new site can be live by day three. I write the words, set up free hosting and make it easy for customers to call or message you. When you want more people finding you on Google, I do SEO too.</p>
 {facts(O.INTL_WEB_FACTS)}
 {b.cta_buttons()}
 {b.person_chip()}
 </div>{b.search_sketch("roofer st louis", "Roofing contractor in St. Louis · Free estimate", "yourbusiness.com")}</div></section>
+{b.names_strip()}
 <section><div class="wrap">
 <h2>Recent websites</h2>
 <p class="lead">A few sites I’ve built for a builder, a cabinetry studio and an artwork installer. Click through to see them live, or see <a href="/work">all my work</a>.</p>
@@ -49,12 +50,12 @@ def pages(b, posts: list[dict]) -> list[dict]:
 {b.proof_block(h2="How one site did on Google", work=False)}
 <section><div class="wrap">
 <h2>What I can help with</h2>
-<div class="split-serp"><div class="cards stack">
+<div class="cards">
 <div class="card"><h3>Websites</h3><p>A site that tells people what you do, where you work and how to reach you. I write the words too, so you don’t have to. Most are live in 1–3 days.</p><p><a href="/websites">Small business websites</a></p></div>
 <div class="card"><h3>SEO</h3><p>Monthly work to help you show up for more searches: new pages for each service and area, fixes to the site and your Google Business Profile. You get a report every month.</p><p><a href="/seo">SEO for small businesses</a></p></div>
 </div>
-{b.where_you_show("deck repair pelham", "yourbusiness.com", "deck-repair-pelham", "Deck repair in Pelham, NH")}</div>
 </div></section>
+{b.compare_block()}
 {b.steps_block()}
 <section><div class="wrap">
 <h2>Based in South Africa?</h2>
@@ -72,7 +73,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
 {b.cta_band("Ready to get started?", "Tell me what you do and where you work, and I’ll get back to you with a quote and a date.")}'''
     out.append({"path": "/", "file": "index.html", "title": "Websites and SEO for Small Businesses | Renovo Studio",
                 "description": "Websites and SEO for small businesses in South Africa and the US. Most sites are live in 1–3 days, with a fixed price agreed before any work starts.",
-                "h1": "Websites and SEO for small businesses that want more calls", "og_title": "Websites and SEO for small businesses",
+                "h1": "A new website by the end of the week", "og_title": "A new website by the end of the week",
                 "trail": [("Home", "/")], "faqs": home_faqs, "body": home, "keyword": "websites and seo for small businesses", "priority": "1.0",
                 "service": {"name": "Website design", "type": "Website design"}})
 
@@ -120,6 +121,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <li><strong>The words, written for you,</strong> based on what your customers search for.</li>
 <li><strong>Free hosting</strong> for as long as your site is with me, set up so the site is live the day it’s finished.</li></ul>
 </div></section>
+{b.compare_block()}
 {b.steps_block()}
 {b.faq_block(web_faqs, "Common questions about websites")}
 <section><div class="wrap"><h2 class="h3">Website design in South Africa</h2>{chips(O.FOOTER_WEB)}</div></section>
@@ -150,10 +152,10 @@ def pages(b, posts: list[dict]) -> list[dict]:
 {facts(O.INTL_SEO_FACTS)}
 {b.cta_buttons("Ask me about SEO")}
 {b.person_chip()}
-</div>{b.search_sketch("physio rondebosch", "Physiotherapist in Rondebosch · Book online")}</div></section>
+</div>{b.seo_hero_visual("physio rondebosch", "Physiotherapist in Rondebosch")}</div></section>
 {b.proof_block(h2="How one site did on Google", work=False)}
-<section><div class="wrap split-serp">
-<div><h2>What I do each month</h2>
+<section><div class="wrap narrow">
+<h2>What I do each month</h2>
 <h3>Pages for the searches you’re missing</h3>
 <p>Most small business sites have a single services page. But people search for one thing in one place, like “geyser repairs Bryanston” or “deck repair Pelham”. A page written for that search stands a much better chance of showing up.</p>
 <h3>Fixes to the site</h3>
@@ -162,8 +164,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <p>That’s the listing that appears in the map results. I keep it complete, consistent with your website and regularly updated.</p>
 <h3>A report you can actually read</h3>
 <p>Each month you get a short summary of what I did, which pages went live and what Google Search Console is showing. Plain English, no jargon.</p>
-</div>
-{b.where_you_show()}</div></section>
+</div></section>
 {b.steps_block("How it works", O.SEO_STEPS)}
 {b.faq_block(seo_faqs, "Common questions about SEO")}
 <section><div class="wrap"><h2 class="h3">SEO in South Africa</h2>{chips(O.FOOTER_SEO)}</div></section>

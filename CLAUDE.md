@@ -23,5 +23,5 @@
 - Pages are generated. Edit `content/` (core pages in `content/core.py`, landing pages in `content/landing/*.py`, guides in `content/blog/*.py`), never the HTML.
 - `python3 tools/build.py` writes every page, `sitemap.xml`, `robots.txt`, `llms.txt`, `feed.xml` and OG images (`assets/img/og/`).
 - `python3 tools/check.py` must report **0 problems** (titles, descriptions, H1, canonical, schema, images, links, banned phrases, em dashes, hidden characters).
-- Design: `assets/css/site.css` (inlined into every page). Calm, one accent colour (green). Motion tells a story: the hero journey (search, find, check, call) with a pause button and a still frame for reduced motion, plus the map pin in the "where you show up" illustration. No decorative motion beyond that.
+- Design: `assets/css/site.css` (inlined into every page). Calm, one accent colour (green), Instrument Serif headings, deep-green hero and CTA band, numbered sections. Website pages show the build story in the hero; SEO pages show the results-page illustration instead. Motion tells a story: the hero journey (search, find, check, call) with a pause button and a still frame for reduced motion, plus the map pin in the "where you show up" illustration. No decorative motion beyond that.
 - Hosting: Vercel with `cleanUrls`. Old URLs are redirected in `vercel.json`.

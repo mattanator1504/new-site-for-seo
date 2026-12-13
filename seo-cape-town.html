@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Renovo Studio guides" href="/feed.xml">
 <style>@font-face{font-family:"Manrope";src:url(/assets/fonts/manrope-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--bg:#f6f5f1;--band:#ecebe6;--card:#fff;--ink:#0b0b0b;--ink2:#2b2b28;--muted:#55554f;--line:rgba(11,11,11,.13);--accent:#17603f;--accent-d:#0f4a30;--accent-soft:#e2eee6;--r:14px;--max:1120px;--g:clamp(18px,4vw,40px)}
@@ -153,13 +154,41 @@ section.tight{padding-top:8px}
 @keyframes jr-step{0%{color:var(--muted)}2.5%,23%{color:var(--accent)}25%,100%{color:var(--muted)}}
 @media (max-width:560px){.journey{grid-template-columns:1fr;justify-items:center}.jr-side{width:100%}.jr-steps{grid-template-columns:1fr 1fr;gap:12px}.jr-steps small{display:none}}
 
+
+/* journey: chat, build, live */
+.jr-chat{background:#f3f2ee;padding-top:36px;gap:10px}
+.jr-chat-head{display:flex;align-items:center;gap:8px;padding:0 4px 8px;border-bottom:1px solid var(--line)}
+.jr-chat-head b{display:block;font-size:.8rem}.jr-chat-head small{display:block;font-size:.66rem;color:var(--muted)}
+.jr-dot{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.jr-msg{margin:0;max-width:82%;font-size:.74rem;line-height:1.35;background:#fff;border-radius:12px 12px 12px 4px;padding:8px 10px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.jr-msg.me{align-self:flex-end;background:#d9f2e4;border-radius:12px 12px 4px 12px}
+
+.jr-badge{position:absolute;right:10px;top:56px;font-size:.64rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.jr-badge.build{background:var(--band);color:var(--ink)}
+.jr-badge.live{background:#fff;color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.compare td.old{color:var(--muted)}
+.compare td.new{font-weight:700;color:var(--ink)}
+.compare thead th:last-child{color:var(--accent)}
+.names{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font-size:.9rem;color:var(--muted)}
+.names b{color:var(--ink);font-weight:600;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+ .jr-late{animation:jr-late 14s infinite both}
+ .jr-building .jr-b{animation:jr-build 14s calc(3.5s + var(--d)*.45s) infinite both}
+ .jr-badge.build{animation:jr-blink 1s ease-in-out infinite}
+ .jr-badge.live{animation:jr-live 14s infinite both}
+}
+@keyframes jr-late{0%,11%{opacity:0;transform:translateY(6px)}13%,100%{opacity:1;transform:none}}
+@keyframes jr-build{0%{opacity:0;transform:translateY(10px) scale(.98)}4%,21%{opacity:1;transform:none}23%,100%{opacity:0}}
+@keyframes jr-blink{50%{opacity:.45}}
+@keyframes jr-live{0%,51%{transform:scale(.6);opacity:0}54%{transform:scale(1.12);opacity:1}57%,100%{transform:none;opacity:1}}
+
 /* where you show up on Google */
 .split-serp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:start}
 .cards.stack{grid-template-columns:1fr}
 @media (max-width:860px){.split-serp{grid-template-columns:1fr}}
 .serp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 18px 40px rgba(11,11,11,.06)}
 .serp-block{position:relative;border:1px solid var(--line);border-radius:12px;padding:26px 14px 12px;display:flex;flex-direction:column;gap:4px}
-.serp-label{position:absolute;top:-10px;left:12px;background:var(--ink);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.serp-label{position:absolute;top:-11px;left:12px;background:var(--accent-soft);color:var(--accent-d);border:1px solid var(--accent);font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 10px}
 .serp-map{position:relative;height:78px;border-radius:8px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(var(--line) 1px,transparent 1px) 0 0/34px 34px,var(--band)}
 .pin{position:absolute;top:32%;left:22%;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#9a9a92}
 .pin:nth-child(3){left:72%;top:52%}
@@ -273,6 +302,99 @@ tbody th{font-weight:700;width:34%}
 .plain a{color:var(--ink2)}
 .foot-base{color:var(--muted);font-size:.85rem;margin-top:24px}
 @media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* ===================================================================
+   Renovo design system: editorial serif headings, deep-green hero and
+   CTA, numbered rail sections, ruled (not boxed) content, timeline steps.
+   Overrides the base rules above.
+   =================================================================== */
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif-italic-latin.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{--deep:#0f2e21;--cream:#f3efe4;--mint:#a8dcbc;--bg:#f7f5ef}
+h1,h2{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.012em;line-height:1.04}
+h1{font-size:clamp(2.7rem,6.6vw,5.4rem)}
+h2{font-size:clamp(2rem,3.4vw,2.9rem)}
+h2.h3{font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;line-height:1.3}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+.btn,.btn-2{border-radius:999px}
+.band{background:none}
+
+/* hero: deep green, centred headline, the story below it */
+.crumbs{background:var(--deep)}
+.crumbs ol{color:#93ad9f;padding-bottom:0}
+.crumbs a{color:#c9dccf}
+.hero{background:var(--deep);color:var(--cream);padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(44px,6vw,80px)}
+.hero h1,.hero h2,.hero h3{color:var(--cream)}
+.hero h1 em{color:var(--mint)}
+.hero .eyebrow{color:var(--mint)}
+.hero .lede,.hero p:not(.jr-msg){color:#d3e2d8}
+.hero a:not(.btn):not(.btn-2){color:var(--mint)}
+.hero .btn{background:var(--cream);border-color:var(--cream);color:var(--deep)}
+.hero .btn:hover{background:#fff;border-color:#fff;color:var(--deep)}
+.hero .btn-2{border-color:rgba(243,239,228,.55);color:var(--cream)}
+.hero .btn-2:hover{background:var(--cream);color:var(--deep)}
+.hero .facts li::before{border-color:var(--mint)}
+.hero .person span{color:#a9c2b4}
+.hero .form{color:var(--ink)}
+.hero .form p{color:var(--muted)}
+.hero-grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(36px,5vw,56px)}
+.hero-grid>div:first-child{max-width:860px;display:flex;flex-direction:column;align-items:center}
+.hero-grid .lede{margin-left:auto;margin-right:auto}
+.hero-grid .facts,.hero-grid .btns{justify-content:center}
+.hero .journey{grid-template-columns:1fr;justify-items:center;width:100%;max-width:900px;gap:28px;text-align:left}
+.hero .jr-stage{padding:0 0 22px}
+.hero .jr-phone{border-color:#06140e;box-shadow:0 0 0 1px rgba(243,239,228,.14),0 40px 80px -30px rgba(0,0,0,.6)}
+.hero .jr-side{width:100%;align-items:center}
+.hero .jr-steps{--muted:#93ad9f;--accent:var(--mint);width:100%;grid-template-columns:repeat(4,1fr);gap:0;position:relative;padding-top:20px;border-top:1px solid rgba(243,239,228,.22)}
+.hero .jr-steps li{flex-direction:column;gap:6px;padding-right:12px}
+.hero .jr-n{border:0;width:auto;height:auto;font:400 1.9rem/1 "Instrument Serif",Georgia,serif}
+.hero .jr-steps b{font-size:1rem}
+.hero .jr-pause{color:var(--cream);border-color:rgba(243,239,228,.35)}
+@media (max-width:640px){.hero .jr-steps{grid-template-columns:1fr 1fr;row-gap:16px}}
+
+/* sections: hairline rules, numbered headings, rail layout for prose */
+main{counter-reset:sec}
+main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px solid var(--line)}
+main section:not(.hero):not(.cta-band) .wrap>h2:first-child:not(.h3)::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);display:block;font:700 .78rem/1 "Manrope",system-ui,sans-serif;letter-spacing:.14em;color:var(--accent);margin-bottom:16px}
+@media (min-width:900px){
+ main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow{max-width:var(--max);display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);column-gap:clamp(32px,6vw,88px)}
+ main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>*{grid-column:2;min-width:0}
+ main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>h2:first-child{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:96px}
+ main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>p{max-width:68ch}
+}
+
+/* ruled content instead of boxes */
+.card,.price,.steps li{background:none;border:0;border-radius:0}
+.card{border-top:2px solid var(--ink);padding:18px 0 0}
+.price{border-top:2px solid var(--ink);padding:18px 0 0}
+.price.featured{border:0;border-top:5px solid var(--accent)}
+.price .amount{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.proof-stat{background:none;border:0;border-left:3px solid var(--accent);border-radius:0;padding:4px 0 4px 24px}
+.proof-stat dd{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.4rem,4vw,3.4rem);letter-spacing:-.01em}
+.table-wrap{border-radius:0;border-left:0;border-right:0;background:none}
+.chips{gap:6px 22px}
+.chips a{border:0;border-bottom:1px solid currentColor;border-radius:0;background:none;padding:2px 0}
+.faq summary{font-weight:600}
+
+/* steps as a timeline */
+.steps{gap:0 24px;border-top:2px solid var(--ink);margin-top:2em}
+.steps li{position:relative;padding:22px 0 0}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;width:auto;height:auto;background:none;border-radius:0;color:var(--accent);font:400 2.6rem/1 "Instrument Serif",Georgia,serif;margin:0 0 10px}
+.steps li::after{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+
+/* closing band */
+.cta-band{background:var(--deep);color:var(--cream)}
+.cta-band h2{color:var(--cream);font-size:clamp(2.4rem,5vw,4rem)}
+.cta-band p{color:#d3e2d8}
+.cta-band .btn{background:var(--cream);border-color:var(--cream);color:var(--deep)}
+.cta-band .btn:hover{background:#fff;color:var(--deep)}
+.crumbs{box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}
+.hero .form .btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero .form .btn:hover{background:var(--deep);border-color:var(--deep);color:#fff}
+.hero+section{padding-top:clamp(40px,5vw,64px)}
+.jr-stage{color:var(--ink)}
+.seo-visual{max-width:520px;margin:clamp(28px,4vw,44px) auto 0;color:var(--ink);text-align:left}
+.seo-visual .serp{box-shadow:0 30px 60px rgba(0,0,0,.35);border:0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "WebPage", "@id": "https://renovostudio.co/seo-cape-town#page", "url": "https://renovostudio.co/seo-cape-town", "name": "SEO Company Cape Town · From R600 a Month", "description": "SEO company in Cape Town: monthly area pages, Google Business Profile work for the map box, technical fixes and a report. Price agreed before anything starts.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/seo-cape-town#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/seo-cape-town#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "SEO", "item": "https://renovostudio.co/seo"}, {"@type": "ListItem", "position": 3, "name": "SEO Cape Town", "item": "https://renovostudio.co/seo-cape-town"}]}, {"@type": "FAQPage", "@id": "https://renovostudio.co/seo-cape-town#faq", "mainEntity": [{"@type": "Question", "name": "How long does SEO take in Cape Town?", "acceptedAnswer": {"@type": "Answer", "text": "Usually several months. Google can pick up a new page within days, and a filled-in Business Profile often starts showing in the map box before the website climbs. Ranking for a search other Cape Town businesses want takes steady work over a few months. Each report shows you what moved and what didn’t."}}, {"@type": "Question", "name": "How much does SEO cost in Cape Town?", "acceptedAnswer": {"@type": "Answer", "text": "SEO starts from R600 a month. The exact price depends on how many services and areas you want covered and how much the site needs fixing first. A plumber who covers the Northern Suburbs needs less than a clinic with branches in three areas. You get the monthly price before any work starts."}}, {"@type": "Question", "name": "Do you guarantee rankings?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google decides who ranks, and it changes how it decides all the time, so nobody can honestly promise you a position. What I can promise is the work each month, and I’ll show you what Search Console says about it."}}, {"@type": "Question", "name": "Should I do SEO or Google Ads in Cape Town?", "acceptedAnswer": {"@type": "Answer", "text": "Ads put you at the top from the day they go live and stop the day you stop paying. SEO is slower, and the pages keep working once they’re built. If you need calls this month, run ads. Many businesses run a small ads budget while SEO builds up."}}, {"@type": "Question", "name": "Can you do SEO on my existing website?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. I look at the site first and tell you what I’d fix, in order. If it’s too slow or too thin to fix sensibly, I’ll tell you that too. A new website from R999 can cost less than months of patching an old one."}}, {"@type": "Question", "name": "Can I show up in the map box all over Cape Town?", "acceptedAnswer": {"@type": "Answer", "text": "Not everywhere. The map box leans heavily on distance, so a business in Bellville will rarely appear there for a search in Muizenberg. Good area pages can still rank in the ordinary results across the city. Most businesses do well by winning the map box near them and letting their pages cover the rest."}}]}, {"@type": "Service", "@id": "https://renovostudio.co/seo-cape-town#service", "name": "SEO in Cape Town", "serviceType": "Search engine optimisation", "provider": {"@id": "https://renovostudio.co/#org"}, "url": "https://renovostudio.co/seo-cape-town", "areaServed": [{"@type": "City", "name": "Cape Town"}, {"@type": "City", "name": "Bellville"}, {"@type": "City", "name": "Durbanville"}, {"@type": "City", "name": "Somerset West"}], "offers": {"@type": "Offer", "priceCurrency": "ZAR", "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": 600, "priceCurrency": "ZAR", "unitText": "MONTH"}}}]}</script>
 </head>
@@ -292,21 +414,16 @@ tbody th{font-weight:700;width:34%}
 <ul class="facts"><li>From <strong>R600</strong> a month</li><li>Exact price agreed <strong>before</strong> anything starts</li><li>A report every month</li></ul>
 <div class="btns"><a class="btn" href="/contact">Ask me about SEO <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
 <div class="person"><img src="/assets/img/site/matthew-rissik-sm.webp" width="56" height="75" alt="Matthew Rissik, founder of Renovo Studio" fetchpriority="high"><p><strong>Matthew Rissik</strong><span>runs Renovo Studio, Cape Town</span></p></div>
-</div><div class="journey" data-journey>
-<div class="jr-stage" role="img" aria-label="Animation: a customer searches Google for “electrician durbanville”, finds your business at the top, opens your website and taps Call.">
- <div class="jr-phone"><div class="jr-notch"></div><div class="jr-screen">
-  <div class="jr-scene" style="--i:0"><div class="jr-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="jr-q" style="--n:23">electrician durbanville</span></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div></div>
-  <div class="jr-scene" style="--i:1"><div class="jr-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>electrician durbanville</span></div>
-   <div class="jr-hit"><span class="jr-url">yourbusiness.co.za</span><span class="jr-title">Electrician in Durbanville</span><span class="jr-meta">Open now · Call · WhatsApp</span><i class="jr-tap jr-tap1"></i></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div></div>
-  <div class="jr-scene jr-site" style="--i:2"><div class="jr-addr">yourbusiness.co.za</div><div class="jr-hero"><b>Electrician in Durbanville</b><span>Call now</span></div>
-   <div class="jr-btns"><span class="jr-call"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call now<i class="jr-tap jr-tap2"></i></span><span class="jr-wa">WhatsApp</span></div><div class="jr-ghost"><i></i><i></i></div><div class="jr-tiles"><i></i><i></i><i></i></div></div>
-  <div class="jr-scene jr-calling" style="--i:3"><span class="jr-av"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><b>Calling…</b><span>Your business</span></div>
- </div></div>
- <div class="jr-toast"><span class="jr-av sm"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><b>New call</b><small>Found you on Google</small></span></div>
-</div>
-<div class="jr-side"><ol class="jr-steps"><li style="--i:0"><span class="jr-n">1</span><span><b>They search</b><small>“electrician durbanville”</small></span></li><li style="--i:1"><span class="jr-n">2</span><span><b>They find you first</b><small>Top of the results</small></span></li><li style="--i:2"><span class="jr-n">3</span><span><b>They check your site</b><small>Clear, fast, one tap to call</small></span></li><li style="--i:3"><span class="jr-n">4</span><span><b>They call you</b><small>A new customer</small></span></li></ol>
-<button class="jr-pause" type="button" aria-pressed="false" onclick="var j=this.closest('[data-journey]'),p=j.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play':'Pause'">Pause</button></div>
-</div></div></section><section class="tight"><div class="wrap narrow"><p>SEO for a Cape Town business is monthly work, and it usually takes several months before you move up for the searches other businesses want too. Most local calls start in the map box, which normally shows three businesses above the ordinary results, so your Google Business Profile gets as much attention as your website. We agree the monthly price before any work begins, based on how many services and areas you cover.</p><div class="table-wrap glance"><table><caption>SEO in Cape Town at a glance</caption><tbody><tr><th scope="row">Each month</th><td>Area and service pages, technical fixes, Google Business Profile updates</td></tr><tr><th scope="row">Areas</th><td>Southern and Northern Suburbs, Atlantic Seaboard, City Bowl, Helderberg, Blouberg, South Peninsula</td></tr><tr><th scope="row">Price</th><td>From R600 a month, exact price agreed before anything starts</td></tr><tr><th scope="row">Report</th><td>Monthly, with Google Search Console numbers</td></tr><tr><th scope="row">Where I am</th><td>Cape Town. We talk on WhatsApp, a call or email.</td></tr></tbody></table></div></div></section><section class="band" id="proof"><div class="wrap">
+</div><div class="seo-visual"><div class="serp" role="img" aria-label="Example Google results page for “electrician durbanville”, showing your business in the map results and in the normal results, linking to a page about that service.">
+ <div class="jr-bar serp-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>electrician durbanville</span></div>
+ <div class="serp-block"><span class="serp-label">Google Business Profile</span>
+  <div class="serp-map"><i class="pin"></i><i class="pin you"></i><i class="pin"></i></div>
+  <div class="serp-row"><b>Your Business</b><span class="stars">★★★★★</span><span class="chip">Call</span></div></div>
+ <div class="serp-block"><span class="serp-label">A page for that search</span>
+  <span class="jr-url">yourbusiness.co.za › electrician-in-durbanville</span><span class="jr-title">Electrician in Durbanville</span><div class="jr-ghost"><i></i><i></i></div></div>
+ <div class="serp-block"><span class="serp-label">Your website</span>
+  <div class="serp-site"><b>Electrician in Durbanville</b><div class="jr-btns"><span class="jr-call">Call now</span><span class="jr-wa">WhatsApp</span></div></div></div>
+</div></div></div></section><section class="tight"><div class="wrap narrow"><p>SEO for a Cape Town business is monthly work, and it usually takes several months before you move up for the searches other businesses want too. Most local calls start in the map box, which normally shows three businesses above the ordinary results, so your Google Business Profile gets as much attention as your website. We agree the monthly price before any work begins, based on how many services and areas you cover.</p><div class="table-wrap glance"><table><caption>SEO in Cape Town at a glance</caption><tbody><tr><th scope="row">Each month</th><td>Area and service pages, technical fixes, Google Business Profile updates</td></tr><tr><th scope="row">Areas</th><td>Southern and Northern Suburbs, Atlantic Seaboard, City Bowl, Helderberg, Blouberg, South Peninsula</td></tr><tr><th scope="row">Price</th><td>From R600 a month, exact price agreed before anything starts</td></tr><tr><th scope="row">Report</th><td>Monthly, with Google Search Console numbers</td></tr><tr><th scope="row">Where I am</th><td>Cape Town. We talk on WhatsApp, a call or email.</td></tr></tbody></table></div></div></section><section class="band" id="proof"><div class="wrap">
 <h2>Websites I’ve built, and how one did on Google</h2><p class="lead">Silver Solutions Logistics, a South African logistics company, had its website rebuilt with SEO in the foundations. These are its Google Search Console numbers across 16 months.</p>
 <div class="proof"><div class="proof-stat"><p class="tag">Logistics · South Africa · website redesign</p><h3>Silver Solutions Logistics</h3><p>Website redesign with SEO built in. Google Search Console, 16 months from December 2024.</p><dl><div><dt>Clicks from Google</dt><dd>2.11K</dd></div><div><dt>Times shown on Google</dt><dd>60.4K</dd></div><div><dt>Average position</dt><dd>7.2</dd></div></dl><p class="small">Source: Google Search Console.</p></div>
 <img class="proof-img" src="/assets/img/work/silver-solutions-card.webp" srcset="/assets/img/work/silver-solutions-card-480.webp 480w, /assets/img/work/silver-solutions-card.webp 800w" sizes="(min-width: 900px) 520px, 92vw" width="800" height="600" alt="Silver Solutions logo" loading="lazy" decoding="async"></div><ul class="tiles"><li class="tile"><img src="/assets/img/work/browns-picture-hanging-card.webp" srcset="/assets/img/work/browns-picture-hanging-card-480.webp 480w, /assets/img/work/browns-picture-hanging-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Browns Picture Hanging logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Browns Picture Hanging</h3><span class="pill">Website</span></div><p>Website for a Cape Town picture hanging and artwork installation service.</p><a class="visit" href="https://www.brownspicturehanging.co.za/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (Browns Picture Hanging, opens in a new tab)</span></a></li><li class="tile"><img src="/assets/img/work/cape-town-dentist-card.webp" srcset="/assets/img/work/cape-town-dentist-card-480.webp 480w, /assets/img/work/cape-town-dentist-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Cape Town Dentist logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Cape Town Dentist</h3><span class="pill">Website</span></div><p>Website for an emergency dental practice in Cape Town.</p></li></ul></div></section><div class="wrap after-proof"><div class="btns"><a class="btn" href="/contact">Ask me about SEO <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div></div><section><div class="wrap narrow"><h2>Why a Cape Town business can rank and still miss the calls</h2><p>A lot of Cape Town websites have a single page that says “we serve Cape Town and surrounds”. The trouble is that people rarely search like that.</p>
