@@ -39,35 +39,17 @@ def pages(b, posts: list[dict]) -> list[dict]:
 {facts(O.INTL_WEB_FACTS)}
 {b.cta_buttons()}
 </div>{b.reno_sketch("roofer st louis", "Roofing contractor in St. Louis · Free estimate", "yourbusiness.com")}</div></section>
-{b.names_strip()}
 <section><div class="wrap">
 <h2>Recent websites</h2>
 <p class="lead">A few sites I’ve built for a builder, a cabinetry studio and an artwork installer. Click through to see them live, or see <a href="/work">all my work</a>.</p>
 {b.featured_work(3)}
 <p style="margin-top:2.4em"><a class="btn btn-2" href="/work">See all work <span aria-hidden="true">→</span></a></p>
 </div></section>
-{b.proof_block(h2="How one site did on Google", work=False)}
-<section><div class="wrap">
-<h2>What I can help with</h2>
-<div class="cards">
-<div class="card"><h3>Websites</h3><p>A site that tells people what you do, where you work and how to reach you. I write the words too, so you don’t have to. Most are live in 1–3 days.</p><p><a href="/websites">Small business websites</a></p></div>
-<div class="card"><h3>SEO</h3><p>Monthly work to help you show up for more searches: new pages for each service and area, fixes to the site and your Google Business Profile. You get a report every month.</p><p><a href="/seo">SEO for small businesses</a></p></div>
-</div>
-</div></section>
+{b.panels_block()}
 {b.compare_block()}
+{b.proof_block(h2="How one site did on Google", work=False)}
 {b.steps_block()}
-<section><div class="wrap">
-<h2>Based in South Africa?</h2>
-<p class="lead">Pick your city to see rand pricing and more about working together.</p>
-{chips(O.FOOTER_WEB + O.FOOTER_SEO)}
-</div></section>
-<section class="band"><div class="wrap split">
-<img src="/assets/img/site/matthew-rissik.webp" width="480" height="640" alt="Matthew Rissik, smiling with arms crossed, in front of vineyards and mountains" loading="lazy" decoding="async">
-<div><h2>Who you’ll work with</h2>
-<p>I’m Matthew Rissik, and I run Renovo Studio from Cape Town. I’m your point of contact from the first message until your site is live, and I bring in specialists when a project needs them.</p>
-<p>I’ve built websites and done SEO for businesses in South Africa and the US, from builders and roofers to a dental practice and a logistics company. You can see them on <a href="/work">the work page</a>.</p>
-<p><a href="/about">More about me</a></p></div>
-</div></section>
+{b.note_block()}
 {b.faq_block(home_faqs, "Common questions")}
 {b.cta_band("Ready to get started?", "Tell me what you do and where you work, and I’ll get back to you with a quote and a date.")}'''
     out.append({"path": "/", "file": "index.html", "title": "Websites and SEO for Small Businesses | Renovo Studio",
@@ -162,7 +144,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <h3>A report you can actually read</h3>
 <p>Each month you get a short summary of what I did, which pages went live and what Google Search Console is showing. Plain English, no jargon.</p>
 </div></section>
-{b.steps_block("How it works", O.SEO_STEPS)}
+{b.steps_block(steps=O.SEO_STEPS)}
 {b.faq_block(seo_faqs, "Common questions about SEO")}
 <section><div class="wrap"><h2 class="h3">SEO in South Africa</h2>{chips(O.FOOTER_SEO)}</div></section>
 {b.cta_band("Not sure where to start?", "Send me your website and I’ll tell you what I’d work on first and what it would cost each month.", "Ask me about SEO")}'''
@@ -266,19 +248,19 @@ def pages(b, posts: list[dict]) -> list[dict]:
                 "description": "How Renovo Studio handles your information: no cookies or analytics on this website, and enquiries used only to reply and quote, in line with POPIA.",
                 "h1": "Privacy", "trail": [("Home", "/"), ("Privacy", "/privacy")], "body": privacy, "noindex": True})
 
-    # ------------------------------------------------------------------ guides index
+    # ------------------------------------------------------------------ blog index
     items = "".join(
         f'<li class="card"><h2 class="h3"><a href="{p["path"]}">{esc(p["h1"])}</a></h2><p>{esc(p["summary"])}</p><p class="small">Updated {b.fmt_date(p["post"]["updated"])}</p></li>'
         for p in posts)
     guides = f'''<section class="hero"><div class="wrap narrow">
-<p class="eyebrow">Guides</p>
-<h1>Guides for South African business owners</h1>
+<p class="eyebrow">Blog</p>
+<h1>The Renovo Studio blog</h1>
 <p class="lede">Plain answers to the questions people ask before they pay for a website: what it costs, how long it takes and why it isn’t showing on Google.</p>
 <ul class="post-list">{items}</ul>
 </div></section>'''
-    out.append({"path": "/blog", "file": "blog.html", "title": "Website Guides for South African Businesses | Renovo Studio",
-                "description": "Guides for South African business owners: website costs, domains, hosting and getting found on Google, written by Matthew Rissik of Renovo Studio.",
-                "h1": "Guides for South African business owners", "trail": [("Home", "/"), ("Guides", "/blog")], "nav": "/blog",
+    out.append({"path": "/blog", "file": "blog.html", "title": "Blog: Websites and SEO for Small Businesses | Renovo Studio",
+                "description": "The Renovo Studio blog for small business owners: website costs, domains, hosting and getting found on Google, written by Matthew Rissik of Renovo Studio.",
+                "h1": "The Renovo Studio blog", "trail": [("Home", "/"), ("Blog", "/blog")], "nav": "/blog",
                 "body": guides, "priority": "0.6", "page_type": "CollectionPage"})
 
     # ------------------------------------------------------------------ 404

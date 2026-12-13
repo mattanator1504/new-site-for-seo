@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="alternate" type="application/rss+xml" title="Renovo Studio guides" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Renovo Studio blog" href="/feed.xml">
 <style>@font-face{font-family:"Schibsted Grotesk";src:url(/assets/fonts/schibsted-grotesk-latin.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Schibsted Grotesk";src:url(/assets/fonts/schibsted-grotesk-italic-latin.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
 :root{--bg:#f6f5f1;--band:#ecebe6;--card:#fff;--ink:#0b0b0b;--ink2:#2b2b28;--muted:#55554f;--line:rgba(11,11,11,.13);--accent:#17603f;--accent-d:#0f4a30;--accent-soft:#e2eee6;--r:14px;--max:1120px;--g:clamp(18px,4vw,40px)}
@@ -96,8 +96,6 @@ section.tight{padding-top:8px}
 .compare td.old{color:var(--muted)}
 .compare td.new{font-weight:700;color:var(--ink)}
 .compare thead th:last-child{color:var(--accent)}
-.names{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font-size:.9rem;color:var(--muted)}
-.names b{color:var(--ink);font-weight:600;white-space:nowrap}
 .cards.stack{grid-template-columns:1fr}
 
 /* tables */
@@ -165,9 +163,6 @@ tbody th{font-weight:700;width:34%}
 .chips li{margin:0}
 .chips a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:.93rem}
 .chips a:hover{border-color:var(--accent);color:var(--accent)}
-.cta-band{background:var(--ink);color:#f6f5f1}
-.cta-band h2{color:#fff}
-.cta-band p{color:#d9d8d2;font-size:1.08rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:1.2em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .card h3{margin-bottom:.3em}
@@ -354,12 +349,12 @@ h1 em,h2 em{font-style:italic;font-weight:700;color:var(--accent)}
 
 /* sections: big plain headings, prose in a right-hand column on wide screens */
 @media (min-width:900px){
- main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow{max-width:var(--max);display:grid;grid-template-columns:minmax(200px,320px) minmax(0,1fr);column-gap:clamp(32px,6vw,88px)}
- main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>*{grid-column:2;min-width:0}
- main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>h2:first-child{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:96px}
- main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>p{max-width:68ch}
+ main section:not(.hero):not(.closer):not(.tight) .wrap.narrow{max-width:var(--max);display:grid;grid-auto-rows:min-content;grid-template-columns:minmax(200px,320px) minmax(0,1fr);column-gap:clamp(32px,6vw,88px)}
+ main section:not(.hero):not(.closer):not(.tight) .wrap.narrow>*{grid-column:2;min-width:0}
+ main section:not(.hero):not(.closer):not(.tight) .wrap.narrow>h2:first-child{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:96px}
+ main section:not(.hero):not(.closer):not(.tight) .wrap.narrow>p{max-width:68ch}
 }
-main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px solid var(--line)}
+main>section:not(.hero):not(.closer)+section:not(.closer){border-top:1px solid var(--line)}
 
 /* ruled content instead of boxes */
 .card,.price,.steps li{background:none;border:0;border-radius:0}
@@ -377,12 +372,6 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 .steps li{padding:18px 0 0}
 .steps li::before{content:counter(s,decimal-leading-zero);display:block;width:auto;height:auto;background:none;border-radius:0;color:var(--accent);font-size:2.2rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin:0 0 10px}
 
-/* closing band */
-.cta-band{background:var(--deep);color:var(--cream)}
-.cta-band h2{color:var(--cream);font-size:clamp(2.2rem,4.6vw,3.6rem)}
-.cta-band p{color:#d3e2d8}
-.cta-band .btn{background:var(--cream);border-color:var(--cream);color:var(--deep)}
-.cta-band .btn:hover{background:#fff;color:var(--deep)}
 .hero-grid:has(.rv) h1{font-size:clamp(2.3rem,4.3vw,3.7rem)}
 .rv-hero{padding:2em 1.2em 1.8em}
 .rv-cards i{height:4.6em}
@@ -406,6 +395,66 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 .tile-media.on video{opacity:1}
 .tile-media{aspect-ratio:16/10;background:#efece4}
 .tile-media img{width:100%;height:100%;object-fit:cover}
+
+/* panels: the two services as big clickable panels */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:1.4em}
+.panel{display:flex;flex-direction:column;gap:12px;min-height:280px;padding:clamp(24px,3vw,36px);border-radius:18px;background:#e7e3d6;color:var(--ink);text-decoration:none;transition:transform .2s}
+.panel:hover{transform:translateY(-3px);color:var(--ink)}
+.panel.dark{background:var(--deep);color:var(--cream)}
+.panel.dark:hover{color:var(--cream)}
+.panel-k{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.panel.dark .panel-k{color:var(--mint)}
+.panel b{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.panel>span:not(.panel-k):not(.panel-go){opacity:.85}
+.panel-go{margin-top:auto;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.panels{grid-template-columns:1fr}.panel{min-height:0}}
+
+/* proof: the numbers, large, in a row */
+.ledger-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end}
+.ledger-head .lead{margin:0}
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(28px,4vw,48px) 0 0;border-top:2px solid var(--ink)}
+.ledger div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:18px 18px 0 0}
+.ledger div+div{padding-left:18px;border-left:1px solid var(--line)}
+.ledger dd{margin:0;font-size:clamp(3rem,8vw,6.2rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+.ledger dt{font-size:.92rem;color:var(--muted);margin-top:8px}
+.ledger-note{margin-top:22px;font-size:.92rem;color:var(--muted);max-width:80ch}
+@media (max-width:760px){.ledger-head{grid-template-columns:1fr}.ledger{grid-template-columns:1fr}.ledger div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.ledger div{padding:14px 0}}
+
+/* the process as a planner */
+.planner{list-style:none;padding:0;margin:1.6em 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.planner li{margin:0;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.pl-tile{width:72px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(11,11,11,.08),0 10px 24px -14px rgba(11,11,11,.4);text-align:center;position:relative}
+.pl-tile::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:6px;background:radial-gradient(circle,#f5f3ec 2.5px,transparent 3px) 0 0/12px 6px repeat-x}
+.pl-tile small{display:block;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:9px 0 4px}
+.pl-tile b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.04em;padding:6px 4px 8px;line-height:1.1}
+.planner h3{margin:.2em 0 .35em}
+.planner p{margin:0;color:var(--ink2);font-size:.96rem}
+.pl-after{margin:2em 0 0;color:var(--muted)}
+.pl-tile b.word{font-size:1.02rem;padding:12px 4px 13px}
+
+/* a note from Matthew */
+.letter{max-width:640px;margin:0 auto;background:#fff;border-radius:6px;padding:clamp(28px,5vw,56px);box-shadow:0 30px 60px -36px rgba(11,11,11,.35);font-size:1.06rem}
+.letter h2{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.letter p{color:var(--ink2)}
+.sign{display:flex;align-items:center;gap:14px;margin:1.6em 0 0}
+.sign img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.sign b{display:block;font-size:1rem;color:var(--ink)}
+.sign small{display:block;color:var(--muted);font-size:.86rem}
+.note{background:#ebe7da}
+
+/* closing: a two-field enquiry */
+.closer{background:var(--accent-soft)}
+.closer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.closer h2{font-size:clamp(2rem,4vw,3rem)}
+.closer p{color:var(--ink2);font-size:1.08rem}
+.quick{display:grid;gap:14px;background:#fff;border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 50px -30px rgba(11,11,11,.4)}
+.quick label{display:grid;gap:6px;font-weight:700;font-size:.92rem}
+.quick input{font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.quick input:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.quick .btn{justify-self:start;cursor:pointer}
+.quick .small{margin:0}
+@media (max-width:760px){.closer-grid{grid-template-columns:1fr}}
+.planner:has(li:nth-child(4)){grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));column-gap:48px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "WebPage", "@id": "https://renovostudio.co#page", "url": "https://renovostudio.co", "name": "Websites and SEO for Small Businesses | Renovo Studio", "description": "Websites and SEO for small businesses in South Africa and the US. Most sites are live in 1–3 days, with a fixed price agreed before any work starts.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13"}, {"@type": "FAQPage", "@id": "https://renovostudio.co#faq", "mainEntity": [{"@type": "Question", "name": "How much does a website cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how many pages you need. I’ll give you a fixed price before any work starts, so you know exactly what you’re paying. If you’re in South Africa, you’ll find rand pricing on the city pages: Town, Pretoria, Sandton, Durban."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Most sites are ready in 1–3 days once I know what you do, where you work and how customers should get hold of you. Photos and a logo help, but you can send those later."}}, {"@type": "Question", "name": "Will my site show up on Google?", "acceptedAnswer": {"@type": "Answer", "text": "I build every site so Google can understand it, with a page for each service and the areas you work in. I can’t promise a ranking, and nobody honest can. If you want to show up for more searches over time, that’s what SEO is for."}}, {"@type": "Question", "name": "Is hosting included?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hosting is free for as long as your site is with me. I set it up as part of the build, so your site goes live the day it’s finished."}}, {"@type": "Question", "name": "Do you work with businesses outside South Africa?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I’m based in Cape Town and work with clients in South Africa and the US. Everything happens over WhatsApp, email or video calls, so being in a different city or country isn’t a problem."}}]}, {"@type": "Service", "@id": "https://renovostudio.co#service", "name": "Website design", "serviceType": "Website design", "provider": {"@id": "https://renovostudio.co/#org"}, "url": "https://renovostudio.co"}]}</script>
 </head>
@@ -413,7 +462,7 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-row">
 <a class="logo" href="/" aria-label="Renovo Studio home"><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio"></a>
-<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></details><ul class="nav-wide"><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></nav>
+<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Blog</a></li></ul></details><ul class="nav-wide"><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Blog</a></li></ul></nav>
 <a class="btn btn-sm" href="/contact">Get your website started</a>
 </div></header>
 <main id="main">
@@ -432,40 +481,38 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 </div>
 <div class="rv-foot"><ol class="rv-steps"><li style="--i:0"><b>Before</b><span>Your old site, or none at all</span></li><li style="--i:1"><b>1–3 days</b><span>I rebuild it and write the words</span></li><li style="--i:2"><b>After</b><span>Customers find you and call</span></li></ol><button class="rv-pause" type="button" aria-pressed="false" onclick="var j=this.closest('[data-rv]'),p=j.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play':'Pause'">Pause</button></div>
 </div></div></section>
-<div class="names"><div class="wrap"><span>Recent websites for</span> <b>Browns Picture Hanging</b> · <b>The M.A.H.N Group</b> · <b>JB Custom Design</b> · <b>Extreme Makeover</b> · <b>Cape Town Dentist</b> · <b>Karpel Associates</b> · <b>A Better Quality Roofing</b></div></div>
 <section><div class="wrap">
 <h2>Recent websites</h2>
 <p class="lead">A few sites I’ve built for a builder, a cabinetry studio and an artwork installer. Click through to see them live, or see <a href="/work">all my work</a>.</p>
 <div class="features"><article class="feature"><div class="feature-media"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>brownspicturehanging.co.za</span></div><video muted loop playsinline preload="none" poster="/assets/img/work/browns-picture-hanging-preview.webp" data-src="/assets/video/browns-picture-hanging.mp4" data-auto width="960" height="600" aria-label="Browns Picture Hanging website, scrolling from the top of the home page down"></video></div></div><div class="feature-text"><p class="tag">Website · Artwork installation</p><h3>Browns Picture Hanging</h3><p>Website for a Cape Town picture hanging and artwork installation service.</p><a class="visit" href="https://www.brownspicturehanging.co.za/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (Browns Picture Hanging, opens in a new tab)</span></a></div></article><article class="feature"><div class="feature-media"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>mahnconstruction.com</span></div><video muted loop playsinline preload="none" poster="/assets/img/work/mahn-group-preview.webp" data-src="/assets/video/mahn-group.mp4" data-auto width="960" height="600" aria-label="The M.A.H.N Group website, scrolling from the top of the home page down"></video></div></div><div class="feature-text"><p class="tag">Website · Construction</p><h3>The M.A.H.N Group</h3><p>Website for a San Antonio builder of custom homes, rentals and commercial projects.</p><a class="visit" href="https://www.mahnconstruction.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (The M.A.H.N Group, opens in a new tab)</span></a></div></article><article class="feature"><div class="feature-media"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>jbcustomdesign.com</span></div><video muted loop playsinline preload="none" poster="/assets/img/work/jb-custom-design-preview.webp" data-src="/assets/video/jb-custom-design.mp4" data-auto width="960" height="600" aria-label="JB Custom Design website, scrolling from the top of the home page down"></video></div></div><div class="feature-text"><p class="tag">Website · Cabinetry and interiors</p><h3>JB Custom Design</h3><p>Website for a Las Vegas custom cabinetry and interior design studio.</p><a class="visit" href="https://www.jbcustomdesign.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (JB Custom Design, opens in a new tab)</span></a></div></article></div>
 <p style="margin-top:2.4em"><a class="btn btn-2" href="/work">See all work <span aria-hidden="true">→</span></a></p>
 </div></section>
-<section class="band" id="proof"><div class="wrap">
-<h2>How one site did on Google</h2><p class="lead">Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months.</p>
-<div class="proof"><div class="proof-stat"><p class="tag">Logistics · South Africa · website redesign</p><h3>Silver Solutions Logistics</h3><p>Website redesign with SEO built in. Google Search Console, 16 months from December 2024.</p><dl><div><dt>Clicks from Google</dt><dd>2.11K</dd></div><div><dt>Times shown on Google</dt><dd>60.4K</dd></div><div><dt>Average position</dt><dd>7.2</dd></div></dl><p class="small">Source: Google Search Console.</p></div>
-<img class="proof-img" src="/assets/img/work/silver-solutions-card.webp" srcset="/assets/img/work/silver-solutions-card-480.webp 480w, /assets/img/work/silver-solutions-card.webp 800w" sizes="(min-width: 900px) 520px, 92vw" width="800" height="600" alt="Silver Solutions logo" loading="lazy" decoding="async"></div></div></section>
-<section><div class="wrap">
-<h2>What I can help with</h2>
-<div class="cards">
-<div class="card"><h3>Websites</h3><p>A site that tells people what you do, where you work and how to reach you. I write the words too, so you don’t have to. Most are live in 1–3 days.</p><p><a href="/websites">Small business websites</a></p></div>
-<div class="card"><h3>SEO</h3><p>Monthly work to help you show up for more searches: new pages for each service and area, fixes to the site and your Google Business Profile. You get a report every month.</p><p><a href="/seo">SEO for small businesses</a></p></div>
-</div>
-</div></section>
+<section><div class="wrap"><h2>What I can help with</h2><div class="panels">
+<a class="panel dark" href="/websites"><span class="panel-k">Websites</span><b>A site that says what you do and makes it easy to get in touch</b><span>Live in 1–3 days. I write the words, and hosting is free while your site is with me.</span><span class="panel-go">Small business websites <span aria-hidden="true">→</span></span></a>
+<a class="panel" href="/seo"><span class="panel-k">SEO</span><b>More people finding you on Google, month by month</b><span>New pages for each service and area, fixes to the site and your Google Business Profile, and a report every month.</span><span class="panel-go">SEO for small businesses <span aria-hidden="true">→</span></span></a>
+</div></div></section>
 <section><div class="wrap narrow"><h2>The usual way, and the Renovo way</h2><div class="table-wrap"><table class="compare"><thead><tr><th scope="col"><span class="sr">What</span></th><th scope="col">The usual way</th><th scope="col">With Renovo</th></tr></thead><tbody><tr><th scope="row">Time to launch</th><td class="old">Often weeks or months</td><td class="new">Usually 1–3 days</td></tr><tr><th scope="row">Who writes the words</th><td class="old">Often you</td><td class="new">I do</td></tr><tr><th scope="row">Price</th><td class="old">Can grow as the project goes</td><td class="new">Fixed before we start</td></tr><tr><th scope="row">Hosting</th><td class="old">A separate monthly bill</td><td class="new">Free while your site is with me</td></tr><tr><th scope="row">Who you deal with</th><td class="old">Different people at each stage</td><td class="new">Me, the whole way through</td></tr></tbody></table></div></div></section>
-<section class="band"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><h3>Tell me about your business</h3><p>What you do, where you work and how customers should reach you. WhatsApp, email or a quick call, whichever suits you.</p></li><li><h3>Get a quote</h3><p>I’ll suggest how many pages you need and give you a fixed price and a date. Nothing starts until you’re happy with both.</p></li><li><h3>I build it</h3><p>Usually in 1–3 days. I write the words, so all you need to send is photos and a logo if you have them.</p></li><li><h3>Check it and go live</h3><p>You look it over and tell me what to change. Once you’re happy, it goes live.</p></li></ol></div></section>
-<section><div class="wrap">
-<h2>Based in South Africa?</h2>
-<p class="lead">Pick your city to see rand pricing and more about working together.</p>
-<ul class="chips"><li><a href="/website-design-cape-town">Website design Cape Town</a></li><li><a href="/web-design-pretoria">Web design Pretoria</a></li><li><a href="/web-design-sandton">Web design Sandton</a></li><li><a href="/website-design-durban">Website design Durban</a></li><li><a href="/wordpress-website-design-south-africa">Do you need WordPress?</a></li><li><a href="/seo-south-africa">SEO South Africa</a></li><li><a href="/seo-cape-town">SEO Cape Town</a></li><li><a href="/seo-johannesburg">SEO Johannesburg</a></li><li><a href="/seo-durban">SEO Durban</a></li></ul>
-</div></section>
-<section class="band"><div class="wrap split">
-<img src="/assets/img/site/matthew-rissik.webp" width="480" height="640" alt="Matthew Rissik, smiling with arms crossed, in front of vineyards and mountains" loading="lazy" decoding="async">
-<div><h2>Who you’ll work with</h2>
-<p>I’m Matthew Rissik, and I run Renovo Studio from Cape Town. I’m your point of contact from the first message until your site is live, and I bring in specialists when a project needs them.</p>
-<p>I’ve built websites and done SEO for businesses in South Africa and the US, from builders and roofers to a dental practice and a logistics company. You can see them on <a href="/work">the work page</a>.</p>
-<p><a href="/about">More about me</a></p></div>
-</div></section>
+<section id="proof"><div class="wrap">
+<div class="ledger-head"><h2>How one site did on Google</h2><p class="lead">Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months.</p></div>
+<dl class="ledger"><div><dt>Clicks from Google</dt><dd>2.11K</dd></div><div><dt>Times shown on Google</dt><dd>60.4K</dd></div><div><dt>Average position</dt><dd>7.2</dd></div></dl>
+<p class="ledger-note"><strong>Silver Solutions Logistics</strong> · Website redesign with SEO built in. Google Search Console, 16 months from December 2024.</p></div></section>
+<section class="planner-sec"><div class="wrap"><h2>How your week goes</h2><ol class="planner"><li><span class="pl-tile" aria-hidden="true"><small>Day</small><b>1</b></span><div><h3><span class="sr">Day 1: </span>We talk, and you get a price</h3><p>A WhatsApp, a call or an email about what you do, where you work and what you want people to do on the site. You get a fixed price and a date before anything starts.</p></div></li><li><span class="pl-tile" aria-hidden="true"><small>Day</small><b>2</b></span><div><h3><span class="sr">Day 2: </span>I design it and write every word</h3><p>Send photos and your logo if you have them. I build the pages and write the words, with a way to call or message you on every page.</p></div></li><li><span class="pl-tile" aria-hidden="true"><small>Day</small><b>3</b></span><div><h3><span class="sr">Day 3: </span>You check it, and it goes live</h3><p>You look it over on your phone and tell me what to change. Once you’re happy, it goes live on free hosting.</p></div></li></ol><p class="pl-after">After that, if you want more people finding you on Google, that’s what <a href="/seo">SEO</a> is for.</p></div></section>
+<section class="note"><div class="wrap"><div class="letter">
+<h2>A note from Matthew</h2>
+<p>When someone needs a plumber, a builder or a dentist, they look you up, see what you do and decide whether to get in touch. My job is to make that part easy.</p>
+<p>You deal with me from the first message until the site is live, and I bring in specialists when a project needs them. You’ll know the price before anything starts and see the site before it goes live.</p>
+<p>I’ve built sites for builders, roofers, a dental practice and a logistics company, in South Africa and the US. Have a look at <a href="/work">the work</a>, or <a href="/about">read more about me</a>.</p>
+<p class="sign"><img src="/assets/img/site/matthew-rissik.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span><b>Matthew Rissik</b><small>Renovo Studio, Cape Town</small></span></p>
+</div></div></section>
 <section id="faq"><div class="wrap narrow"><h2>Common questions</h2><div class="faq"><details><summary>How much does a website cost?</summary><div><p>It depends on how many pages you need. I’ll give you a fixed price before any work starts, so you know exactly what you’re paying. If you’re in South Africa, you’ll find rand pricing on the city pages: <a href="/website-design-cape-town">Town</a>, <a href="/web-design-pretoria">Pretoria</a>, <a href="/web-design-sandton">Sandton</a>, <a href="/website-design-durban">Durban</a>.</p></div></details><details><summary>How long does it take?</summary><div><p>Most sites are ready in 1–3 days once I know what you do, where you work and how customers should get hold of you. Photos and a logo help, but you can send those later.</p></div></details><details><summary>Will my site show up on Google?</summary><div><p>I build every site so Google can understand it, with a page for each service and the areas you work in. I can’t promise a ranking, and nobody honest can. If you want to show up for more searches over time, that’s what <a href="/seo">SEO</a> is for.</p></div></details><details><summary>Is hosting included?</summary><div><p>Yes. Hosting is free for as long as your site is with me. I set it up as part of the build, so your site goes live the day it’s finished.</p></div></details><details><summary>Do you work with businesses outside South Africa?</summary><div><p>Yes. I’m based in Cape Town and work with clients in South Africa and the US. Everything happens over WhatsApp, email or video calls, so being in a different city or country isn’t a problem.</p></div></details></div></div></section>
-<section class="cta-band"><div class="wrap narrow"><h2>Ready to get started?</h2><p>Tell me what you do and where you work, and I’ll get back to you with a quote and a date.</p><div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2 on-dark" href="mailto:matt@renovostudio.co">Email me</a></div></div></section>
+<section class="closer" id="enquire"><div class="wrap closer-grid">
+<div><h2>Ready to get started?</h2><p>Tell me what you do and where you work, and I’ll get back to you with a quote and a date.</p><p class="small">Or email <a href="mailto:matt@renovostudio.co">matt@renovostudio.co</a>.</p></div>
+<form class="quick" data-quick action="mailto:matt@renovostudio.co" method="post" enctype="text/plain">
+<label>What you do and where<input name="about" required placeholder="e.g. Electrician in Durbanville"></label>
+<label>Your phone or email<input name="reply" required autocomplete="email"></label>
+<button class="btn" type="submit">Get your website started <span aria-hidden="true">→</span></button>
+<p class="small">This opens your email app with your message filled in. Nothing is stored on this website.</p>
+</form></div></section>
 </main>
 <footer class="site-foot"><div class="wrap foot-grid">
 <div><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio" loading="lazy">
@@ -473,8 +520,8 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 <ul class="plain"><li><a href="mailto:matt@renovostudio.co">matt@renovostudio.co</a></li></ul></div>
 <div><p class="foot-h">Websites</p><ul class="plain"><li><a href="/website-design-cape-town">Website design Cape Town</a></li><li><a href="/web-design-pretoria">Web design Pretoria</a></li><li><a href="/web-design-sandton">Web design Sandton</a></li><li><a href="/website-design-durban">Website design Durban</a></li><li><a href="/wordpress-website-design-south-africa">Do you need WordPress?</a></li></ul></div>
 <div><p class="foot-h">SEO</p><ul class="plain"><li><a href="/seo-south-africa">SEO South Africa</a></li><li><a href="/seo-cape-town">SEO Cape Town</a></li><li><a href="/seo-johannesburg">SEO Johannesburg</a></li><li><a href="/seo-durban">SEO Durban</a></li></ul></div>
-<div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/work">Work</a></li><li><a href="/about">About Matthew</a></li><li><a href="/blog">Guides</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+<div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/work">Work</a></li><li><a href="/about">About Matthew</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
 </div><div class="wrap foot-base"><p>© 2026 Renovo Studio · Written by Matthew Rissik · Page updated <time datetime="2026-12-13">13 December 2026</time></p></div></footer>
-<script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,hov=matchMedia('(hover: hover)').matches;function play(v){if(rm)return;if(!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else e.target.pause()})},{threshold:.5});document.querySelectorAll('video[data-src]').forEach(function(v){v.addEventListener('playing',function(){v.parentNode.classList.add('on')});if(v.hasAttribute('data-hover')&&hov){var t=v.closest('.tile');t.addEventListener('mouseenter',function(){play(v)});t.addEventListener('mouseleave',function(){v.pause();v.parentNode.classList.remove('on')})}else io.observe(v)})})();</script>
+<script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,hov=matchMedia('(hover: hover)').matches;function play(v){if(rm)return;if(!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else e.target.pause()})},{threshold:.5});document.querySelectorAll('video[data-src]').forEach(function(v){v.addEventListener('playing',function(){v.parentNode.classList.add('on')});if(v.hasAttribute('data-hover')&&hov){var t=v.closest('.tile');t.addEventListener('mouseenter',function(){play(v)});t.addEventListener('mouseleave',function(){v.pause();v.parentNode.classList.remove('on')})}else io.observe(v)})})();</script><script>document.querySelectorAll('form[data-quick]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var a=f.elements.about.value,r=f.elements.reply.value;location.href='mailto:matt@renovostudio.co?subject='+encodeURIComponent('Enquiry: '+a)+'&body='+encodeURIComponent('What we do and where: '+a+'\nReply to: '+r)})});</script>
 </body>
 </html>

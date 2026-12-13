@@ -182,11 +182,6 @@ def compare_block(h2: str = "The usual way, and the Renovo way") -> str:
             f'<th scope="col">The usual way</th><th scope="col">With Renovo</th></tr></thead><tbody>{body}</tbody></table></div></div></section>')
 
 
-def names_strip() -> str:
-    names = [w["name"] for w in O.PROJECTS if w.get("url") or w["slug"] in O.LOCAL_TILES][:7]
-    return '<div class="names"><div class="wrap"><span>Recent websites for</span> ' + " · ".join(f"<b>{esc(n)}</b>" for n in names) + "</div></div>"
-
-
 def at_a_glance(rows: list[tuple[str, str]], caption: str) -> str:
     body = "".join(f'<tr><th scope="row">{esc(a)}</th><td>{inline(b)}</td></tr>' for a, b in rows)
     return f'<div class="table-wrap glance"><table><caption>{esc(caption)}</caption><tbody>{body}</tbody></table></div>'
@@ -252,14 +247,14 @@ VIDEO_JS = ("(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').m
 
 
 def proof_block(h2: str = "Websites I’ve built, and how one did on Google", intro: str | None = None, work: bool = True) -> str:
+    """Real numbers from one client, set large in a row. No card, no logo box."""
     s = O.SILVER
     intro = intro or "Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months."
     stats = "".join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in s["stats"])
-    img = s["img"][:-5]
-    out = f'''<section class="band" id="proof"><div class="wrap">
-<h2>{esc(h2)}</h2><p class="lead">{inline(intro)}</p>
-<div class="proof"><div class="proof-stat"><p class="tag">{esc(s["what"])}</p><h3>{esc(s["name"])}</h3><p>{inline(s["note"])}</p><dl>{stats}</dl><p class="small">{esc(s["limit"])}</p></div>
-<img class="proof-img" src="{s["img"]}" srcset="{img}-480.webp 480w, {s["img"]} 800w" sizes="(min-width: 900px) 520px, 92vw" width="800" height="600" alt="{esc(s["alt"])}" loading="lazy" decoding="async"></div>'''
+    out = f'''<section id="proof"><div class="wrap">
+<div class="ledger-head"><h2>{esc(h2)}</h2><p class="lead">{inline(intro)}</p></div>
+<dl class="ledger">{stats}</dl>
+<p class="ledger-note"><strong>{esc(s["name"])}</strong> · {inline(s["note"])}</p>'''
     if work:
         out += work_tiles(O.LOCAL_TILES)
     return out + "</div></section>"
@@ -277,9 +272,36 @@ def prices_block(h2: str = "Website prices", note: str | None = None) -> str:
 </div></section>'''
 
 
-def steps_block(h2: str = "How it works", steps=None) -> str:
-    items = "".join(f"<li><h3>{esc(a)}</h3><p>{inline(b)}</p></li>" for a, b in (steps or O.STEPS))
-    return f'<section class="band"><div class="wrap"><h2>{esc(h2)}</h2><ol class="steps">{items}</ol></div></section>'
+def steps_block(h2: str | None = None, steps=None) -> str:
+    """The process as a planner: tear-off calendar tiles (Day 1, 2, 3 for a website;
+    week and month for SEO)."""
+    seo = steps is O.SEO_STEPS
+    steps = steps or O.STEPS
+    tiles = O.SEO_STEP_TILES if seo else O.STEP_TILES
+    h2 = h2 or ("How a month of SEO goes" if seo else "How your week goes")
+    items = "".join(f'<li><span class="pl-tile" aria-hidden="true"><small>{esc(t[0])}</small><b{' class="word"' if len(t[1]) > 2 else ""}>{esc(t[1])}</b></span>'
+                    f'<div><h3><span class="sr">{esc(t[0])} {esc(t[1])}: </span>{esc(a)}</h3><p>{inline(c)}</p></div></li>'
+                    for t, (a, c) in zip(tiles, steps))
+    after = "" if seo else f'<p class="pl-after">{inline(O.STEP_AFTER)}</p>'
+    return f'<section class="planner-sec"><div class="wrap"><h2>{esc(h2)}</h2><ol class="planner">{items}</ol>{after}</div></section>'
+
+
+def note_block() -> str:
+    """A short signed note from Matthew."""
+    return '''<section class="note"><div class="wrap"><div class="letter">
+<h2>A note from Matthew</h2>
+<p>When someone needs a plumber, a builder or a dentist, they look you up, see what you do and decide whether to get in touch. My job is to make that part easy.</p>
+<p>You deal with me from the first message until the site is live, and I bring in specialists when a project needs them. You’ll know the price before anything starts and see the site before it goes live.</p>
+<p>I’ve built sites for builders, roofers, a dental practice and a logistics company, in South Africa and the US. Have a look at <a href="/work">the work</a>, or <a href="/about">read more about me</a>.</p>
+<p class="sign"><img src="/assets/img/site/matthew-rissik.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span><b>Matthew Rissik</b><small>Renovo Studio, Cape Town</small></span></p>
+</div></div></section>'''
+
+
+def panels_block(h2: str = "What I can help with") -> str:
+    return f'''<section><div class="wrap"><h2>{esc(h2)}</h2><div class="panels">
+<a class="panel dark" href="/websites"><span class="panel-k">Websites</span><b>A site that says what you do and makes it easy to get in touch</b><span>Live in 1–3 days. I write the words, and hosting is free while your site is with me.</span><span class="panel-go">Small business websites <span aria-hidden="true">→</span></span></a>
+<a class="panel" href="/seo"><span class="panel-k">SEO</span><b>More people finding you on Google, month by month</b><span>New pages for each service and area, fixes to the site and your Google Business Profile, and a report every month.</span><span class="panel-go">SEO for small businesses <span aria-hidden="true">→</span></span></a>
+</div></div></section>'''
 
 
 def faq_block(faqs: list[tuple[str, str]], h2: str) -> str:
@@ -288,7 +310,22 @@ def faq_block(faqs: list[tuple[str, str]], h2: str) -> str:
 
 
 def cta_band(h2: str, text: str, label: str = O.CTA) -> str:
-    return f'<section class="cta-band"><div class="wrap narrow"><h2>{esc(h2)}</h2><p>{inline(text)}</p>{cta_buttons(label, dark=True)}</div></section>'
+    """Close every page with a two-field enquiry, not just a button."""
+    wa = wa_link()
+    alt = (f'<a href="{wa}">WhatsApp me</a> or email ' if wa else "Or email ") + f'<a href="mailto:{O.EMAIL}">{O.EMAIL}</a>.'
+    return f'''<section class="closer" id="enquire"><div class="wrap closer-grid">
+<div><h2>{esc(h2)}</h2><p>{inline(text)}</p><p class="small">{alt}</p></div>
+<form class="quick" data-quick action="mailto:{O.EMAIL}" method="post" enctype="text/plain">
+<label>What you do and where<input name="about" required placeholder="e.g. Electrician in Durbanville"></label>
+<label>Your phone or email<input name="reply" required autocomplete="email"></label>
+<button class="btn" type="submit">{esc(label)} <span aria-hidden="true">→</span></button>
+<p class="small">This opens your email app with your message filled in. Nothing is stored on this website.</p>
+</form></div></section>'''
+
+
+QUICK_JS = ("document.querySelectorAll('form[data-quick]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();"
+            "var a=f.elements.about.value,r=f.elements.reply.value;"
+            f"location.href='mailto:{O.EMAIL}?subject='+encodeURIComponent('Enquiry: '+a)+'&body='+encodeURIComponent('What we do and where: '+a+'\\nReply to: '+r)}})}});")
 
 
 def related_block(slugs: list[str], h2: str = "Other pages you might want") -> str:
@@ -304,7 +341,7 @@ def section(h2: str, body: str, band: bool = False, id_: str | None = None, narr
 
 # --------------------------------------------------------------------------- layout
 
-NAV = [("/websites", "Websites"), ("/seo", "SEO"), ("/work", "Work"), ("/about", "About"), ("/blog", "Guides")]
+NAV = [("/websites", "Websites"), ("/seo", "SEO"), ("/work", "Work"), ("/about", "About"), ("/blog", "Blog")]
 LANDING_NAMES: dict[str, str] = {}
 CSS = (ROOT / "assets/css/site.css").read_text()
 
@@ -332,7 +369,7 @@ def footer(updated: str = TODAY) -> str:
 <ul class="plain"><li><a href="mailto:{O.EMAIL}">{O.EMAIL}</a></li>{wa_li}</ul></div>
 <div><p class="foot-h">Websites</p><ul class="plain">{web}</ul></div>
 <div><p class="foot-h">SEO</p><ul class="plain">{seo}</ul></div>
-<div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/work">Work</a></li><li><a href="/about">About Matthew</a></li><li><a href="/blog">Guides</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+<div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/work">Work</a></li><li><a href="/about">About Matthew</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
 </div><div class="wrap foot-base"><p>© {date.today().year} Renovo Studio · Written by Matthew Rissik · Page updated <time datetime="{updated}">{fmt_date(updated)}</time></p></div></footer>'''
 
 
@@ -410,6 +447,8 @@ def render(page: dict) -> str:
     js = f"<script>{page['js']}</script>" if page.get("js") else ""
     if "<video" in page.get("body", ""):
         js += f"<script>{VIDEO_JS}</script>"
+    if "data-quick" in page.get("body", ""):
+        js += f"<script>{QUICK_JS}</script>"
     return f'''<!doctype html>
 <html lang="en-ZA">
 <head>
@@ -426,7 +465,7 @@ def render(page: dict) -> str:
 <meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="alternate" type="application/rss+xml" title="Renovo Studio guides" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Renovo Studio blog" href="/feed.xml">
 <style>{CSS}</style>
 <script type="application/ld+json">{graph}</script>
 </head>
@@ -469,7 +508,7 @@ def landing_body(p: dict) -> str:
     else:
         money = prices_block(p.get("prices_h2", "Website prices"), p.get("prices_note"))
     extra = "".join(section(h, b, band=(i % 2 == 1)) for i, (h, b) in enumerate(p["sections"]))
-    return (hero + glance + proof + problem + money + steps_block(p.get("steps_h2", "How it works"), O.SEO_STEPS if seo else None) + extra
+    return (hero + glance + proof + problem + money + steps_block(p.get("steps_h2"), O.SEO_STEPS if seo else None) + extra
             + faq_block(p["faqs"], p["faq_h2"]) + related_block(p.get("related", [])) + cta_band(p["cta"][0], p["cta"][1], label))
 
 
@@ -490,12 +529,12 @@ def landing_page(mod) -> dict:
 def post_page(mod) -> dict:
     p = mod.POST
     meta = f'<p class="byline">{person_chip("Renovo Studio, Cape Town")}<span>Published <time datetime="{p["published"]}">{fmt_date(p["published"])}</time> · Updated <time datetime="{p["updated"]}">{fmt_date(p["updated"])}</time></span></p>'
-    body = f'''<article class="post"><header class="wrap narrow post-head"><p class="eyebrow">Guide</p><h1>{esc(p["h1"])}</h1>{meta}</header>
+    body = f'''<article class="post"><header class="wrap narrow post-head"><p class="eyebrow">Blog</p><h1>{esc(p["h1"])}</h1>{meta}</header>
 <div class="wrap narrow prose">{md(p["answer"])}{md(p["body"])}</div>
 {faq_block(p["faqs"], p.get("faq_h2", "Questions people ask"))}
 {cta_band(p["cta"][0], p["cta"][1])}</article>'''
     return {"path": "/blog/" + p["slug"], "file": "blog/" + p["slug"] + ".html", "title": p["title"],
-            "description": p["description"], "h1": p["h1"], "trail": [("Home", "/"), ("Guides", "/blog"), (p["crumb"], "/blog/" + p["slug"])],
+            "description": p["description"], "h1": p["h1"], "trail": [("Home", "/"), ("Blog", "/blog"), (p["crumb"], "/blog/" + p["slug"])],
             "faqs": p["faqs"], "post": {"published": p["published"], "updated": p["updated"]}, "nav": "/blog",
             "body": body, "page_type": "WebPage", "keyword": p["keyword"], "priority": "0.7", "updated": p["updated"],
             "summary": p["summary"]}
@@ -557,7 +596,7 @@ def main() -> None:
     used: dict[str, str] = {}
     for p in pages:
         slug = p["path"].strip("/").replace("/", "-") or "home"
-        p["og"] = og_image(slug, p.get("og_title", p["h1"]), "A guide by Matthew Rissik · Renovo Studio" if p.get("post") else (O.OG_SUB_ZA if p.get("market") == "za" and "seo" not in slug else O.OG_SUB))
+        p["og"] = og_image(slug, p.get("og_title", p["h1"]), "Renovo Studio blog · by Matthew Rissik" if p.get("post") else (O.OG_SUB_ZA if p.get("market") == "za" and "seo" not in slug else O.OG_SUB))
         kw = p.get("keyword")
         if kw:
             if kw in used:
@@ -594,7 +633,7 @@ def main() -> None:
     items = "".join(
         f"<item><title>{esc(p['h1'])}</title><link>{url_for(p['path'])}</link><guid>{url_for(p['path'])}</guid><description>{esc(p['description'])}</description><pubDate>{p['post']['published']}</pubDate></item>"
         for p in post_pages)
-    (ROOT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Renovo Studio guides</title><link>{SITE}/blog</link><description>Guides for South African business owners about websites and Google.</description><language>en-za</language>{items}</channel></rss>\n')
+    (ROOT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Renovo Studio blog</title><link>{SITE}/blog</link><description>Articles for small business owners about websites and Google.</description><language>en-za</language>{items}</channel></rss>\n')
 
     # keyword log
     kl = ["# Used keywords", "", "One primary keyword per page, never reused. Generated by tools/build.py.", "", "| Keyword | Page |", "|---|---|"]

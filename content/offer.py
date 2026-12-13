@@ -36,18 +36,20 @@ PACKAGES = [
 TERMS = "Fixed price, agreed before any work starts. Hosting is free for as long as your site is with me. The same prices wherever you are in South Africa."
 
 STEPS = [
-    ("Tell me about your business", "What you do, where you work and how customers should reach you. WhatsApp, email or a quick call, whichever suits you."),
-    ("Get a quote", "I’ll suggest how many pages you need and give you a fixed price and a date. Nothing starts until you’re happy with both."),
-    ("I build it", "Usually in 1–3 days. I write the words, so all you need to send is photos and a logo if you have them."),
-    ("Check it and go live", "You look it over and tell me what to change. Once you’re happy, it goes live."),
+    ("We talk, and you get a price", "A WhatsApp, a call or an email about what you do, where you work and what you want people to do on the site. You get a fixed price and a date before anything starts."),
+    ("I design it and write every word", "Send photos and your logo if you have them. I build the pages and write the words, with a way to call or message you on every page."),
+    ("You check it, and it goes live", "You look it over on your phone and tell me what to change. Once you’re happy, it goes live on free hosting."),
 ]
+STEP_TILES = [("Day", "1"), ("Day", "2"), ("Day", "3")]
+STEP_AFTER = "After that, if you want more people finding you on Google, that’s what [SEO](/seo) is for."
 
 SEO_STEPS = [
-    ("Send me your website", "Tell me what you do, where you work and which searches you’d like to show up for."),
-    ("I tell you where I’d start", "The pages I’d add, what I’d fix and the monthly price. We agree on it before anything starts."),
-    ("I do the work each month", "New pages, fixes to the site and updates to your Google Business Profile, starting with what matters most."),
-    ("You get a report", "A short summary each month of what I did and how the site is doing in Google Search Console."),
+    ("I look at where you stand", "Which searches you show up for now, what’s holding the site back and which pages are missing. Then a plan and a monthly price, agreed before anything starts."),
+    ("Fixes first", "Slow pages, missing titles and anything that stops Google reading the site properly."),
+    ("New pages and profile updates", "A page for each service and area you want to be found for, and regular updates to your Google Business Profile."),
+    ("A short report", "What I did that month, which pages went live and what Google Search Console is showing."),
 ]
+SEO_STEP_TILES = [("Week", "1"), ("Month", "1"), ("Each", "month"), ("Month", "end")]
 
 WEB_FACTS = ["From **R999**", "Live in **1–3 days**", "**Free hosting** while you’re with me"]
 # Facts for the core pages, which are read by businesses anywhere: no prices.
