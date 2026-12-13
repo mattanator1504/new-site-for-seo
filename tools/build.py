@@ -405,7 +405,7 @@ def footer(updated: str = TODAY) -> str:
 <div><p class="foot-h">Websites</p><ul class="plain">{web}</ul></div>
 <div><p class="foot-h">SEO</p><ul class="plain">{seo}</ul></div>
 <div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/work">Work</a></li><li><a href="/about">About us</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
-</div><div class="wrap foot-base"><p>© {date.today().year} Renovo Studio · Written by Matthew Rissik · Page updated <time datetime="{updated}">{fmt_date(updated)}</time></p></div></footer>'''
+</div><div class="wrap foot-base"><p>© {date.today().year} Renovo Studio</p></div></footer>'''
 
 
 
