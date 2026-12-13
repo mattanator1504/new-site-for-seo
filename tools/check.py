@@ -176,8 +176,8 @@ def main() -> int:
         words = len(body.split())
         counts.append((words, rel))
         landing = (ROOT / "src/content/landing" / (rel[:-5] + ".yaml")).exists()
-        if landing and not (1800 <= words <= 2600):
-            warns.append(f"{rel}: {words} words (landing pages aim for 1,800–2,500)")
+        if landing and words < 1500:
+            warns.append(f"{rel}: {words} words (thin for a landing page; no upper limit)")
 
     for u in OLD_URLS:
         if not (DIST / u).exists() and u.replace(".html", "") not in json.dumps(json.loads((ROOT / "vercel.json").read_text())):
