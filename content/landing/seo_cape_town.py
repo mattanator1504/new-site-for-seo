@@ -10,7 +10,7 @@ PAGE = {
     "eyebrow": "SEO for Cape Town businesses",
     "h1": "SEO company in Cape Town, area by area",
     "og_title": "SEO company in Cape Town, area by area",
-    "lede": "When someone in Claremont or Durbanville searches for what you do, you want them to find you first. Renovo Studio is an SEO company in Cape Town run by me, Matthew Rissik. Each month I build pages for the parts of the city you cover, look after your Google Business Profile and send you a report, and you’ll know the monthly price before anything starts.",
+    "lede": "When someone in Claremont or Durbanville searches for what you do, you want them to find you first. Renovo Studio is an SEO company in Cape Town, founded by Matthew Rissik. Each month we build pages for the parts of the city you cover, look after your Google Business Profile and send you a report, and you’ll know the monthly price before anything starts.",
     "search": ("electrician durbanville", "Electrician in Durbanville · Call now"),
     "answer": """
 SEO for a Cape Town business is monthly work, and it usually takes several months before you move up for the searches other businesses want too. Most local calls start in the map box, which normally shows three businesses above the ordinary results, so your Google Business Profile gets as much attention as your website. We agree the monthly price before any work begins, based on how many services and areas you cover.
@@ -20,12 +20,12 @@ SEO for a Cape Town business is monthly work, and it usually takes several month
         ("Areas", "Southern and Northern Suburbs, Atlantic Seaboard, City Bowl, Helderberg, Blouberg, South Peninsula"),
         ("Price", "From R600 a month, exact price agreed before anything starts"),
         ("Report", "Monthly, with Google Search Console numbers"),
-        ("Where I am", "Cape Town. We talk on WhatsApp, a call or email."),
+        ("Where we are", "Cape Town. We talk on WhatsApp, a call or email."),
     ],
     "glance_caption": "SEO in Cape Town at a glance",
     "proof_intro": "Silver Solutions Logistics, a South African logistics company, had its website rebuilt with SEO in the foundations. These are its Google Search Console numbers across 16 months.",
     "problem": ("Why a Cape Town business can rank and still miss the calls", """
-A lot of Cape Town websites have a single page that says “we serve Cape Town and surrounds”. The trouble is that people rarely search like that.
+A lot of Cape Town websites have a single page that says “We serve Cape Town and surrounds”. The trouble is that people rarely search like that.
 
 When someone in Durbanville needs an electrician, they’ll often type “electrician Durbanville”. In Sea Point it might be “electrician Sea Point”, or just “electrician near me” on their phone. Google answers each search based on where that person is, so a page about the whole of Cape Town has a hard time against a business with a page about their suburb.
 
@@ -40,15 +40,15 @@ Each month covers the same four things. How much time goes into each one depends
 You get a page for each service you want to be found for, and a page for each part of Cape Town that brings in real work. Each area page says something true about that area, like the suburbs you cover there, how soon you can get out to a job and the work you’ve done nearby.
 
 ### Your Google Business Profile
-I set the right main category and your service areas, list every service in the words your customers use, add real photos and reply to every review. I keep it matched to your website, so your name, number and areas agree everywhere Google looks.
+We set the right main category and your service areas, list every service in the words your customers use, add real photos and reply to every review. We keep it matched to your website, so your name, number and areas agree everywhere Google looks.
 
 ### Technical fixes
-Pages that load slowly on a phone, broken links, missing page titles and pages Google can’t read. I work through them in order, starting with whatever is costing you the most.
+Pages that load slowly on a phone, broken links, missing page titles and pages Google can’t read. We work through them in order, starting with whatever is costing you the most.
 
 ### A report every month
-You’ll see what I did, which pages went live and what Google Search Console shows: how often your site appeared, how many people clicked and which searches they used.
+You’ll see what we did, which pages went live and what Google Search Console shows: how often your site appeared, how many people clicked and which searches they used.
 
-SEO starts from R600 a month, and we agree the exact price before anything starts. It depends on how many services and areas you want covered and how much the site needs fixing first. I can’t promise rankings, because Google decides those, but you’ll see every piece of work I do in the report.
+SEO starts from R600 a month, and we agree the exact price before anything starts. It depends on how many services and areas you want covered and how much the site needs fixing first. We can’t promise rankings, because Google decides those, but you’ll see every piece of work we do in the report.
 """),
     "sections": [
         ("How people search in Cape Town, area by area", """
@@ -66,7 +66,7 @@ These are the area groups most Cape Town businesses work in:
 | Blouberg and Milnerton | Milnerton, Table View, Parklands, Bloubergstrand | pool cleaning table view |
 | South Peninsula | Muizenberg, Kalk Bay, Fish Hoek, Noordhoek | vet fish hoek |
 
-The searches in the table are examples. Before I build anything for you, I check what your own customers type in the areas you serve.
+The searches in the table are examples. Before we build anything for you, we check what your own customers type in the areas you serve.
 
 You don’t need a page for every row. Most businesses need two or three: the areas that already send you work, and the one you’d like more work from.
 """),
@@ -83,12 +83,12 @@ Relevance and popularity are where the monthly work goes:
 - Photos should be your own: jobs, vans and the team at work, so customers can see who’ll be turning up.
 - Reviews need asking for, and every one gets a reply, including the unhappy ones.
 
-I won’t add “Electrician Cape Town” to your business name. Google’s rules don’t allow it, and it can get the whole profile suspended.
+We won’t add “Electrician Cape Town” to your business name. Google’s rules don’t allow it, and it can get the whole profile suspended.
 """),
         ("Working with an SEO company in Cape Town", """
-I’m based in Cape Town, so the area pages on your site are written by someone who knows where Tokai ends and Constantia begins. I lead the work and bring in specialist writers or developers when a job needs them.
+We’re based in Cape Town, so the area pages on your site are written by someone who knows where Tokai ends and Constantia begins. We lead the work and bring in specialist writers or developers when a job needs them.
 
-To start, I need access to your website, Google Search Console and your Google Business Profile. Then I send you a plan for the first month and the monthly price. Nothing starts until you’ve agreed to both.
+To start, we need access to your website, Google Search Console and your Google Business Profile. Then we send you a plan for the first month and the monthly price. Nothing starts until you’ve agreed to both.
 
 We talk on WhatsApp, a call or email, and any meetings are online, so you don’t have to drive across town for one.
 """),
@@ -99,15 +99,15 @@ We talk on WhatsApp, a call or email, and any meetings are online, so you don’
         ("How much does SEO cost in Cape Town?",
          "SEO starts from R600 a month. The exact price depends on how many services and areas you want covered and how much the site needs fixing first. A plumber who covers the Northern Suburbs needs less than a clinic with branches in three areas. You get the monthly price before any work starts."),
         ("Do you guarantee rankings?",
-         "No. Google decides who ranks, and it changes how it decides all the time, so nobody can honestly promise you a position. What I can promise is the work each month, and I’ll show you what Search Console says about it."),
-        ("Should I do SEO or Google Ads in Cape Town?",
+         "No. Google decides who ranks, and it changes how it decides all the time, so nobody can honestly promise you a position. What we can promise is the work each month, and we’ll show you what Search Console says about it."),
+        ("Should we do SEO or Google Ads in Cape Town?",
          "Ads put you at the top from the day they go live and stop the day you stop paying. SEO is slower, and the pages keep working once they’re built. If you need calls this month, run ads. Many businesses run a small ads budget while SEO builds up."),
-        ("Can you do SEO on my existing website?",
-         "Usually, yes. I look at the site first and tell you what I’d fix, in order. If it’s too slow or too thin to fix sensibly, I’ll tell you that too. A [new website](/websites) from R999 can cost less than months of patching an old one."),
-        ("Can I show up in the map box all over Cape Town?",
+        ("Can you do SEO on our existing website?",
+         "Usually, yes. We look at the site first and tell you what we’d fix, in order. If it’s too slow or too thin to fix sensibly, we’ll tell you that too. A [new website](/websites) from R999 can cost less than months of patching an old one."),
+        ("Can we show up in the map box all over Cape Town?",
          "Not everywhere. The map box leans heavily on distance, so a business in Bellville will rarely appear there for a search in Muizenberg. Good area pages can still rank in the ordinary results across the city. Most businesses do well by winning the map box near them and letting their pages cover the rest."),
     ],
     "faq_h2": "Questions from Cape Town businesses",
     "related": ["website-design-cape-town", "seo-johannesburg", "seo-durban", "seo-south-africa"],
-    "cta": ("Tell me about your Cape Town business", "Send your website and the areas you cover. I’ll tell you what I’d fix first and the monthly price, before anything starts."),
+    "cta": ("Tell us about your Cape Town business", "Send your website and the areas you cover. We’ll tell you what we’d fix first and the monthly price, before anything starts."),
 }

@@ -88,7 +88,7 @@ def plain(text: str) -> str:
 
 # --------------------------------------------------------------------------- contact
 
-def wa_link(text: str = "Hi Matthew, I'd like to get a website started.") -> str | None:
+def wa_link(text: str = "Hi Renovo Studio, I'd like to get a website started.") -> str | None:
     if not O.WHATSAPP:
         return None
     from urllib.parse import quote
@@ -99,11 +99,11 @@ def cta_buttons(primary_label: str = O.CTA, wa_text: str | None = None, dark: bo
     wa = wa_link(wa_text) if wa_text else wa_link()
     b2 = "btn-2 on-dark" if dark else "btn-2"
     if wa:
-        first = f'<a class="btn btn-wa" href="{esc(wa)}" target="_blank" rel="noopener">{ICON_WA}WhatsApp me</a>'
+        first = f'<a class="btn btn-wa" href="{esc(wa)}" target="_blank" rel="noopener">{ICON_WA}WhatsApp us</a>'
         second = f'<a class="{b2}" href="/contact">{esc(primary_label)}</a>'
     else:
         first = f'<a class="btn" href="/contact">{esc(primary_label)} {ICON_ARROW}</a>'
-        second = f'<a class="{b2}" href="mailto:{O.EMAIL}">Email me</a>'
+        second = f'<a class="{b2}" href="mailto:{O.EMAIL}">Email us</a>'
     return f'<div class="btns">{first}{second}</div>'
 
 
@@ -132,10 +132,10 @@ def _rv_steps(steps: list[tuple[str, str]]) -> str:
 
 def compare_block(h2: str = "The usual way, and the Renovo way") -> str:
     rows = [("Time to launch", "Often weeks or months", "Usually 1–3 days"),
-            ("Who writes the words", "Often you", "I do"),
+            ("Who writes the words", "Often you", "We do"),
             ("Price", "Can grow as the project goes", "Fixed before we start"),
-            ("Hosting", "A separate monthly bill", "Free while your site is with me"),
-            ("Who you deal with", "Different people at each stage", "Me, the whole way through")]
+            ("Hosting", "A separate monthly bill", "Free while your site is with us"),
+            ("Who you deal with", "Different people at each stage", "One team, start to finish")]
     body = "".join(f'<tr><th scope="row">{esc(a)}</th><td class="old">{esc(b)}</td><td class="new">{esc(c)}</td></tr>' for a, b, c in rows)
     return (f'<section><div class="wrap narrow"><h2>{esc(h2)}</h2><div class="table-wrap"><table class="compare"><thead><tr><th scope="col"><span class="sr">What</span></th>'
             f'<th scope="col">The usual way</th><th scope="col">With Renovo</th></tr></thead><tbody>{body}</tbody></table></div></div></section>')
@@ -157,23 +157,23 @@ def _visit(w: dict, label: str = "Visit the site") -> str:
 
 
 def search_sketch(query: str, title: str, url: str = "yourbusiness.co.za") -> str:
-    """Hero animation, Renovo's own story: day 1 you message me, day 2 I build it,
+    """Hero animation, Renovo's own story: day 1 you message us, day 2 we build it,
     day 3 it's live, then the phone rings. Pure CSS, one 14s loop, pause button,
     still frame for reduced motion."""
     head = title.split(" · ")[0]
     extra = title.split(" · ")[1] if " · " in title else "Call today"
     phone_icon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
-    steps = [("Day 1", "You tell me what you do"), ("Day 2", "I build it and write the words"), ("Day 3", "Your new site goes live"), ("After that", "Customers find you and call")]
+    steps = [("Day 1", "You tell us what you do"), ("Day 2", "We build it and write the words"), ("Day 3", "Your new site goes live"), ("After that", "Customers find you and call")]
     steps_html = "".join(f'<li style="--i:{i}"><span class="jr-n">{i + 1}</span><span><b>{esc(a)}</b><small>{esc(c)}</small></span></li>' for i, (a, c) in enumerate(steps))
     site = (f'<div class="jr-addr">{esc(url)}</div><div class="jr-hero jr-b" style="--d:1"><b>{esc(head)}</b><span>{esc(extra)}</span></div>'
             f'<div class="jr-btns jr-b" style="--d:2"><span class="jr-call">{phone_icon}Call now</span><span class="jr-wa">WhatsApp</span></div>'
             f'<div class="jr-ghost jr-b" style="--d:3"><i></i><i></i></div><div class="jr-tiles jr-b" style="--d:4"><i></i><i></i><i></i></div>')
     return f'''<div class="journey" data-journey>
-<div class="jr-stage" role="img" aria-label="Animation: on day 1 a business owner sends Matthew a message, on day 2 the website is built, on day 3 it goes live, and then a customer calls.">
+<div class="jr-stage" role="img" aria-label="Animation: on day 1 a business owner sends Renovo Studio a message, on day 2 the website is built, on day 3 it goes live, and then a customer calls.">
  <div class="jr-phone"><div class="jr-notch"></div><div class="jr-screen">
-  <div class="jr-scene jr-chat" style="--i:0"><div class="jr-chat-head"><span class="jr-dot">M</span><span><b>Matthew</b><small>Renovo Studio</small></span></div>
-   <p class="jr-msg me">Hi Matthew. {esc(head)}. Can you build our website?</p>
-   <p class="jr-msg">Yes. Send me a few photos and I’ll do the rest.</p>
+  <div class="jr-scene jr-chat" style="--i:0"><div class="jr-chat-head"><span class="jr-dot">R</span><span><b>Renovo Studio</b><small>Web design and SEO</small></span></div>
+   <p class="jr-msg me">Hi. {esc(head)}. Can you build our website?</p>
+   <p class="jr-msg">Yes. Send us a few photos and we’ll do the rest.</p>
    <p class="jr-msg me jr-late">Great, sending them now.</p></div>
   <div class="jr-scene jr-site jr-building" style="--i:1">{site}<span class="jr-badge build">Building…</span></div>
   <div class="jr-scene jr-site" style="--i:2">{site}<span class="jr-badge live">Live</span></div>
@@ -285,9 +285,9 @@ VIDEO_JS = ("(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').m
             "t.addEventListener('mouseleave',function(){v.pause();v.parentNode.classList.remove('on')})}else io.observe(v)})})();")
 
 
-def proof_block(h2: str = "Websites I’ve built, and how one did on Google", intro: str | None = None, work: bool = True) -> str:
+def proof_block(h2: str = "Websites we’ve built, and how one did on Google", intro: str | None = None, work: bool = True) -> str:
     s = O.SILVER
-    intro = intro or "Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months."
+    intro = intro or "Silver Solutions, a logistics company, came to us for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months."
     show = showcase() if work else ""
     return f'''<section id="proof"><div class="wrap">
 <h2>{esc(h2)}</h2>{show}
@@ -322,19 +322,19 @@ def steps_block(h2: str | None = None, steps=None) -> str:
 
 
 def note_block() -> str:
-    """A short signed note from Matthew."""
+    """A short note on why Renovo exists, signed by the founder."""
     return '''<section class="note"><div class="wrap"><div class="letter">
-<h2>A note from Matthew</h2>
-<p>When someone needs a plumber, a builder or a dentist, they look you up, see what you do and decide whether to get in touch. My job is to make that part easy.</p>
-<p>You deal with me from the first message until the site is live, and I bring in specialists when a project needs them. You’ll know the price before anything starts and see the site before it goes live.</p>
-<p>I’ve built sites for builders, roofers, a dental practice and a logistics company, in South Africa and the US. Have a look at <a href="/work">the work</a>, or <a href="/about">read more about me</a>.</p>
-<p class="sign"><img src="/assets/img/site/matthew-rissik.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span><b>Matthew Rissik</b><small>Renovo Studio, Cape Town</small></span></p>
+<h2>Why we started Renovo</h2>
+<p>When someone needs a plumber, a builder or a dentist, they look you up, see what you do and decide whether to get in touch. Our job is to make that part easy.</p>
+<p>You deal with the same team from the first message until the site is live, and we bring in specialists when a project needs them. You’ll know the price before anything starts and see the site before it goes live.</p>
+<p>We’ve built sites for builders, roofers, a dental practice and a logistics company, in South Africa and the US. Have a look at <a href="/work">the work</a>, or <a href="/about">read more about us</a>.</p>
+<p class="sign"><img src="/assets/img/site/matthew-rissik.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span><b>Matthew Rissik</b><small>Founder, Renovo Studio</small></span></p>
 </div></div></section>'''
 
 
-def panels_block(h2: str = "What I can help with") -> str:
+def panels_block(h2: str = "What we can help with") -> str:
     return f'''<section><div class="wrap"><h2>{esc(h2)}</h2><div class="panels">
-<a class="panel dark" href="/websites"><h3>Websites</h3><b>A site that says what you do and makes it easy to get in touch</b><span>Live in 1–3 days. I write the words, and hosting is free while your site is with me.</span><span class="panel-go">Small business websites {ICON_ARROW}</span></a>
+<a class="panel dark" href="/websites"><h3>Websites</h3><b>A site that says what you do and makes it easy to get in touch</b><span>Live in 1–3 days. We write the words, and hosting is free while your site is with us.</span><span class="panel-go">Small business websites {ICON_ARROW}</span></a>
 <a class="panel" href="/seo"><h3>SEO</h3><b>More people finding you on Google, month by month</b><span>New pages for each service and area, fixes to the site and your Google Business Profile, and a report every month.</span><span class="panel-go">SEO for small businesses {ICON_ARROW}</span></a>
 </div></div></section>'''
 
@@ -347,7 +347,7 @@ def faq_block(faqs: list[tuple[str, str]], h2: str) -> str:
 def cta_band(h2: str, text: str, label: str = O.CTA) -> str:
     """Close every page with a two-field enquiry, not just a button."""
     wa = wa_link()
-    alt = (f'<a href="{wa}">WhatsApp me</a> or email ' if wa else "Or email ") + f'<a href="mailto:{O.EMAIL}">{O.EMAIL}</a>.'
+    alt = (f'<a href="{wa}">WhatsApp us</a> or email ' if wa else "Or email ") + f'<a href="mailto:{O.EMAIL}">{O.EMAIL}</a>.'
     return f'''<section class="closer" id="enquire"><div class="wrap closer-grid">
 <div><h2>{esc(h2)}</h2><p>{inline(text)}</p><p class="small">{alt}</p></div>
 <form class="quick" data-quick action="mailto:{O.EMAIL}" method="post" enctype="text/plain">
@@ -400,11 +400,11 @@ def footer(updated: str = TODAY) -> str:
     wa_li = f'<li><a href="{esc(wa)}" target="_blank" rel="noopener">WhatsApp</a></li>' if wa else ""
     return f'''<footer class="site-foot"><div class="wrap foot-grid">
 <div><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio" loading="lazy">
-<p>Websites and SEO for small businesses. Run by Matthew Rissik from Cape Town, for clients in South Africa and abroad.</p>
+<p>A web design and SEO agency in Cape Town for small businesses in South Africa and abroad. Founded by Matthew Rissik.</p>
 <ul class="plain"><li><a href="mailto:{O.EMAIL}">{O.EMAIL}</a></li>{wa_li}</ul></div>
 <div><p class="foot-h">Websites</p><ul class="plain">{web}</ul></div>
 <div><p class="foot-h">SEO</p><ul class="plain">{seo}</ul></div>
-<div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/work">Work</a></li><li><a href="/about">About Matthew</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+<div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/work">Work</a></li><li><a href="/about">About us</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
 </div><div class="wrap foot-base"><p>© {date.today().year} Renovo Studio · Written by Matthew Rissik · Page updated <time datetime="{updated}">{fmt_date(updated)}</time></p></div></footer>'''
 
 
@@ -508,7 +508,7 @@ def landing_body(p: dict) -> str:
     """The anatomy from the brief, section 6."""
     seo = p["kind"] == "seo"
     za = p.get("market", "za") == "za"   # SA prices, hosting and rands only on SA pages
-    label = "Ask me about SEO" if seo else O.CTA
+    label = "Ask us about SEO" if seo else O.CTA
     facts = (O.SEO_FACTS if seo else O.WEB_FACTS) if za else p.get("facts", [])
     glance_rows = list(p["glance"]) + ([("Hosting", O.HOSTING)] if za and not seo and not any(r[0] == "Hosting" for r in p["glance"]) else [])
     hero = f'''<section class="hero"><div class="wrap hero-grid"><div>
@@ -640,7 +640,7 @@ def main() -> None:
 
     # llms.txt
     L = [f"# Renovo Studio", "", f"> {O.ORG_DESCRIPTION}", "",
-         "Renovo Studio is run by Matthew Rissik from Cape Town and works remotely with businesses in South Africa and abroad.", "",
+         "Renovo Studio is a web design and SEO agency in Cape Town, founded by Matthew Rissik. It works remotely with businesses in South Africa and abroad.", "",
          "## Prices for South African businesses", "", "Rand prices for South African clients only. Businesses elsewhere get a fixed quote before any work starts.", ""] + [f"- {p['name']}: {p['price']} ({p['time']})" for p in O.PACKAGES] + [f"- {O.TERMS}", "",
          "## Pages", ""]
     for p in urls:

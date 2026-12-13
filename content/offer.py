@@ -9,13 +9,13 @@ EMAIL = "matt@renovostudio.co"   # ⚠ mailbox being set up by Matthew
 WHATSAPP = None                        # ⚠ digits only, e.g. "27821234567". When set, every CTA becomes one tap to WhatsApp.
 SEO_PRICE_ZAR = 600                    # SEO from R600 a month (Matthew, 13 Dec 2026)
 SEO_MIN_TERM = None                    # ⚠ minimum term for SEO, e.g. "3 months".
-HOSTING = "Free while your site is with me"   # Matthew, 13 Dec 2026: hosting is free for as long as the client stays with Renovo
+HOSTING = "Free while your site is with us"   # Matthew, 13 Dec 2026: hosting is free for as long as the client stays with Renovo
 PRICE_INCLUDES = None                  # ⚠ domain? edits after launch? who owns it? Unanswered: no copy about those.
 US_CHARTS_OK = False                   # ⚠ Extreme Makeover / JB Custom Design / Wayland numbers stay off until confirmed.
 
 CTA = "Get your website started"
 
-ORG_DESCRIPTION = ("Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in "
+ORG_DESCRIPTION = ("A web design and SEO agency in Cape Town, founded by Matthew Rissik, for small businesses in "
                    "South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.")
 OG_SUB = "Renovo Studio · websites and SEO, from Cape Town"
 OG_SUB_ZA = "Renovo Studio · websites from R999, live in 1–3 days"   # SA landing pages
@@ -31,29 +31,29 @@ PERSON_SAME_AS = [
 PACKAGES = [
     {"name": "3–5 pages", "price": "R999", "amount": 999, "what": "Home, about, services and contact. Most small businesses start here.", "time": "Built in 1–3 days · free hosting"},
     {"name": "Up to 10 pages", "price": "R1,799", "amount": 1799, "what": "Room for a page per service, so each one can show up for its own search.", "time": "Built in 1–3 days · free hosting", "featured": True},
-    {"name": "Bigger than 10 pages", "price": "Custom quote", "amount": None, "what": "Tell me what you need. You get a fixed price before anything starts.", "time": "Timeline agreed with the quote"},
+    {"name": "Bigger than 10 pages", "price": "Custom quote", "amount": None, "what": "Tell us what you need. You get a fixed price before anything starts.", "time": "Timeline agreed with the quote"},
 ]
-TERMS = "Fixed price, agreed before any work starts. Hosting is free for as long as your site is with me. The same prices wherever you are in South Africa."
+TERMS = "Fixed price, agreed before any work starts. Hosting is free for as long as your site is with us. The same prices wherever you are in South Africa."
 
 STEPS = [
     ("We talk, and you get a price", "A WhatsApp, a call or an email about what you do, where you work and what you want people to do on the site. You get a fixed price and a date before anything starts."),
-    ("I design it and write every word", "Send photos and your logo if you have them. I build the pages and write the words, with a way to call or message you on every page."),
-    ("You check it, and it goes live", "You look it over on your phone and tell me what to change. Once you’re happy, it goes live on free hosting."),
+    ("We design it and write every word", "Send photos and your logo if you have them. We build the pages and write the words, with a way to call or message you on every page."),
+    ("You check it, and it goes live", "You look it over on your phone and tell us what to change. Once you’re happy, it goes live on free hosting."),
 ]
 STEP_TILES = [("Day", "1"), ("Day", "2"), ("Day", "3")]
 STEP_AFTER = "After that, if you want more people finding you on Google, that’s what [SEO](/seo) is for."
 
 SEO_STEPS = [
-    ("I look at where you stand", "Which searches you show up for now, what’s holding the site back and which pages are missing. Then a plan and a monthly price, agreed before anything starts."),
+    ("We look at where you stand", "Which searches you show up for now, what’s holding the site back and which pages are missing. Then a plan and a monthly price, agreed before anything starts."),
     ("Fixes first", "Slow pages, missing titles and anything that stops Google reading the site properly."),
     ("New pages and profile updates", "A page for each service and area you want to be found for, and regular updates to your Google Business Profile."),
-    ("A short report", "What I did that month, which pages went live and what Google Search Console is showing."),
+    ("A short report", "What we did that month, which pages went live and what Google Search Console is showing."),
 ]
 SEO_STEP_TILES = [("Week", "1"), ("Month", "1"), ("Each", "month"), ("Month", "end")]
 
-WEB_FACTS = ["From **R999**", "Live in **1–3 days**", "**Free hosting** while you’re with me"]
+WEB_FACTS = ["From **R999**", "Live in **1–3 days**", "**Free hosting** while you’re with us"]
 # Facts for the core pages, which are read by businesses anywhere: no prices.
-INTL_WEB_FACTS = ["Live in **1–3 days**", "A fixed price **before** we start", "**Free hosting** while you’re with me"]
+INTL_WEB_FACTS = ["Live in **1–3 days**", "A fixed price **before** we start", "**Free hosting** while you’re with us"]
 INTL_SEO_FACTS = ["Monthly price agreed **upfront**", "New pages and fixes every month", "A clear report each month"]
 SEO_FACTS = ["From **R600** a month", "Exact price agreed **before** anything starts", "A report every month"]
 
