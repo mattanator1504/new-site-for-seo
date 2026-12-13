@@ -25,7 +25,7 @@ Plain HTML/CSS/JS, deployed as static files on Vercel. Three scripts produce the
 
 **Always edit the sources** (`assets/css/style.css`, `PAGES` in `tools/seo.py`, `_source/case-studies.json`), then rebuild. Never hand-edit the generated `<head>` block or the inlined `<style>`.
 
-Live domain: `SITE_URL` in `tools/seo.py` (currently `https://new-site-for-seo.vercel.app`). Change it when the real domain is connected, update `robots.txt`, rebuild.
+Live domain: `SITE_URL` in `tools/seo.py` (currently `https://renovostudio.co`). Change it when the real domain is connected, update `robots.txt`, rebuild.
 
 ## 2. Crawling and indexing
 

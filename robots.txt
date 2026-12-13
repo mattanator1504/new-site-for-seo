@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 
-Sitemap: https://new-site-for-seo.vercel.app/sitemap.xml
+Sitemap: https://renovostudio.co/sitemap.xml

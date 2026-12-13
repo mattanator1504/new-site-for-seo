@@ -17,7 +17,7 @@ import perf  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-SITE_URL = "https://new-site-for-seo.vercel.app"   # live domain, no trailing slash. Change when the real domain is connected.
+SITE_URL = "https://renovostudio.co"   # live domain, no trailing slash
 BRAND = "Renovo Studio"
 SUFFIX = " | " + BRAND
 OG_DEFAULT = "assets/img/og-default.png"
