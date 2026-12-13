@@ -127,7 +127,7 @@ def search_sketch(query: str, title: str, url: str = "yourbusiness.co.za") -> st
   <div class="sk-hit"><span class="sk-url">{esc(url)}</span><span class="sk-title">{esc(title)}</span><span class="sk-meta">Open now · <b>Call</b> · <b>WhatsApp</b></span>
     <svg class="sk-ring" aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M34 9C130 3 300 4 370 10c22 3 27 28 26 52-1 30-7 50-34 52-100 6-240 5-328 0C10 111 4 92 4 62 4 30 9 11 34 9C60 7 84 6 104 6" pathLength="1"/></svg></div>
   <div class="sk-ghost"><i></i><i></i></div><div class="sk-ghost"><i></i><i></i></div>
-  <p class="sk-cap">Example search. The top result is the one you want to own.</p>
+  <p class="sk-cap">What your customer sees when they search.</p>
 </div>'''
 
 
@@ -175,9 +175,9 @@ def featured_work(limit: int | None = None, heading_level: int = 3) -> str:
     return '<div class="features">' + "".join(out) + "</div>"
 
 
-def proof_block(h2: str = "Websites I’ve built, and what Google shows for them", intro: str | None = None, work: bool = True) -> str:
+def proof_block(h2: str = "Websites I’ve built, and how one did on Google", intro: str | None = None, work: bool = True) -> str:
     s = O.SILVER
-    intro = intro or "Straight from Google Search Console. Impressions are how often Google showed the site in its results. Clicks are people who came through. They’re not sales figures, but they’re where every enquiry from Google starts."
+    intro = intro or "Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months."
     stats = "".join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in s["stats"])
     img = s["img"][:-5]
     out = f'''<section class="band" id="proof"><div class="wrap">

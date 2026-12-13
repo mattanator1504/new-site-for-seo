@@ -36,31 +36,31 @@ PACKAGES = [
 TERMS = "Fixed price, agreed before any work starts. Hosting is R49 a month. The same prices wherever you are in South Africa."
 
 STEPS = [
-    ("Message me", "Tell me what your business does, where you work and how people should reach you."),
-    ("I send a quote and a plan", "The pages you need, the price and when it goes live. Fixed before any work starts."),
-    ("I build it in 1–3 days", "You don’t need to write anything. Send photos and a logo if you have them."),
-    ("You check it, it goes live", "You look it over, I make the changes, and it goes live."),
+    ("Tell me about your business", "What you do, where you work and how customers should reach you. WhatsApp, email or a quick call, whichever suits you."),
+    ("Get a quote", "I’ll suggest how many pages you need and give you a fixed price and a date. Nothing starts until you’re happy with both."),
+    ("I build it", "Usually in 1–3 days. I write the words, so all you need to send is photos and a logo if you have them."),
+    ("Check it and go live", "You look it over and tell me what to change. Once you’re happy, it goes live."),
 ]
 
 SEO_STEPS = [
-    ("Send me your website", "And tell me what you do, where you work and which searches you want to show up for."),
-    ("I tell you what I’d fix first", "The pages, the fixes and the monthly price. Agreed before anything starts."),
-    ("I do the work each month", "New pages, technical fixes and your Google Business Profile, in the order that matters most."),
-    ("You get a report", "What I did, what went live and what Google Search Console shows. Every month."),
+    ("Send me your website", "Tell me what you do, where you work and which searches you’d like to show up for."),
+    ("I tell you where I’d start", "The pages I’d add, what I’d fix and the monthly price. We agree on it before anything starts."),
+    ("I do the work each month", "New pages, fixes to the site and updates to your Google Business Profile, starting with what matters most."),
+    ("You get a report", "A short summary each month of what I did and how the site is doing in Google Search Console."),
 ]
 
 WEB_FACTS = ["From **R999**", "Live in **1–3 days**", "Fixed price, agreed first"]
 # Facts for the core pages, which are read by businesses anywhere: no prices.
-INTL_WEB_FACTS = ["Live in **1–3 days**", "Fixed price, agreed **before** any work starts", "Based in Cape Town, working with businesses **anywhere**"]
-INTL_SEO_FACTS = ["A fixed monthly price, agreed **before** anything starts", "New pages and fixes every month", "A report you can read, every month"]
+INTL_WEB_FACTS = ["Live in **1–3 days**", "A fixed price **before** we start", "Clients in South Africa and the US"]
+INTL_SEO_FACTS = ["Monthly price agreed **upfront**", "New pages and fixes every month", "A clear report each month"]
 SEO_FACTS = ["From **R600** a month", "Exact price agreed **before** anything starts", "A report every month"]
 
 SILVER = {
     "name": "Silver Solutions Logistics",
     "what": "Logistics · South Africa · website redesign",
-    "note": "A website redesign of mine. Google Search Console, 16 months from December 2024.",
+    "note": "Website redesign with SEO built in. Google Search Console, 16 months from December 2024.",
     "stats": [("Clicks from Google", "2.11K"), ("Times shown on Google", "60.4K"), ("Average position", "7.2")],
-    "limit": "Search Console numbers, not sales.",
+    "limit": "Source: Google Search Console.",
     "img": "/assets/img/work/silver-solutions-card.webp",
     "alt": "Silver Solutions logo",
 }

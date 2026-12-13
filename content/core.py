@@ -12,90 +12,89 @@ def pages(b, posts: list[dict]) -> list[dict]:
     def chips(items):
         return '<ul class="chips">' + "".join(f'<li><a href="/{s}">{esc(n)}</a></li>' for s, n in items) + "</ul>"
 
+    def facts(items):
+        return '<ul class="facts">' + "".join(f"<li>{inline(f)}</li>" for f in items) + "</ul>"
+
     web_cities = [(s, n) for s, n in O.FOOTER_WEB if "wordpress" not in s]
-    za_price_line = ("Based in South Africa? The rand prices are on the city pages: "
-                     + ", ".join(f"[{n.split()[-1]}](/{s})" for s, n in web_cities) + ".")
+    za_web = ", ".join(f"[{n.split()[-1]}](/{s})" for s, n in web_cities)
+    za_seo = ", ".join(f"[{n.replace('SEO ', '')}](/{s})" for s, n in O.FOOTER_SEO)
 
     # ------------------------------------------------------------------ home
     home_faqs = [
         ("How much does a website cost?",
-         "It depends on how many pages you need. A small site is home, about, services and contact. A bigger one gives each service its own page. Either way you get a fixed price before any work starts. " + za_price_line),
-        ("How long does it take to build?",
-         "1–3 days for most small business websites. The clock starts once I have what I need from you: what you do, where you work and how people should reach you. Photos and a logo help, but they aren’t required to start."),
-        ("Will my website show up on Google?",
-         "Nobody can promise a ranking, and I’d be wary of anyone who does. I build each site the way Google reads it, with a page per service and your areas written out. If you want to show up for more searches after launch, that’s what [SEO](/seo) is for."),
-        ("Is hosting included?",
-         "I set up hosting as part of the build, so your site is live the day it’s ready. You don’t need to find a host or deal with server settings. The monthly hosting fee is in your quote."),
-        ("Do you only work with businesses in South Africa?",
-         "No. I’m based in Cape Town and work with businesses in South Africa and abroad, including contractors and service firms in the US. We talk on a call, email or WhatsApp, so where you are doesn’t change how the project runs."),
+         "It depends on how many pages you need. I’ll give you a fixed price before any work starts, so you know exactly what you’re paying. If you’re in South Africa, you’ll find rand pricing on the city pages: " + za_web + "."),
+        ("How long does it take?",
+         "Most sites are ready in 1–3 days once I know what you do, where you work and how customers should get hold of you. Photos and a logo help, but you can send those later."),
+        ("Will my site show up on Google?",
+         "I build every site so Google can understand it, with a page for each service and the areas you work in. I can’t promise a ranking, and nobody honest can. If you want to show up for more searches over time, that’s what [SEO](/seo) is for."),
+        ("Do you set up hosting?",
+         "Yes. I set it up for you, so your site goes live the day it’s finished. The monthly hosting cost is shown in your quote."),
+        ("Do you work with businesses outside South Africa?",
+         "Yes. I’m based in Cape Town and work with clients in South Africa and the US. Everything happens over WhatsApp, email or video calls, so being in a different city or country isn’t a problem."),
     ]
     home = f'''<section class="hero"><div class="wrap hero-grid"><div>
-<p class="eyebrow">Renovo Studio · Cape Town</p>
-<h1>Websites and SEO for small businesses</h1>
-<p class="lede">I design websites and do SEO for service businesses: contractors, clinics, trades and professional firms, in South Africa and abroad. Most sites go live in 1–3 days, at a fixed price agreed before any work starts.</p>
-<ul class="facts">{"".join(f"<li>{inline(f)}</li>" for f in O.INTL_WEB_FACTS)}</ul>
+<p class="eyebrow">Website design and SEO · Cape Town</p>
+<h1>Websites and SEO for small businesses that want more calls</h1>
+<p class="lede">Someone near you is searching for what you do right now. I build the website they land on, write the words for it, and set it up so calling or messaging you takes one tap. Most sites are live within 1–3 days.</p>
+{facts(O.INTL_WEB_FACTS)}
 {b.cta_buttons()}
 {b.person_chip()}
 </div>{b.search_sketch("roofer st louis", "Roofing contractor in St. Louis · Free estimate", "yourbusiness.com")}</div></section>
 <section><div class="wrap">
-<h2>Selected work</h2>
-<p class="lead">A few recent websites, shown as they look today. The rest are on <a href="/work">the work page</a>.</p>
+<h2>Recent websites</h2>
+<p class="lead">A few sites I’ve built for a builder, a cabinetry studio and an artwork installer. Click through to see them live, or see <a href="/work">all my work</a>.</p>
 {b.featured_work(3)}
 <p style="margin-top:2.4em"><a class="btn btn-2" href="/work">See all work <span aria-hidden="true">→</span></a></p>
 </div></section>
-{b.proof_block(h2="What Google shows for one of them", work=False)}
+{b.proof_block(h2="How one site did on Google", work=False)}
 <section><div class="wrap">
-<h2>Two things I do</h2>
+<h2>What I can help with</h2>
 <div class="cards">
-<div class="card"><h3>Websites</h3><p>A website that says what you do, where you work and how to reach you, with a call or message one tap away. Live in 1–3 days.</p><p><a href="/websites">Small business websites</a></p></div>
-<div class="card"><h3>SEO</h3><p>Monthly work that gets your site shown for more of the searches your customers make: new service pages, technical fixes and your Google Business Profile, with a report each month.</p><p><a href="/seo">SEO for small businesses</a></p></div>
+<div class="card"><h3>Websites</h3><p>A site that tells people what you do, where you work and how to reach you. I write the words too, so you don’t have to. Most are live in 1–3 days.</p><p><a href="/websites">Small business websites</a></p></div>
+<div class="card"><h3>SEO</h3><p>Monthly work to help you show up for more searches: new pages for each service and area, fixes to the site and your Google Business Profile. You get a report every month.</p><p><a href="/seo">SEO for small businesses</a></p></div>
 </div>
-<p class="lead" style="margin-top:1.4em">Most small business websites have the conversion rate of a gym in February. Lots of people sign up in their heads. Nobody comes back. The fix is usually boring: say what you do in the first line, and make calling you a single tap.</p>
-</div></section>
-<section class="tight"><div class="wrap narrow">
-{b.at_a_glance([("Build time", "1–3 days for most small business websites"), ("Price", "Fixed, agreed before any work starts"), ("Hosting", "Set up for you as part of the build"), ("SEO", "Monthly, with a report you can read"), ("Where", "Based in Cape Town, working with businesses in South Africa and abroad")], "Renovo Studio at a glance")}
 </div></section>
 {b.steps_block()}
 <section><div class="wrap">
-<h2>In South Africa? Pick your city</h2>
-<p class="lead">Each city page has the rand prices, how people search there, the areas I write into your pages and questions from businesses nearby.</p>
+<h2>Based in South Africa?</h2>
+<p class="lead">Pick your city to see rand pricing and more about working together.</p>
 {chips(O.FOOTER_WEB + O.FOOTER_SEO)}
 </div></section>
 <section class="band"><div class="wrap split">
 <img src="/assets/img/site/matthew-rissik.webp" width="480" height="640" alt="Matthew Rissik, smiling with arms crossed, in front of vineyards and mountains" loading="lazy" decoding="async">
-<div><h2>Who builds your website</h2>
-<p>I’m Matthew Rissik. I run Renovo Studio from Cape Town. I lead every project, from the first message to the day your site goes live, and I bring in specialists when a job needs them.</p>
-<p>I’ve built websites and done SEO for businesses in South Africa and the US: builders, roofers, a dental practice, an artwork installer, logistics companies and more. They’re on <a href="/work">the work page</a>.</p>
+<div><h2>Who you’ll work with</h2>
+<p>I’m Matthew Rissik, and I run Renovo Studio from Cape Town. I’m your point of contact from the first message until your site is live, and I bring in specialists when a project needs them.</p>
+<p>I’ve built websites and done SEO for businesses in South Africa and the US, from builders and roofers to a dental practice and a logistics company. You can see them on <a href="/work">the work page</a>.</p>
 <p><a href="/about">More about me</a></p></div>
 </div></section>
-{b.faq_block(home_faqs, "Questions before you start")}
-{b.cta_band("Tell me about your business", "What you do, where you work and how people should reach you. I’ll come back with the size that fits and a fixed price, before anything starts.")}'''
+{b.faq_block(home_faqs, "Common questions")}
+{b.cta_band("Ready to get started?", "Tell me what you do and where you work, and I’ll get back to you with a quote and a date.")}'''
     out.append({"path": "/", "file": "index.html", "title": "Websites and SEO for Small Businesses | Renovo Studio",
-                "description": "Websites and SEO for small businesses in South Africa and abroad, from Cape Town. Built in 1–3 days at a fixed price agreed before any work starts.",
-                "h1": "Websites and SEO for small businesses", "og_title": "Websites and SEO for small businesses",
+                "description": "Websites and SEO for small businesses in South Africa and the US. Most sites are live in 1–3 days, with a fixed price agreed before any work starts.",
+                "h1": "Websites and SEO for small businesses that want more calls", "og_title": "Websites and SEO for small businesses",
                 "trail": [("Home", "/")], "faqs": home_faqs, "body": home, "keyword": "websites and seo for small businesses", "priority": "1.0",
                 "service": {"name": "Website design", "type": "Website design"}})
 
     # ------------------------------------------------------------------ websites
     web_faqs = [
-        ("What does a website cost?",
-         "A fixed price, agreed before any work starts. It depends on how many pages you need, so tell me what you sell and where, and I’ll come back with the size that fits and the number. " + za_price_line),
-        ("How can you build a website in 1–3 days?",
-         "Because it’s a short brief, not a committee. You tell me what you do, where you work and how people should reach you, and I build it. Most of the waiting on bigger projects is emails going back and forth."),
+        ("How much does a website cost?",
+         "It depends on how many pages you need. Tell me what you offer and where, and I’ll come back with a fixed price before any work starts. If you’re in South Africa, rand pricing is on the city pages: " + za_web + "."),
+        ("How can it be done in 1–3 days?",
+         "A small business site doesn’t need months. Once you’ve told me what you do and where, I can get on with it. Bigger projects usually drag because of back-and-forth, not the build itself."),
         ("What do I need to send you?",
-         "What you do, where you work, how people should reach you, and any photos or logo you already have. You don’t need to write the words. If you don’t have photos yet, tell me and we’ll work around it."),
-        ("Will my website show up on Google?",
-         "Nobody can promise a ranking. I build the site the way Google reads it, with a page per service and your areas written out, so it has a fair chance from day one. If you want to push harder after launch, that’s what [SEO](/seo) is for."),
-        ("Is hosting included?",
-         "I set up hosting as part of the build, so your site is live the day it’s ready. You don’t need to find a host or deal with server settings. The monthly hosting fee is in your quote."),
-        ("Do we need to meet in person?",
-         "No. I’m in Cape Town and work with businesses in South Africa and abroad. We talk on a call, email or WhatsApp, and you see the site before it goes live."),
+         "Just the basics: what you do, where you work, how customers should contact you, and any photos or a logo you have. I’ll write the text. No photos yet? That’s fine, we can work around it."),
+        ("Will my site show up on Google?",
+         "I build every site so Google can understand it, with a page for each service and the areas you cover. I can’t promise a ranking, but your site will be set up properly from day one. If you want to show up for more searches later, have a look at [SEO](/seo)."),
+        ("Do you set up hosting?",
+         "Yes. I set it up for you, so your site goes live the day it’s finished. The monthly hosting cost is shown in your quote."),
+        ("Do we need to meet?",
+         "No. We can do everything over WhatsApp, email or a video call, and you’ll see the site before it goes live."),
     ]
     websites = f'''<section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">Websites</p>
 <h1>Small business websites, live in 1–3 days</h1>
-<p class="lede">A website that says what you do, where you work and how to reach you, built in 1–3 days at a fixed price agreed before any work starts. For service businesses in South Africa and abroad.</p>
-<ul class="facts">{"".join(f"<li>{inline(f)}</li>" for f in O.INTL_WEB_FACTS)}</ul>
+<p class="lede">Your website should tell people what you do, show them your work and make it easy to call you. I build sites that do that, write all the words for you, and have most of them live within 1–3 days.</p>
+{facts(O.INTL_WEB_FACTS)}
 {b.cta_buttons()}
 {b.person_chip()}
 </div>{b.search_sketch("kitchen remodel needham", "Kitchen remodelling in Needham · Free quote", "yourbusiness.com")}</div></section>
@@ -105,75 +104,70 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <p style="margin-top:2.4em"><a class="btn btn-2" href="/work">See all work <span aria-hidden="true">→</span></a></p>
 </div></section>
 <section class="band"><div class="wrap narrow">
-<h2>Which size do you need?</h2>
-<p>Pick by how many things you sell, not how big your business feels. Every size gets a fixed price before I start.</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">If you…</th><th scope="col">Pick</th><th scope="col">Why</th></tr></thead><tbody>
-<tr><th scope="row">Offer one or two services</th><td>3–5 pages</td><td>Home, about, services and contact covers it.</td></tr>
-<tr><th scope="row">Offer three or more services</th><td>Up to 10 pages</td><td>Each service gets its own page, so each one can show up for its own search.</td></tr>
-<tr><th scope="row">Work in several areas or towns</th><td>Up to 10 pages</td><td>Room to name the areas you cover on the pages that matter.</td></tr>
-<tr><th scope="row">Need a shop, bookings or more than 10 pages</th><td>Custom quote</td><td>Fixed price before I start.</td></tr>
+<h2>How many pages do you need?</h2>
+<p>It mostly comes down to how many services you offer. Here’s a rough guide.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">If you…</th><th scope="col">You’ll need</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><th scope="row">Offer one or two services</th><td>3–5 pages</td><td>Home, about, services and contact is enough.</td></tr>
+<tr><th scope="row">Offer three or more services</th><td>Up to 10 pages</td><td>Each service gets its own page, so it can show up in its own searches.</td></tr>
+<tr><th scope="row">Work in several areas or towns</th><td>Up to 10 pages</td><td>There’s room to mention the areas you cover where it counts.</td></tr>
+<tr><th scope="row">Need a shop, bookings or more than 10 pages</th><td>A custom quote</td><td>You still get a fixed price before I start.</td></tr>
 </tbody></table></div>
-<p class="small">{inline(za_price_line)}</p>
-<h2>What goes on the pages</h2>
-<p>Every site I build gets four things right, because they’re what decide whether a visitor calls you or the next result.</p>
-<ol><li><strong>What you do and where, in the first line.</strong> Someone searching “roofer St. Louis” should know in three seconds they’re in the right place.</li>
-<li><strong>A call or message button on every screen.</strong> Most people find you on a phone. Getting hold of you should be one tap.</li>
-<li><strong>Proof before the sales pitch.</strong> Photos of real jobs, the areas you cover, reviews when you have them.</li>
-<li><strong>A page per service</strong> on the 10 page site. One page for everything usually shows up for nothing.</li></ol>
+<h2>What every site includes</h2>
+<ul><li><strong>A clear first line.</strong> Visitors know straight away what you do and where you work.</li>
+<li><strong>Call and WhatsApp buttons on every page,</strong> since most people will find you on their phone.</li>
+<li><strong>Your work up front:</strong> photos of real jobs, the areas you cover and reviews if you have them.</li>
+<li><strong>The words, written for you,</strong> based on what your customers search for.</li>
+<li><strong>Hosting, set up for you,</strong> so the site is live the day it’s finished.</li></ul>
 </div></section>
 {b.steps_block()}
-{b.faq_block(web_faqs, "Questions about websites")}
-<section><div class="wrap"><h2 class="h3">Website design in South African cities</h2>{chips(O.FOOTER_WEB)}</div></section>
-{b.cta_band("Get your website started", "Tell me what your business does and where you work. I’ll come back with the size that fits and a fixed price.")}'''
+{b.faq_block(web_faqs, "Common questions about websites")}
+<section><div class="wrap"><h2 class="h3">Website design in South Africa</h2>{chips(O.FOOTER_WEB)}</div></section>
+{b.cta_band("Let’s get your website started", "Tell me a bit about your business and I’ll send you a quote and a date.")}'''
     out.append({"path": "/websites", "file": "websites.html", "title": "Small Business Websites · Live in 1–3 Days | Renovo Studio",
-                "description": "Small business websites built in 1–3 days at a fixed price agreed before any work starts, for service businesses in South Africa and abroad.",
+                "description": "Small business websites that tell people what you do and make it easy to call you. Words written for you, a fixed price upfront, live in 1–3 days.",
                 "h1": "Small business websites, live in 1–3 days", "trail": [("Home", "/"), ("Websites", "/websites")], "faqs": web_faqs,
                 "nav": "/websites", "body": websites, "keyword": "small business websites", "priority": "0.9",
                 "service": {"name": "Small business website design", "type": "Website design"}})
 
     # ------------------------------------------------------------------ seo
-    seo_cities = ", ".join(f"[{n.replace('SEO ', '')}](/{s})" for s, n in O.FOOTER_SEO)
     seo_faqs = [
         ("How long does SEO take?",
-         "Months, not weeks. Google can pick up a new page within days, but climbing for a search other businesses want takes steady work over several months. You’ll see what was done each month in the report, so you’re never waiting in the dark."),
+         "Usually a few months. Google can find a new page within days, but moving up for searches other businesses want takes steady work. Your monthly report shows what’s been done in the meantime."),
         ("How much does SEO cost?",
-         "It depends on how many pages and areas you need covered. I tell you the monthly price before anything starts, so there are no surprises on the invoice. South African businesses can see the rand prices on the city pages: " + seo_cities + "."),
-        ("Do you guarantee rankings?",
-         "Quite simply, no. Google decides the rankings, and anyone who guarantees one is guessing or planning to rank you for a search nobody makes. What I can promise is the work: the pages, the fixes and the report, every month."),
+         "It depends on how many services and areas you want to cover. You’ll get a monthly price before we start. South African businesses can see rand pricing on the city pages: " + za_seo + "."),
+        ("Can you guarantee I’ll rank first?",
+         "No. Google decides rankings, so anyone promising a specific position is guessing. What I can promise is the work itself: new pages, fixes and a report every month."),
         ("Should I do SEO or Google Ads?",
-         "Ads put you at the top today and stop the day you stop paying. SEO is slower, and the pages keep working after the work is done. Plenty of businesses run ads while SEO catches up."),
-        ("Can you do SEO on my existing website?",
-         "Usually, yes. I look at the site first and tell you what I’d fix. If the site itself is the problem, I’ll say so, and a rebuild may cost less than patching it."),
+         "Ads put you at the top straight away, but they stop as soon as you stop paying. SEO takes longer, and the pages keep working for you afterwards. Some businesses run ads while their SEO builds up."),
+        ("Can you work on my existing website?",
+         "Usually, yes. I’ll take a look first and tell you what I’d fix. If the site itself is holding you back, I’ll tell you that too, since sometimes a rebuild costs less than patching an old site."),
     ]
     seo_body = f'''<section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">SEO</p>
 <h1>SEO for small businesses</h1>
-<p class="lede">SEO is monthly work that gets your website shown for more of the searches your customers make. Each month I build service and area pages, fix what slows Google down, keep your Google Business Profile active, and send you a report.</p>
-<ul class="facts">{"".join(f"<li>{inline(f)}</li>" for f in O.INTL_SEO_FACTS)}</ul>
+<p class="lede">SEO helps more of the right people find you on Google. Each month I add pages for the services and areas you want to be found for, fix anything holding the site back and keep your Google Business Profile up to date. Then I send you a report showing what was done.</p>
+{facts(O.INTL_SEO_FACTS)}
 {b.cta_buttons("Ask me about SEO")}
 {b.person_chip()}
 </div>{b.search_sketch("physio rondebosch", "Physiotherapist in Rondebosch · Book online")}</div></section>
-<section class="tight"><div class="wrap narrow">
-{b.at_a_glance([("Each month", "New service and area pages, technical fixes, Google Business Profile updates"), ("Report", "Every month: what was done, and what Google Search Console shows"), ("Price", "Monthly, agreed before anything starts"), ("Rankings", "Not promised. The work is."), ("Where", "Businesses in South Africa and abroad, run from Cape Town")], "What monthly SEO includes")}
-</div></section>
-{b.proof_block(h2="What SEO looked like for a client", work=False, intro="Silver Solutions had a website redesign with SEO built in. These are its Google Search Console numbers over 16 months. Impressions are how often Google showed the site. Clicks are people who came through.")}
+{b.proof_block(h2="How one site did on Google", work=False)}
 <section><div class="wrap narrow">
-<h2>What gets done each month</h2>
+<h2>What I do each month</h2>
 <h3>Pages for the searches you’re missing</h3>
-<p>Most small business sites have one services page. People search for one service in one area, like “geyser repairs Bryanston” or “deck repair Pelham”. A page built for that search has a chance. A page that lists eleven services doesn’t.</p>
-<h3>Technical fixes</h3>
-<p>Slow pages, broken links, missing titles, pages Google can’t read. Dull work, and it’s often the reason good pages sit on page five.</p>
+<p>Most small business sites have a single services page. But people search for one thing in one place, like “geyser repairs Bryanston” or “deck repair Pelham”. A page written for that search stands a much better chance of showing up.</p>
+<h3>Fixes to the site</h3>
+<p>Slow pages, broken links, missing titles and pages Google can’t read properly. It isn’t glamorous, but it’s often what keeps a good site off the first page.</p>
 <h3>Your Google Business Profile</h3>
-<p>The listing that shows in the map box. I keep it filled in, matched to your website, and active, so Google sees a business that’s open and paying attention.</p>
-<h3>A report you can read</h3>
-<p>Every month: what I did, which pages went live, and what Google Search Console shows. No 30-slide deck. If a report needs a table of contents, it isn’t a report.</p>
+<p>That’s the listing that appears in the map results. I keep it complete, consistent with your website and regularly updated.</p>
+<h3>A report you can actually read</h3>
+<p>Each month you get a short summary of what I did, which pages went live and what Google Search Console is showing. Plain English, no jargon.</p>
 </div></section>
-{b.steps_block("How SEO with me works", O.SEO_STEPS)}
-{b.faq_block(seo_faqs, "Questions about SEO")}
+{b.steps_block("How it works", O.SEO_STEPS)}
+{b.faq_block(seo_faqs, "Common questions about SEO")}
 <section><div class="wrap"><h2 class="h3">SEO in South Africa</h2>{chips(O.FOOTER_SEO)}</div></section>
-{b.cta_band("Ask me what I’d fix first", "Send me your website address. I’ll tell you what I’d fix first and the monthly price, before anything starts.", "Ask me about SEO")}'''
-    out.append({"path": "/seo", "file": "seo.html", "title": "SEO for Small Businesses · Monthly Work You Can See",
-                "description": "Monthly SEO for small businesses: new service and area pages, technical fixes, Google Business Profile and a plain report, at a price agreed first.",
+{b.cta_band("Not sure where to start?", "Send me your website and I’ll tell you what I’d work on first and what it would cost each month.", "Ask me about SEO")}'''
+    out.append({"path": "/seo", "file": "seo.html", "title": "SEO for Small Businesses · Monthly SEO | Renovo Studio",
+                "description": "SEO for small businesses: new pages for your services and areas, fixes to your site, your Google Business Profile and a clear report every month.",
                 "h1": "SEO for small businesses", "trail": [("Home", "/"), ("SEO", "/seo")], "faqs": seo_faqs,
                 "nav": "/seo", "body": seo_body, "keyword": "seo for small businesses", "priority": "0.9",
                 "service": {"name": "SEO for small businesses", "type": "Search engine optimisation"}})
@@ -182,26 +176,26 @@ def pages(b, posts: list[dict]) -> list[dict]:
     work = f'''<section class="hero"><div class="wrap narrow">
 <p class="eyebrow">Work</p>
 <h1>Websites I’ve built</h1>
-<p class="lede">Websites for builders, roofers, a dental practice, an artwork installer, logistics companies and more, in South Africa and the US. The first few are shown as they look today. Where I have Google Search Console numbers, they’re below with the dates.</p>
+<p class="lede">Builders, roofers, a dental practice, an artwork installer, logistics companies and more, in South Africa and the US. Here are some recent projects.</p>
 {b.cta_buttons()}
 </div></section>
 <section><div class="wrap">
-<h2>Selected work</h2>
+<h2>Recent projects</h2>
 {b.featured_work()}
 </div></section>
-{b.proof_block(h2="What Google shows for one of them", work=False, intro="Silver Solutions is the one with 16 months of Search Console data. Impressions are how often Google showed the site. Clicks are people who came through. They’re not sales figures.")}
+{b.proof_block(h2="How one site did on Google", work=False)}
 <section><div class="wrap">
-<h2>All websites</h2>
-<p class="lead">Every website project, with a link to the live site where it’s still up.</p>
+<h2>All projects</h2>
+<p class="lead">Click through to see the ones that are live.</p>
 {b.work_tiles()}
 </div></section>
 <section><div class="wrap narrow">
 <h2>More of my work</h2>
-<p>My personal site, <a href="https://matthewrissik.com/projects" target="_blank" rel="noopener">matthewrissik.com</a>, has the full list, including case studies with numbers.</p>
+<p>You’ll find more projects, including case studies, on my personal site, <a href="https://matthewrissik.com/projects" target="_blank" rel="noopener">matthewrissik.com</a>.</p>
 </div></section>
-{b.cta_band("Want yours on this page?", "Tell me what your business does and where you work. I’ll come back with the size that fits and a fixed price.")}'''
+{b.cta_band("Want your business here next?", "Tell me what you do and where you work, and I’ll send you a quote.")}'''
     out.append({"path": "/work", "file": "work.html", "title": "Website Design Portfolio | Renovo Studio",
-                "description": "Website design portfolio from Renovo Studio: builders, roofers, a dental practice, an artwork installer and more, in South Africa and the US.",
+                "description": "Website design portfolio from Renovo Studio: sites for builders, roofers, a dental practice, an artwork installer and more, in South Africa and the US.",
                 "h1": "Websites I’ve built", "trail": [("Home", "/"), ("Work", "/work")], "nav": "/work",
                 "body": work, "keyword": "website design portfolio", "priority": "0.8"})
 
@@ -210,14 +204,14 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <img src="/assets/img/site/matthew-rissik.webp" width="480" height="640" alt="Matthew Rissik, smiling with arms crossed, in front of vineyards and mountains" fetchpriority="high">
 <div><p class="eyebrow">About</p>
 <h1>Matthew Rissik, founder of Renovo Studio</h1>
-<p class="lede">I’m Matthew Rissik. I design websites and do SEO for small businesses through Renovo Studio, from Cape Town. Most sites go live in 1–3 days.</p>
+<p class="lede">I’m Matthew Rissik, and I run Renovo Studio from Cape Town. I design websites and do SEO for small businesses in South Africa and abroad.</p>
 <h2>How I work</h2>
-<p>I lead every project, from the first message to the day your site goes live, and I bring in specialists when a job needs them. You get a fixed price before any work starts, and you see the site before it’s live.</p>
-<p>I work with businesses in South Africa and abroad. We talk on a call, email or WhatsApp. Nobody has to drive across town for a meeting about a meeting.</p>
-<h2>What I won’t do</h2>
-<ul><li>Promise you a ranking. Google decides those.</li><li>Put reviews or numbers on your site that didn’t happen.</li><li>Send you a proposal with a table of contents.</li></ul>
+<p>You’ll deal with me from the first message until your site goes live, and I bring in specialists when a project needs them. You’ll know the price before any work starts, and you’ll see the site before it goes live.</p>
+<p>I work with clients across South Africa and in the US, mostly over WhatsApp, email and video calls.</p>
+<h2>What you can expect</h2>
+<ul><li>A fixed price before anything starts.</li><li>Honest advice, even if it means doing less.</li><li>No made-up reviews or numbers on your site.</li><li>No promises about rankings, because Google decides those.</li></ul>
 <h2>Before Renovo</h2>
-<p>I’ve built websites and done SEO for businesses in South Africa and the US. Some of them are on <a href="/work">the work page</a>. The full list, with case studies, is on <a href="https://matthewrissik.com" target="_blank" rel="noopener">matthewrissik.com</a>, along with <a href="https://www.linkedin.com/in/matthew-rissik/" target="_blank" rel="noopener">my LinkedIn</a>.</p>
+<p>I’ve built websites and done SEO for businesses in South Africa and the US. Some of them are on <a href="/work">the work page</a>. The full list, with case studies, is on <a href="https://matthewrissik.com" target="_blank" rel="noopener">matthewrissik.com</a>, and you can also find me on <a href="https://www.linkedin.com/in/matthew-rissik/" target="_blank" rel="noopener">LinkedIn</a>.</p>
 {b.cta_buttons()}
 </div></div></section>'''
     out.append({"path": "/about", "file": "about.html", "title": "About Matthew Rissik · Renovo Studio, Cape Town",
@@ -231,9 +225,9 @@ def pages(b, posts: list[dict]) -> list[dict]:
     contact = f'''<section class="hero"><div class="wrap split">
 <div><p class="eyebrow">Get started</p>
 <h1>Get your website started</h1>
-<p class="lede">Tell me what your business does, where you work and how people should reach you. I’ll reply with the size that fits, a fixed price and when it can go live.</p>
+<p class="lede">Tell me what your business does, where you work and how customers should reach you. I’ll get back to you with a quote and a date.</p>
 {wa_line}
-<p>Or email me directly: <a href="mailto:{O.EMAIL}">{O.EMAIL}</a></p>
+<p>Or email me at <a href="mailto:{O.EMAIL}">{O.EMAIL}</a>.</p>
 {b.person_chip()}
 <h2 class="h3" style="margin-top:1.6em">What happens next</h2>
 <ol>{"".join(f"<li><strong>{esc(a)}.</strong> {esc(c)}</li>" for a, c in O.STEPS)}</ol>
@@ -245,14 +239,14 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <label>What you need<select name="size"><option>A website (3–5 pages)</option><option>A website (up to 10 pages)</option><option>A bigger website</option><option>SEO for my existing website</option><option>Not sure yet</option></select></label>
 <label>Your phone or email<input name="reply" required autocomplete="email"></label>
 <button class="btn" type="submit">{esc(O.CTA)} <span aria-hidden="true">→</span></button>
-<p class="small">This opens your email app with the message filled in. Nothing is stored on this website.</p>
+<p class="small">This opens your email app with your message filled in. Nothing is stored on this website.</p>
 </form>
 </div></section>'''
     js = ("document.getElementById('start').addEventListener('submit',function(e){e.preventDefault();var f=e.target,v=function(n){return f.elements[n].value};"
           "var body='Name: '+v('name')+'\\nBusiness: '+v('business')+'\\nWhat we do and where: '+v('about')+'\\nNeed: '+v('size')+'\\nReply to: '+v('reply');"
           f"location.href='mailto:{O.EMAIL}?subject='+encodeURIComponent('Website enquiry: '+(v('business')||v('name')))+'&body='+encodeURIComponent(body);}});")
     out.append({"path": "/contact", "file": "contact.html", "title": "Get Your Website Started | Renovo Studio",
-                "description": "Get your website started with Renovo Studio: tell me what you do and where, and I’ll reply with the size that fits, a fixed price and a go-live date.",
+                "description": "Get your website started with Renovo Studio. Tell me what you do and where you work, and I’ll get back to you with a quote and a date.",
                 "h1": "Get your website started", "trail": [("Home", "/"), ("Get started", "/contact")], "body": contact, "js": js,
                 "priority": "0.7", "page_type": "ContactPage"})
 
