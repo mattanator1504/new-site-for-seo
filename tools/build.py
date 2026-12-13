@@ -121,13 +121,44 @@ def person_chip(note: str = "runs Renovo Studio, Cape Town") -> str:
 
 
 def search_sketch(query: str, title: str, url: str = "yourbusiness.co.za") -> str:
+    """Hero animation: a customer searches, finds you first, checks your site and calls.
+    Pure CSS, one 14s loop, with a pause button. Reduced motion shows a still frame."""
+    head = title.split(" · ")[0]
+    extra = title.split(" · ")[1] if " · " in title else "Call today"
     n = len(query)
-    return f'''<div class="sketch" role="img" aria-label="Example Google search for “{esc(query)}”, with your business circled as the top result">
-  <div class="sk-bar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sk-q" style="--n:{n}">{esc(query)}</span></div>
-  <div class="sk-hit"><span class="sk-url">{esc(url)}</span><span class="sk-title">{esc(title)}</span><span class="sk-meta">Open now · <b>Call</b> · <b>WhatsApp</b></span>
-    <svg class="sk-ring" aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M34 9C130 3 300 4 370 10c22 3 27 28 26 52-1 30-7 50-34 52-100 6-240 5-328 0C10 111 4 92 4 62 4 30 9 11 34 9C60 7 84 6 104 6" pathLength="1"/></svg></div>
-  <div class="sk-ghost"><i></i><i></i></div><div class="sk-ghost"><i></i><i></i></div>
-  <p class="sk-cap">What your customer sees when they search.</p>
+    search_icon = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+    phone_icon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
+    ghost = '<div class="jr-ghost"><i></i><i></i><i></i></div>'
+    steps = [("They search", f"“{query}”"), ("They find you first", "Top of the results"), ("They check your site", "Clear, fast, one tap to call"), ("They call you", "A new customer")]
+    steps_html = "".join(f'<li style="--i:{i}"><span class="jr-n">{i + 1}</span><span><b>{esc(a)}</b><small>{esc(c)}</small></span></li>' for i, (a, c) in enumerate(steps))
+    return f'''<div class="journey" data-journey>
+<div class="jr-stage" role="img" aria-label="Animation: a customer searches Google for “{esc(query)}”, finds your business at the top, opens your website and taps Call.">
+ <div class="jr-phone"><div class="jr-notch"></div><div class="jr-screen">
+  <div class="jr-scene" style="--i:0"><div class="jr-bar">{search_icon}<span class="jr-q" style="--n:{n}">{esc(query)}</span></div>{ghost}{ghost}{ghost}</div>
+  <div class="jr-scene" style="--i:1"><div class="jr-bar">{search_icon}<span>{esc(query)}</span></div>
+   <div class="jr-hit"><span class="jr-url">{esc(url)}</span><span class="jr-title">{esc(head)}</span><span class="jr-meta">Open now · Call · WhatsApp</span><i class="jr-tap jr-tap1"></i></div>{ghost}{ghost}</div>
+  <div class="jr-scene jr-site" style="--i:2"><div class="jr-addr">{esc(url)}</div><div class="jr-hero"><b>{esc(head)}</b><span>{esc(extra)}</span></div>
+   <div class="jr-btns"><span class="jr-call">{phone_icon}Call now<i class="jr-tap jr-tap2"></i></span><span class="jr-wa">WhatsApp</span></div><div class="jr-ghost"><i></i><i></i></div><div class="jr-tiles"><i></i><i></i><i></i></div></div>
+  <div class="jr-scene jr-calling" style="--i:3"><span class="jr-av">{phone_icon}</span><b>Calling…</b><span>Your business</span></div>
+ </div></div>
+ <div class="jr-toast"><span class="jr-av sm">{phone_icon}</span><span><b>New call</b><small>Found you on Google</small></span></div>
+</div>
+<div class="jr-side"><ol class="jr-steps">{steps_html}</ol>
+<button class="jr-pause" type="button" aria-pressed="false" onclick="var j=this.closest('[data-journey]'),p=j.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play':'Pause'">Pause</button></div>
+</div>'''
+
+
+def where_you_show(query: str = "geyser repairs bryanston", url: str = "yourbusiness.co.za", slug: str = "geyser-repairs-bryanston", head: str = "Geyser repairs in Bryanston") -> str:
+    """Illustration: the places your business can show up on a Google results page."""
+    return f'''<div class="serp" role="img" aria-label="Example Google results page for “{esc(query)}”, showing your business in the map results and in the normal results, linking to a page about that service.">
+ <div class="jr-bar serp-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>{esc(query)}</span></div>
+ <div class="serp-block"><span class="serp-label">Google Business Profile</span>
+  <div class="serp-map"><i class="pin"></i><i class="pin you"></i><i class="pin"></i></div>
+  <div class="serp-row"><b>Your Business</b><span class="stars">★★★★★</span><span class="chip">Call</span></div></div>
+ <div class="serp-block"><span class="serp-label">A page for the search (SEO)</span>
+  <span class="jr-url">{esc(url)} › {esc(slug)}</span><span class="jr-title">{esc(head)}</span><div class="jr-ghost"><i></i><i></i></div></div>
+ <div class="serp-block"><span class="serp-label">Your website</span>
+  <div class="serp-site"><b>{esc(head)}</b><div class="jr-btns"><span class="jr-call">Call now</span><span class="jr-wa">WhatsApp</span></div></div></div>
 </div>'''
 
 

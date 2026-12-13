@@ -20,7 +20,7 @@ Most people searching for WordPress website design in South Africa want a fast w
         ("3–5 pages", "R999 · home, about, services, contact"),
         ("Up to 10 pages", "R1,799 · a page per service"),
         ("Build time", "1–3 days"),
-        ("Hosting", "R49 a month"),
+        ("Hosting", "Free while your site is with me"),
         ("Built on WordPress?", "No. You get a fast site with a page per service and a call button on every screen."),
         ("Where", "Anywhere in South Africa. I’m in Cape Town and work remotely."),
     ],
@@ -85,7 +85,7 @@ The price depends on how many pages you need:
 | Up to 10 pages | R1,799 | The same, plus a page per service or an area page |
 | Bigger than 10 | Custom quote | A fixed price before anything starts |
 
-Hosting is R49 a month. Every site gets the basics a small business needs: a call or WhatsApp button on every screen, a short contact form that works on a phone, and proper titles, headings and a sitemap so Google can read it.
+Hosting is free for as long as your site is with me. Every site gets the basics a small business needs: a call or WhatsApp button on every screen, a short contact form that works on a phone, and proper titles, headings and a sitemap so Google can read it.
 
 If you want help getting found after launch, [SEO in South Africa](/seo-south-africa) starts from R600 a month, with the price agreed before any work begins.
 """),
@@ -102,7 +102,7 @@ You don’t need to write anything or know anything about platforms. Just tell m
     ],
     "faqs": [
         ("How much does a website cost in South Africa?",
-         "My websites cost R999 for 3–5 pages and R1,799 for up to 10 pages. Bigger than that, I quote a fixed price before I start. Hosting is R49 a month. The price is the same wherever you are in South Africa."),
+         "My websites cost R999 for 3–5 pages and R1,799 for up to 10 pages. Bigger than that, I quote a fixed price before I start. Hosting is free for as long as your site is with me. The price is the same wherever you are in South Africa."),
         ("How long does it take?",
          "Your site is live in 1–3 days once I know what you do, where you work and how people should reach you. Bigger sites get a timeline with the quote. A short brief at the start saves a lot of emails going back and forth."),
         ("Do you build on WordPress?",

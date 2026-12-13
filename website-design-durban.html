@@ -79,7 +79,7 @@ section.tight{padding-top:8px}
 
 /* hero */
 .hero{padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(28px,4vw,48px)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
 .lede{font-size:1.15rem;color:var(--ink2);max-width:58ch}
 .facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;margin:1em 0 0;font-size:.98rem}
 .facts li{margin:0;padding-left:22px;position:relative}
@@ -90,30 +90,88 @@ section.tight{padding-top:8px}
 .person span{color:var(--muted)}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
 
-/* search sketch */
-.sketch{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 40px rgba(11,11,11,.06)}
-.sk-bar{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--muted);font-size:.98rem}
-.sk-q{color:var(--ink);white-space:nowrap;overflow:hidden;display:inline-block;max-width:calc(var(--n)*1ch + 2px);border-right:2px solid transparent}
-.sk-hit{position:relative;margin:22px 4px 14px;padding:14px 34px;display:flex;flex-direction:column;gap:2px}
-.sk-url{font-size:.8rem;color:var(--muted)}
-.sk-title{color:#1a4fb4;font-weight:600;font-size:1.04rem}
-.sk-meta{font-size:.82rem;color:var(--muted)}
-.sk-meta b{color:var(--ink);font-weight:700}
-.sk-ring{position:absolute;left:-6px;top:-18px;width:calc(100% + 12px);height:calc(100% + 36px);overflow:visible}
-.sk-ring path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
-.sk-ghost{margin:12px 20px;display:grid;gap:7px}
-.sk-ghost i{display:block;height:9px;border-radius:6px;background:var(--band)}
-.sk-ghost i+i{width:70%}
-.sketch .sk-cap{font-size:.82rem;color:var(--muted);margin:12px 6px 0}
+/* hero journey: search, find, check, call (one 14s loop) */
+.journey{display:grid;grid-template-columns:auto minmax(170px,1fr);gap:24px;align-items:center}
+.jr-stage{position:relative;padding:0 18px 26px 0}
+.jr-phone{width:236px;height:476px;border:9px solid var(--ink);border-radius:38px;background:#fff;position:relative;box-shadow:0 30px 60px -20px rgba(11,11,11,.35)}
+.jr-notch{position:absolute;top:8px;left:50%;width:74px;height:20px;margin-left:-37px;background:var(--ink);border-radius:12px;z-index:2}
+.jr-screen{position:absolute;inset:0;border-radius:29px;overflow:hidden}
+.jr-scene{position:absolute;inset:0;padding:40px 12px 12px;display:flex;flex-direction:column;gap:12px;background:#fff;opacity:0}
+.jr-bar{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:.8rem;color:var(--ink);white-space:nowrap;overflow:hidden}
+.jr-bar svg{flex:none;color:var(--muted)}
+.jr-q{display:inline-block;overflow:hidden;white-space:nowrap;max-width:calc(var(--n)*1ch);border-right:2px solid var(--ink)}
+.jr-ghost{display:grid;gap:6px;padding:4px 6px}
+.jr-ghost i{display:block;height:7px;border-radius:5px;background:var(--band)}
+.jr-ghost i:nth-child(2){width:82%}.jr-ghost i:nth-child(3){width:55%}
+.jr-hit{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;border:2px solid transparent}
+.jr-url{font-size:.66rem;color:var(--muted)}
+.jr-title{font-size:.86rem;font-weight:700;color:#1a4fb4;line-height:1.25}
+.jr-meta{font-size:.68rem;color:var(--muted)}
+.jr-site{padding:34px 0 0;gap:10px}
+.jr-addr{margin:0 12px;font-size:.62rem;color:var(--muted);text-align:center;background:var(--band);border-radius:999px;padding:3px}
+.jr-hero{background:#123d2b;color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.jr-hero b{font-size:1.02rem;line-height:1.2}.jr-hero span{font-size:.72rem;opacity:.85}
+.jr-btns{display:flex;gap:8px;padding:0 12px}
+.jr-btns span{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:.72rem;font-weight:700;border-radius:9px;padding:9px 4px}
+.jr-call{background:var(--accent);color:#fff}.jr-wa{border:1.5px solid var(--ink);color:var(--ink)}
+.jr-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px}.jr-tiles i{height:46px;border-radius:8px;background:var(--band)}
+.jr-calling{align-items:center;justify-content:center;background:#0f2e21;color:#fff;text-align:center;gap:6px}
+.jr-calling b{font-size:1.1rem}.jr-calling span{font-size:.8rem;opacity:.8}
+.jr-av{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;margin-bottom:8px}
+.jr-av svg{width:26px;height:26px}
+.jr-av.sm{width:38px;height:38px;margin:0;flex:none}.jr-av.sm svg{width:17px;height:17px}
+.jr-tap{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(23,96,63,.35);opacity:0;pointer-events:none}
+.jr-toast{position:absolute;right:-6px;bottom:0;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 14px 30px -10px rgba(11,11,11,.25);opacity:0}
+.jr-toast b{display:block;font-size:.9rem}.jr-toast small{display:block;font-size:.74rem;color:var(--muted)}
+.jr-side{display:flex;flex-direction:column;gap:18px}
+.jr-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.jr-steps li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.jr-steps b{display:block;font-size:.95rem;line-height:1.25;color:inherit}.jr-steps small{display:block;font-size:.8rem}
+.jr-n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:.78rem;font-weight:700}
+.jr-pause{align-self:flex-start;font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.journey.paused *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:no-preference){
- .sk-q{animation:type 1.6s steps(var(--n)) .3s both,caret .8s step-end 4}
- .sk-ring path{stroke-dashoffset:1;animation:draw 1.1s ease-out 2.1s forwards}
- .sk-hit{animation:rise .5s ease-out 1.8s both}
+ .jr-scene{animation:jr-scene 14s calc(var(--i)*3.5s) infinite both}
+ .jr-q{animation:jr-type 14s steps(var(--n)) infinite both}
+ .jr-hit{animation:jr-hit 14s infinite both}
+ .jr-tap1{animation:jr-tap1 14s infinite}
+ .jr-tap2{animation:jr-tap2 14s infinite}
+ .jr-calling .jr-av{animation:jr-ring 1.2s ease-out infinite}
+ .jr-toast{animation:jr-toast 14s infinite both}
+ .jr-steps li{animation:jr-step 14s calc(var(--i)*3.5s) infinite both}
 }
-@keyframes type{from{max-width:0}}
-@keyframes caret{50%{border-color:var(--ink)}}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){
+ .jr-scene[style*="--i:2"]{opacity:1}.jr-toast{opacity:1}.jr-pause{display:none}.jr-steps li{color:var(--ink)}
+}
+@keyframes jr-scene{0%{opacity:0;transform:translateY(10px)}2.5%{opacity:1;transform:none}23%{opacity:1;transform:none}25%,100%{opacity:0}}
+@keyframes jr-type{0%,3%{max-width:0}16%,100%{max-width:calc(var(--n)*1ch)}}
+@keyframes jr-hit{0%,29%{border-color:transparent;background:#fff}32%,50%{border-color:var(--accent);background:var(--accent-soft)}100%{border-color:transparent}}
+@keyframes jr-tap1{0%,40%{opacity:0;transform:scale(.4)}42%{opacity:1;transform:scale(.7)}48%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes jr-tap2{0%,64%{opacity:0;transform:scale(.4)}66%{opacity:1;transform:scale(.7)}72%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes jr-ring{0%{box-shadow:0 0 0 0 rgba(23,96,63,.7)}100%{box-shadow:0 0 0 22px rgba(23,96,63,0)}}
+@keyframes jr-toast{0%,79%{opacity:0;transform:translateY(14px)}82%,97%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes jr-step{0%{color:var(--muted)}2.5%,23%{color:var(--accent)}25%,100%{color:var(--muted)}}
+@media (max-width:560px){.journey{grid-template-columns:1fr;justify-items:center}.jr-side{width:100%}.jr-steps{grid-template-columns:1fr 1fr;gap:12px}.jr-steps small{display:none}}
+
+/* where you show up on Google */
+.split-serp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:start}
+.cards.stack{grid-template-columns:1fr}
+@media (max-width:860px){.split-serp{grid-template-columns:1fr}}
+.serp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 18px 40px rgba(11,11,11,.06)}
+.serp-block{position:relative;border:1px solid var(--line);border-radius:12px;padding:26px 14px 12px;display:flex;flex-direction:column;gap:4px}
+.serp-label{position:absolute;top:-10px;left:12px;background:var(--ink);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.serp-map{position:relative;height:78px;border-radius:8px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(var(--line) 1px,transparent 1px) 0 0/34px 34px,var(--band)}
+.pin{position:absolute;top:32%;left:22%;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#9a9a92}
+.pin:nth-child(3){left:72%;top:52%}
+.pin.you{left:48%;top:22%;width:20px;height:20px;background:var(--accent)}
+.serp-row{display:flex;align-items:center;gap:8px;font-size:.86rem;margin-top:6px}
+.stars{color:#d4a017;font-size:.8rem;letter-spacing:1px}
+.chip{margin-left:auto;background:var(--ink);color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 12px}
+.serp-site{background:#123d2b;color:#fff;border-radius:8px;padding:14px 0 12px;display:grid;gap:10px}
+.serp-site b{padding:0 12px}
+.serp-site .jr-wa{border-color:rgba(255,255,255,.8);color:#fff}
+@media (prefers-reduced-motion:no-preference){.pin.you{animation:pin-bob 2.4s ease-in-out infinite}}
+@keyframes pin-bob{50%{transform:rotate(-45deg) translate(3px,-3px)}}
 
 /* tables */
 .table-wrap{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
@@ -231,23 +289,31 @@ tbody th{font-weight:700;width:34%}
 <p class="eyebrow">Websites for Durban and KZN businesses</p>
 <h1>Website design in Durban, from R999</h1>
 <p class="lede">Your customers in Durban want to know three things fast: what you do, whether you come to their area and how to get a quote. I build websites that answer all of that on the first screen. R999 for 3–5 pages, R1,799 for up to 10, live in 1–3 days.</p>
-<ul class="facts"><li>From <strong>R999</strong></li><li>Live in <strong>1–3 days</strong></li><li>Fixed price, agreed first</li></ul>
+<ul class="facts"><li>From <strong>R999</strong></li><li>Live in <strong>1–3 days</strong></li><li><strong>Free hosting</strong> while you’re with me</li></ul>
 <div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
 <div class="person"><img src="/assets/img/site/matthew-rissik-sm.webp" width="56" height="75" alt="Matthew Rissik, founder of Renovo Studio" fetchpriority="high"><p><strong>Matthew Rissik</strong><span>runs Renovo Studio, Cape Town</span></p></div>
-</div><div class="sketch" role="img" aria-label="Example Google search for “pool cleaning umhlanga”, with your business circled as the top result">
-  <div class="sk-bar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sk-q" style="--n:22">pool cleaning umhlanga</span></div>
-  <div class="sk-hit"><span class="sk-url">yourbusiness.co.za</span><span class="sk-title">Pool Cleaning in Umhlanga · Free quote</span><span class="sk-meta">Open now · <b>Call</b> · <b>WhatsApp</b></span>
-    <svg class="sk-ring" aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M34 9C130 3 300 4 370 10c22 3 27 28 26 52-1 30-7 50-34 52-100 6-240 5-328 0C10 111 4 92 4 62 4 30 9 11 34 9C60 7 84 6 104 6" pathLength="1"/></svg></div>
-  <div class="sk-ghost"><i></i><i></i></div><div class="sk-ghost"><i></i><i></i></div>
-  <p class="sk-cap">What your customer sees when they search.</p>
-</div></div></section><section class="tight"><div class="wrap narrow"><p>Website design in Durban costs R999 for a 3–5 page site or R1,799 for up to 10 pages, and it goes live in 1–3 days. The price is fixed before any work starts. Each site names the areas you serve, from Umhlanga and Ballito to Westville, Pinetown and Amanzimtoti, because people in Durban often add their area when they search.</p><div class="table-wrap glance"><table><caption>Website design in Durban at a glance</caption><tbody><tr><th scope="row">3–5 pages</th><td>R999 · home, about, services, contact</td></tr><tr><th scope="row">Up to 10 pages</th><td>R1,799 · a page per service or area</td></tr><tr><th scope="row">Build time</th><td>1–3 days</td></tr><tr><th scope="row">Areas</th><td>Durban, the North Coast, the South Coast and inland to Westville, Pinetown, Kloof and Hillcrest</td></tr><tr><th scope="row">Meetings</th><td>WhatsApp, a call or email. I’m in Cape Town, same time zone.</td></tr><tr><th scope="row">Hosting</th><td>R49 a month</td></tr></tbody></table></div></div></section><section class="band" id="proof"><div class="wrap">
+</div><div class="journey" data-journey>
+<div class="jr-stage" role="img" aria-label="Animation: a customer searches Google for “pool cleaning umhlanga”, finds your business at the top, opens your website and taps Call.">
+ <div class="jr-phone"><div class="jr-notch"></div><div class="jr-screen">
+  <div class="jr-scene" style="--i:0"><div class="jr-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="jr-q" style="--n:22">pool cleaning umhlanga</span></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div></div>
+  <div class="jr-scene" style="--i:1"><div class="jr-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>pool cleaning umhlanga</span></div>
+   <div class="jr-hit"><span class="jr-url">yourbusiness.co.za</span><span class="jr-title">Pool Cleaning in Umhlanga</span><span class="jr-meta">Open now · Call · WhatsApp</span><i class="jr-tap jr-tap1"></i></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div></div>
+  <div class="jr-scene jr-site" style="--i:2"><div class="jr-addr">yourbusiness.co.za</div><div class="jr-hero"><b>Pool Cleaning in Umhlanga</b><span>Free quote</span></div>
+   <div class="jr-btns"><span class="jr-call"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call now<i class="jr-tap jr-tap2"></i></span><span class="jr-wa">WhatsApp</span></div><div class="jr-ghost"><i></i><i></i></div><div class="jr-tiles"><i></i><i></i><i></i></div></div>
+  <div class="jr-scene jr-calling" style="--i:3"><span class="jr-av"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><b>Calling…</b><span>Your business</span></div>
+ </div></div>
+ <div class="jr-toast"><span class="jr-av sm"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><b>New call</b><small>Found you on Google</small></span></div>
+</div>
+<div class="jr-side"><ol class="jr-steps"><li style="--i:0"><span class="jr-n">1</span><span><b>They search</b><small>“pool cleaning umhlanga”</small></span></li><li style="--i:1"><span class="jr-n">2</span><span><b>They find you first</b><small>Top of the results</small></span></li><li style="--i:2"><span class="jr-n">3</span><span><b>They check your site</b><small>Clear, fast, one tap to call</small></span></li><li style="--i:3"><span class="jr-n">4</span><span><b>They call you</b><small>A new customer</small></span></li></ol>
+<button class="jr-pause" type="button" aria-pressed="false" onclick="var j=this.closest('[data-journey]'),p=j.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play':'Pause'">Pause</button></div>
+</div></div></section><section class="tight"><div class="wrap narrow"><p>Website design in Durban costs R999 for a 3–5 page site or R1,799 for up to 10 pages, and it goes live in 1–3 days. The price is fixed before any work starts. Each site names the areas you serve, from Umhlanga and Ballito to Westville, Pinetown and Amanzimtoti, because people in Durban often add their area when they search.</p><div class="table-wrap glance"><table><caption>Website design in Durban at a glance</caption><tbody><tr><th scope="row">3–5 pages</th><td>R999 · home, about, services, contact</td></tr><tr><th scope="row">Up to 10 pages</th><td>R1,799 · a page per service or area</td></tr><tr><th scope="row">Build time</th><td>1–3 days</td></tr><tr><th scope="row">Areas</th><td>Durban, the North Coast, the South Coast and inland to Westville, Pinetown, Kloof and Hillcrest</td></tr><tr><th scope="row">Meetings</th><td>WhatsApp, a call or email. I’m in Cape Town, same time zone.</td></tr><tr><th scope="row">Hosting</th><td>Free while your site is with me</td></tr></tbody></table></div></div></section><section class="band" id="proof"><div class="wrap">
 <h2>Websites I’ve built, and how one did on Google</h2><p class="lead">Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months.</p>
 <div class="proof"><div class="proof-stat"><p class="tag">Logistics · South Africa · website redesign</p><h3>Silver Solutions Logistics</h3><p>Website redesign with SEO built in. Google Search Console, 16 months from December 2024.</p><dl><div><dt>Clicks from Google</dt><dd>2.11K</dd></div><div><dt>Times shown on Google</dt><dd>60.4K</dd></div><div><dt>Average position</dt><dd>7.2</dd></div></dl><p class="small">Source: Google Search Console.</p></div>
 <img class="proof-img" src="/assets/img/work/silver-solutions-card.webp" srcset="/assets/img/work/silver-solutions-card-480.webp 480w, /assets/img/work/silver-solutions-card.webp 800w" sizes="(min-width: 900px) 520px, 92vw" width="800" height="600" alt="Silver Solutions logo" loading="lazy" decoding="async"></div><ul class="tiles"><li class="tile"><img src="/assets/img/work/browns-picture-hanging-card.webp" srcset="/assets/img/work/browns-picture-hanging-card-480.webp 480w, /assets/img/work/browns-picture-hanging-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Browns Picture Hanging logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Browns Picture Hanging</h3><span class="pill">Website</span></div><p>Website for a Cape Town picture hanging and artwork installation service.</p><a class="visit" href="https://www.brownspicturehanging.co.za/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (Browns Picture Hanging, opens in a new tab)</span></a></li><li class="tile"><img src="/assets/img/work/cape-town-dentist-card.webp" srcset="/assets/img/work/cape-town-dentist-card-480.webp 480w, /assets/img/work/cape-town-dentist-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Cape Town Dentist logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Cape Town Dentist</h3><span class="pill">Website</span></div><p>Website for an emergency dental practice in Cape Town.</p></li></ul></div></section><div class="wrap after-proof"><div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div></div><section><div class="wrap narrow"><h2>Why Durban customers ask someone else for a quote</h2><p>If you’re a builder, plumber, pool cleaner or pest control company in Durban, most of your work starts with a quote. Your customer usually opens a few websites, asks a couple of businesses for a price and goes with the one that replies quickly and sounds sure of what the job will cost.</p>
 <p>A lot of sites lose that customer early. The phone number sits at the bottom of the page, or the quote form asks for twelve things before it lets them send. Sometimes the form works fine and the message lands in an inbox nobody checks, so the customer hears nothing and phones someone else.</p>
 <p>Location loses people too. Someone in Durban North wants to know you’ll come to Durban North. If your site only says “KZN”, they can’t tell, and they’ll try the next result that mentions their area.</p>
 <p>When I build your Durban website, your areas go near the top of the page and asking for a quote takes about a minute. Your phone number and WhatsApp button stay in view on every screen.</p></div></section><section id="prices"><div class="wrap">
-<h2>Website prices</h2><ul class="prices"><li class="price"><h3>3–5 pages</h3><p class="amount">R999</p><p>Home, about, services and contact. Most small businesses start here.</p><p class="small">Built in 1–3 days · hosting R49 a month</p></li><li class="price featured"><h3>Up to 10 pages</h3><p class="amount">R1,799</p><p>Room for a page per service, so each one can show up for its own search.</p><p class="small">Built in 1–3 days · hosting R49 a month</p></li><li class="price"><h3>Bigger than 10 pages</h3><p class="amount">Custom quote</p><p>Tell me what you need. You get a fixed price before anything starts.</p><p class="small">Timeline agreed with the quote</p></li></ul><p class="terms">Fixed price, agreed before any work starts. Hosting is R49 a month. The same prices wherever you are in South Africa.</p><div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
+<h2>Website prices</h2><ul class="prices"><li class="price"><h3>3–5 pages</h3><p class="amount">R999</p><p>Home, about, services and contact. Most small businesses start here.</p><p class="small">Built in 1–3 days · free hosting</p></li><li class="price featured"><h3>Up to 10 pages</h3><p class="amount">R1,799</p><p>Room for a page per service, so each one can show up for its own search.</p><p class="small">Built in 1–3 days · free hosting</p></li><li class="price"><h3>Bigger than 10 pages</h3><p class="amount">Custom quote</p><p>Tell me what you need. You get a fixed price before anything starts.</p><p class="small">Timeline agreed with the quote</p></li></ul><p class="terms">Fixed price, agreed before any work starts. Hosting is free for as long as your site is with me. The same prices wherever you are in South Africa.</p><div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
 </div></section><section class="band"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><h3>Tell me about your business</h3><p>What you do, where you work and how customers should reach you. WhatsApp, email or a quick call, whichever suits you.</p></li><li><h3>Get a quote</h3><p>I’ll suggest how many pages you need and give you a fixed price and a date. Nothing starts until you’re happy with both.</p></li><li><h3>I build it</h3><p>Usually in 1–3 days. I write the words, so all you need to send is photos and a logo if you have them.</p></li><li><h3>Check it and go live</h3><p>You look it over and tell me what to change. Once you’re happy, it goes live.</p></li></ol></div></section><section><div class="wrap narrow"><h2>How people search in Durban</h2><p>Durban is spread out along the coast and up into the hills, so people often search for the part of the city they live in. A homeowner in La Lucia looking for an electrician might type “electrician umhlanga”. Up in Kloof, the search is more likely to be “plumber hillcrest” or “plumber upper highway” than a search for the whole metro.</p>
 <p>Here are the areas most Durban businesses work in, with the kind of search you’d want your site to show up for:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Area</th><th scope="col">Places</th><th scope="col">An example search</th></tr></thead><tbody><tr><th scope="row">North Coast</th><td>Umhlanga, La Lucia, Durban North, Ballito</td><td>pool cleaning umhlanga</td></tr><tr><th scope="row">Central</th><td>Berea, Glenwood, Morningside, the CBD</td><td>dentist glenwood</td></tr><tr><th scope="row">Inland, closer in</th><td>Westville, Pinetown</td><td>accountant westville</td></tr><tr><th scope="row">Upper Highway</th><td>Kloof, Hillcrest</td><td>plumber hillcrest</td></tr><tr><th scope="row">South Coast</th><td>Amanzimtoti and further south</td><td>electrician amanzimtoti</td></tr></tbody></table></div>

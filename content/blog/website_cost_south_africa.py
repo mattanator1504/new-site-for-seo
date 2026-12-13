@@ -16,7 +16,7 @@ If you’ve asked a few web designers what a website costs, you’ve probably ha
 | DIY website builder | Little or nothing | A monthly plan, e.g. US$25 a month on one builder’s basic plan ([source](https://www.squarespace.com/pricing)) | A lot. You build it. |
 | Freelancer | A once-off build fee | Domain, hosting and any changes you ask for | Some. You write and check. |
 | Agency | A bigger once-off fee | Often a monthly retainer for updates or marketing | Little, plus meetings |
-| Renovo Studio | R999 for 3–5 pages or R1,799 for up to 10 | Hosting at R49 a month. Ask me about anything else. | Little. I write the words. |
+| Renovo Studio | R999 for 3–5 pages or R1,799 for up to 10 | Hosting is free while your site is with me. Ask me about anything else. | Little. I write the words. |
 """,
     "body": """
 ## The three ways to get a website in South Africa
@@ -95,7 +95,7 @@ Here are Renovo Studio’s prices, which are the same wherever you are in South 
 
 The 3–5 page site covers home, about, services and contact. Most small businesses start there. The 10 page site gives each service its own page, so each one has a chance to show up for its own search.
 
-The price is fixed and agreed before any work starts. Hosting is R49 a month. You don’t need to write anything. Tell me what you do, where you work and how people should reach you, and I write the words. If you want to know exactly what comes with the price, ask me and I’ll tell you before anything starts.
+The price is fixed and agreed before any work starts. Hosting is free for as long as your site is with me. You don’t need to write anything. Tell me what you do, where you work and how people should reach you, and I write the words. If you want to know exactly what comes with the price, ask me and I’ll tell you before anything starts.
 
 You can see the full details on the [websites page](/websites), and examples of sites I’ve built on the [work page](/work). If you’re in the Western Cape, there’s a page about [website design in Cape Town](/website-design-cape-town). Further north, there’s one for [web design in Pretoria](/web-design-pretoria).
 
@@ -113,7 +113,7 @@ Send that same page to everyone you’re asking. You’ll get quotes you can com
 """,
     "faqs": [
         ("How much does a website cost in South Africa?",
-         "It depends on the route. A DIY builder charges a monthly plan, while a freelancer or agency charges a once-off fee that varies with pages and features. With Renovo Studio, 3–5 pages is R999 and up to 10 pages is R1,799, and hosting is R49 a month. Ask me about the domain before anything starts."),
+         "It depends on the route. A DIY builder charges a monthly plan, while a freelancer or agency charges a once-off fee that varies with pages and features. With Renovo Studio, 3–5 pages is R999 and up to 10 pages is R1,799, and hosting is free for as long as your site is with me. Ask me about the domain before anything starts."),
         ("How much is a .co.za domain?",
          "R110 a year at one registrar and R197 a year at another, when I checked their pricing pages in December 2026. Prices differ between registrars, and renewals can cost more than the first year. Check both before you buy."),
         ("What are the monthly costs of a website?",

@@ -9,7 +9,7 @@ EMAIL = "matt@renovostudio.co"   # ⚠ mailbox being set up by Matthew
 WHATSAPP = None                        # ⚠ digits only, e.g. "27821234567". When set, every CTA becomes one tap to WhatsApp.
 SEO_PRICE_ZAR = 600                    # SEO from R600 a month (Matthew, 13 Dec 2026)
 SEO_MIN_TERM = None                    # ⚠ minimum term for SEO, e.g. "3 months".
-HOSTING = "R49 a month"                # Matthew, 13 Dec 2026: R49 a month on top of the build price (SA pages only)
+HOSTING = "Free while your site is with me"   # Matthew, 13 Dec 2026: hosting is free for as long as the client stays with Renovo
 PRICE_INCLUDES = None                  # ⚠ domain? edits after launch? who owns it? Unanswered: no copy about those.
 US_CHARTS_OK = False                   # ⚠ Extreme Makeover / JB Custom Design / Wayland numbers stay off until confirmed.
 
@@ -29,11 +29,11 @@ PERSON_SAME_AS = [
 ]
 
 PACKAGES = [
-    {"name": "3–5 pages", "price": "R999", "amount": 999, "what": "Home, about, services and contact. Most small businesses start here.", "time": "Built in 1–3 days · hosting R49 a month"},
-    {"name": "Up to 10 pages", "price": "R1,799", "amount": 1799, "what": "Room for a page per service, so each one can show up for its own search.", "time": "Built in 1–3 days · hosting R49 a month", "featured": True},
+    {"name": "3–5 pages", "price": "R999", "amount": 999, "what": "Home, about, services and contact. Most small businesses start here.", "time": "Built in 1–3 days · free hosting"},
+    {"name": "Up to 10 pages", "price": "R1,799", "amount": 1799, "what": "Room for a page per service, so each one can show up for its own search.", "time": "Built in 1–3 days · free hosting", "featured": True},
     {"name": "Bigger than 10 pages", "price": "Custom quote", "amount": None, "what": "Tell me what you need. You get a fixed price before anything starts.", "time": "Timeline agreed with the quote"},
 ]
-TERMS = "Fixed price, agreed before any work starts. Hosting is R49 a month. The same prices wherever you are in South Africa."
+TERMS = "Fixed price, agreed before any work starts. Hosting is free for as long as your site is with me. The same prices wherever you are in South Africa."
 
 STEPS = [
     ("Tell me about your business", "What you do, where you work and how customers should reach you. WhatsApp, email or a quick call, whichever suits you."),
@@ -49,9 +49,9 @@ SEO_STEPS = [
     ("You get a report", "A short summary each month of what I did and how the site is doing in Google Search Console."),
 ]
 
-WEB_FACTS = ["From **R999**", "Live in **1–3 days**", "Fixed price, agreed first"]
+WEB_FACTS = ["From **R999**", "Live in **1–3 days**", "**Free hosting** while you’re with me"]
 # Facts for the core pages, which are read by businesses anywhere: no prices.
-INTL_WEB_FACTS = ["Live in **1–3 days**", "A fixed price **before** we start", "Clients in South Africa and the US"]
+INTL_WEB_FACTS = ["Live in **1–3 days**", "A fixed price **before** we start", "**Free hosting** while you’re with me"]
 INTL_SEO_FACTS = ["Monthly price agreed **upfront**", "New pages and fixes every month", "A clear report each month"]
 SEO_FACTS = ["From **R600** a month", "Exact price agreed **before** anything starts", "A report every month"]
 

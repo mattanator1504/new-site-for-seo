@@ -11,7 +11,7 @@
 - After writing: apply the `humanizer` skill, then `python3 -I tools/watermark-cleaner/inspect_text.py <file>` and `score_stylometry.py <file> --explain` (exit 1 = rewrite).
 
 ## Prices (South African city pages only)
-- Websites R999 (3–5 pages) and R1,799 (up to 10), custom above that. Hosting R49 a month on top. SEO from R600 a month. All in `content/offer.py`.
+- Websites R999 (3–5 pages) and R1,799 (up to 10), custom above that. Hosting is free while the client stays with Renovo. SEO from R600 a month. All in `content/offer.py`.
 - Renovo also sells to businesses abroad, so the **core pages (home, websites, SEO, work, about, contact) carry no prices**. They say "fixed price, agreed before any work starts" and point South African visitors to the city pages.
 - Rand prices appear only on South African landing pages (`content/landing/*.py`, `"market": "za"`, the default) and the SA cost guide. For a landing page aimed at anyone else set `"market": "intl"` (and its own `"facts"`); the build then leaves out the price cards, hosting row, rand facts and price schema.
 - The platform isn't WordPress and doesn't matter to clients. Never say sites are built on WordPress.
@@ -23,5 +23,5 @@
 - Pages are generated. Edit `content/` (core pages in `content/core.py`, landing pages in `content/landing/*.py`, guides in `content/blog/*.py`), never the HTML.
 - `python3 tools/build.py` writes every page, `sitemap.xml`, `robots.txt`, `llms.txt`, `feed.xml` and OG images (`assets/img/og/`).
 - `python3 tools/check.py` must report **0 problems** (titles, descriptions, H1, canonical, schema, images, links, banned phrases, em dashes, hidden characters).
-- Design: `assets/css/site.css` (inlined into every page). Calm, one accent colour (green), no decorative motion. Only the search sketch animates.
+- Design: `assets/css/site.css` (inlined into every page). Calm, one accent colour (green). Motion tells a story: the hero journey (search, find, check, call) with a pause button and a still frame for reduced motion, plus the map pin in the "where you show up" illustration. No decorative motion beyond that.
 - Hosting: Vercel with `cleanUrls`. Old URLs are redirected in `vercel.json`.

@@ -27,8 +27,8 @@ def pages(b, posts: list[dict]) -> list[dict]:
          "Most sites are ready in 1–3 days once I know what you do, where you work and how customers should get hold of you. Photos and a logo help, but you can send those later."),
         ("Will my site show up on Google?",
          "I build every site so Google can understand it, with a page for each service and the areas you work in. I can’t promise a ranking, and nobody honest can. If you want to show up for more searches over time, that’s what [SEO](/seo) is for."),
-        ("Do you set up hosting?",
-         "Yes. I set it up for you, so your site goes live the day it’s finished. The monthly hosting cost is shown in your quote."),
+        ("Is hosting included?",
+         "Yes. Hosting is free for as long as your site is with me. I set it up as part of the build, so your site goes live the day it’s finished."),
         ("Do you work with businesses outside South Africa?",
          "Yes. I’m based in Cape Town and work with clients in South Africa and the US. Everything happens over WhatsApp, email or video calls, so being in a different city or country isn’t a problem."),
     ]
@@ -49,10 +49,11 @@ def pages(b, posts: list[dict]) -> list[dict]:
 {b.proof_block(h2="How one site did on Google", work=False)}
 <section><div class="wrap">
 <h2>What I can help with</h2>
-<div class="cards">
+<div class="split-serp"><div class="cards stack">
 <div class="card"><h3>Websites</h3><p>A site that tells people what you do, where you work and how to reach you. I write the words too, so you don’t have to. Most are live in 1–3 days.</p><p><a href="/websites">Small business websites</a></p></div>
 <div class="card"><h3>SEO</h3><p>Monthly work to help you show up for more searches: new pages for each service and area, fixes to the site and your Google Business Profile. You get a report every month.</p><p><a href="/seo">SEO for small businesses</a></p></div>
 </div>
+{b.where_you_show("deck repair pelham", "yourbusiness.com", "deck-repair-pelham", "Deck repair in Pelham, NH")}</div>
 </div></section>
 {b.steps_block()}
 <section><div class="wrap">
@@ -85,8 +86,8 @@ def pages(b, posts: list[dict]) -> list[dict]:
          "Just the basics: what you do, where you work, how customers should contact you, and any photos or a logo you have. I’ll write the text. No photos yet? That’s fine, we can work around it."),
         ("Will my site show up on Google?",
          "I build every site so Google can understand it, with a page for each service and the areas you cover. I can’t promise a ranking, but your site will be set up properly from day one. If you want to show up for more searches later, have a look at [SEO](/seo)."),
-        ("Do you set up hosting?",
-         "Yes. I set it up for you, so your site goes live the day it’s finished. The monthly hosting cost is shown in your quote."),
+        ("Is hosting included?",
+         "Yes. Hosting is free for as long as your site is with me. I set it up as part of the build, so your site goes live the day it’s finished."),
         ("Do we need to meet?",
          "No. We can do everything over WhatsApp, email or a video call, and you’ll see the site before it goes live."),
     ]
@@ -117,7 +118,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <li><strong>Call and WhatsApp buttons on every page,</strong> since most people will find you on their phone.</li>
 <li><strong>Your work up front:</strong> photos of real jobs, the areas you cover and reviews if you have them.</li>
 <li><strong>The words, written for you,</strong> based on what your customers search for.</li>
-<li><strong>Hosting, set up for you,</strong> so the site is live the day it’s finished.</li></ul>
+<li><strong>Free hosting</strong> for as long as your site is with me, set up so the site is live the day it’s finished.</li></ul>
 </div></section>
 {b.steps_block()}
 {b.faq_block(web_faqs, "Common questions about websites")}
@@ -151,8 +152,8 @@ def pages(b, posts: list[dict]) -> list[dict]:
 {b.person_chip()}
 </div>{b.search_sketch("physio rondebosch", "Physiotherapist in Rondebosch · Book online")}</div></section>
 {b.proof_block(h2="How one site did on Google", work=False)}
-<section><div class="wrap narrow">
-<h2>What I do each month</h2>
+<section><div class="wrap split-serp">
+<div><h2>What I do each month</h2>
 <h3>Pages for the searches you’re missing</h3>
 <p>Most small business sites have a single services page. But people search for one thing in one place, like “geyser repairs Bryanston” or “deck repair Pelham”. A page written for that search stands a much better chance of showing up.</p>
 <h3>Fixes to the site</h3>
@@ -161,7 +162,8 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <p>That’s the listing that appears in the map results. I keep it complete, consistent with your website and regularly updated.</p>
 <h3>A report you can actually read</h3>
 <p>Each month you get a short summary of what I did, which pages went live and what Google Search Console is showing. Plain English, no jargon.</p>
-</div></section>
+</div>
+{b.where_you_show()}</div></section>
 {b.steps_block("How it works", O.SEO_STEPS)}
 {b.faq_block(seo_faqs, "Common questions about SEO")}
 <section><div class="wrap"><h2 class="h3">SEO in South Africa</h2>{chips(O.FOOTER_SEO)}</div></section>
