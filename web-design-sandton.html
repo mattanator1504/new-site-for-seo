@@ -153,13 +153,41 @@ section.tight{padding-top:8px}
 @keyframes jr-step{0%{color:var(--muted)}2.5%,23%{color:var(--accent)}25%,100%{color:var(--muted)}}
 @media (max-width:560px){.journey{grid-template-columns:1fr;justify-items:center}.jr-side{width:100%}.jr-steps{grid-template-columns:1fr 1fr;gap:12px}.jr-steps small{display:none}}
 
+
+/* journey: chat, build, live */
+.jr-chat{background:#f3f2ee;padding-top:36px;gap:10px}
+.jr-chat-head{display:flex;align-items:center;gap:8px;padding:0 4px 8px;border-bottom:1px solid var(--line)}
+.jr-chat-head b{display:block;font-size:.8rem}.jr-chat-head small{display:block;font-size:.66rem;color:var(--muted)}
+.jr-dot{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.jr-msg{margin:0;max-width:82%;font-size:.74rem;line-height:1.35;background:#fff;border-radius:12px 12px 12px 4px;padding:8px 10px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.jr-msg.me{align-self:flex-end;background:#d9f2e4;border-radius:12px 12px 4px 12px}
+
+.jr-badge{position:absolute;right:10px;top:56px;font-size:.64rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.jr-badge.build{background:var(--band);color:var(--ink)}
+.jr-badge.live{background:#fff;color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.compare td.old{color:var(--muted)}
+.compare td.new{font-weight:700;color:var(--ink)}
+.compare thead th:last-child{color:var(--accent)}
+.names{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font-size:.9rem;color:var(--muted)}
+.names b{color:var(--ink);font-weight:600;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+ .jr-late{animation:jr-late 14s infinite both}
+ .jr-building .jr-b{animation:jr-build 14s calc(3.5s + var(--d)*.45s) infinite both}
+ .jr-badge.build{animation:jr-blink 1s ease-in-out infinite}
+ .jr-badge.live{animation:jr-live 14s infinite both}
+}
+@keyframes jr-late{0%,11%{opacity:0;transform:translateY(6px)}13%,100%{opacity:1;transform:none}}
+@keyframes jr-build{0%{opacity:0;transform:translateY(10px) scale(.98)}4%,21%{opacity:1;transform:none}23%,100%{opacity:0}}
+@keyframes jr-blink{50%{opacity:.45}}
+@keyframes jr-live{0%,51%{transform:scale(.6);opacity:0}54%{transform:scale(1.12);opacity:1}57%,100%{transform:none;opacity:1}}
+
 /* where you show up on Google */
 .split-serp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:start}
 .cards.stack{grid-template-columns:1fr}
 @media (max-width:860px){.split-serp{grid-template-columns:1fr}}
 .serp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 18px 40px rgba(11,11,11,.06)}
 .serp-block{position:relative;border:1px solid var(--line);border-radius:12px;padding:26px 14px 12px;display:flex;flex-direction:column;gap:4px}
-.serp-label{position:absolute;top:-10px;left:12px;background:var(--ink);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.serp-label{position:absolute;top:-11px;left:12px;background:var(--accent-soft);color:var(--accent-d);border:1px solid var(--accent);font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 10px}
 .serp-map{position:relative;height:78px;border-radius:8px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(var(--line) 1px,transparent 1px) 0 0/34px 34px,var(--band)}
 .pin{position:absolute;top:32%;left:22%;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#9a9a92}
 .pin:nth-child(3){left:72%;top:52%}
@@ -293,18 +321,19 @@ tbody th{font-weight:700;width:34%}
 <div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
 <div class="person"><img src="/assets/img/site/matthew-rissik-sm.webp" width="56" height="75" alt="Matthew Rissik, founder of Renovo Studio" fetchpriority="high"><p><strong>Matthew Rissik</strong><span>runs Renovo Studio, Cape Town</span></p></div>
 </div><div class="journey" data-journey>
-<div class="jr-stage" role="img" aria-label="Animation: a customer searches Google for “accountant sandton”, finds your business at the top, opens your website and taps Call.">
+<div class="jr-stage" role="img" aria-label="Animation: on day 1 a business owner sends Matthew a message, on day 2 the website is built, on day 3 it goes live, and then a customer calls.">
  <div class="jr-phone"><div class="jr-notch"></div><div class="jr-screen">
-  <div class="jr-scene" style="--i:0"><div class="jr-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="jr-q" style="--n:18">accountant sandton</span></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div></div>
-  <div class="jr-scene" style="--i:1"><div class="jr-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>accountant sandton</span></div>
-   <div class="jr-hit"><span class="jr-url">yourbusiness.co.za</span><span class="jr-title">Sandton Accountants</span><span class="jr-meta">Open now · Call · WhatsApp</span><i class="jr-tap jr-tap1"></i></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div></div>
-  <div class="jr-scene jr-site" style="--i:2"><div class="jr-addr">yourbusiness.co.za</div><div class="jr-hero"><b>Sandton Accountants</b><span>Tax and payroll for SMEs</span></div>
-   <div class="jr-btns"><span class="jr-call"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call now<i class="jr-tap jr-tap2"></i></span><span class="jr-wa">WhatsApp</span></div><div class="jr-ghost"><i></i><i></i></div><div class="jr-tiles"><i></i><i></i><i></i></div></div>
-  <div class="jr-scene jr-calling" style="--i:3"><span class="jr-av"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><b>Calling…</b><span>Your business</span></div>
+  <div class="jr-scene jr-chat" style="--i:0"><div class="jr-chat-head"><span class="jr-dot">M</span><span><b>Matthew</b><small>Renovo Studio</small></span></div>
+   <p class="jr-msg me">Hi Matthew. Sandton Accountants. Can you build our website?</p>
+   <p class="jr-msg">Yes. Send me a few photos and I’ll do the rest.</p>
+   <p class="jr-msg me jr-late">Great, sending them now.</p></div>
+  <div class="jr-scene jr-site jr-building" style="--i:1"><div class="jr-addr">yourbusiness.co.za</div><div class="jr-hero jr-b" style="--d:1"><b>Sandton Accountants</b><span>Tax and payroll for SMEs</span></div><div class="jr-btns jr-b" style="--d:2"><span class="jr-call"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call now</span><span class="jr-wa">WhatsApp</span></div><div class="jr-ghost jr-b" style="--d:3"><i></i><i></i></div><div class="jr-tiles jr-b" style="--d:4"><i></i><i></i><i></i></div><span class="jr-badge build">Building…</span></div>
+  <div class="jr-scene jr-site" style="--i:2"><div class="jr-addr">yourbusiness.co.za</div><div class="jr-hero jr-b" style="--d:1"><b>Sandton Accountants</b><span>Tax and payroll for SMEs</span></div><div class="jr-btns jr-b" style="--d:2"><span class="jr-call"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call now</span><span class="jr-wa">WhatsApp</span></div><div class="jr-ghost jr-b" style="--d:3"><i></i><i></i></div><div class="jr-tiles jr-b" style="--d:4"><i></i><i></i><i></i></div><span class="jr-badge live">Live</span></div>
+  <div class="jr-scene jr-calling" style="--i:3"><span class="jr-av"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><b>Incoming call</b><span>New customer</span></div>
  </div></div>
- <div class="jr-toast"><span class="jr-av sm"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><b>New call</b><small>Found you on Google</small></span></div>
+ <div class="jr-toast"><span class="jr-av sm"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><b>New enquiry</b><small>From your website</small></span></div>
 </div>
-<div class="jr-side"><ol class="jr-steps"><li style="--i:0"><span class="jr-n">1</span><span><b>They search</b><small>“accountant sandton”</small></span></li><li style="--i:1"><span class="jr-n">2</span><span><b>They find you first</b><small>Top of the results</small></span></li><li style="--i:2"><span class="jr-n">3</span><span><b>They check your site</b><small>Clear, fast, one tap to call</small></span></li><li style="--i:3"><span class="jr-n">4</span><span><b>They call you</b><small>A new customer</small></span></li></ol>
+<div class="jr-side"><ol class="jr-steps"><li style="--i:0"><span class="jr-n">1</span><span><b>Day 1</b><small>You tell me what you do</small></span></li><li style="--i:1"><span class="jr-n">2</span><span><b>Day 2</b><small>I build it and write the words</small></span></li><li style="--i:2"><span class="jr-n">3</span><span><b>Day 3</b><small>Your new site goes live</small></span></li><li style="--i:3"><span class="jr-n">4</span><span><b>After that</b><small>Customers find you and call</small></span></li></ol>
 <button class="jr-pause" type="button" aria-pressed="false" onclick="var j=this.closest('[data-journey]'),p=j.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play':'Pause'">Pause</button></div>
 </div></div></section><section class="tight"><div class="wrap narrow"><p>Web design in Sandton with me costs R999 for a 3–5 page website or R1,799 for up to 10 pages, built in 1–3 days. The price is fixed before any work starts. Bigger sites, like a firm with many partners and practice areas, get a fixed quote first.</p><div class="table-wrap glance"><table><caption>Web design in Sandton at a glance</caption><tbody><tr><th scope="row">3–5 pages</th><td>R999 · home, about, services, contact</td></tr><tr><th scope="row">Up to 10 pages</th><td>R1,799 · a page per service, sector or person</td></tr><tr><th scope="row">Build time</th><td>1–3 days</td></tr><tr><th scope="row">Areas</th><td>Sandton, Rivonia, Bryanston, Morningside, Sunninghill, Fourways, plus Rosebank, Randburg and Midrand</td></tr><tr><th scope="row">Meetings</th><td>WhatsApp, a call or email. I’m in Cape Town, same time zone.</td></tr><tr><th scope="row">Hosting</th><td>Free while your site is with me</td></tr></tbody></table></div></div></section><section class="band" id="proof"><div class="wrap">
 <h2>Websites I’ve built, and how one did on Google</h2><p class="lead">Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months.</p>
