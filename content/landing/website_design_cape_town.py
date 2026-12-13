@@ -24,20 +24,18 @@ Website design in Cape Town costs R999 for a 3–5 page site or R1,799 for up to
     ],
     "glance_caption": "Website design in Cape Town at a glance",
     "problem": ("Why Cape Town customers pick someone else", """
-This city has a lot of good-looking websites. Plenty of them still lose the call.
+Right now someone in Claremont needs a dentist this afternoon. They search, open a few sites and look for two answers: are you close by, and how do they book? The site that answers both in the first screen usually gets the call. A slow site that opens with “Welcome to our practice” usually loses them to the next result.
 
-Someone in Claremont needs a dentist this afternoon. They search, open three sites and look for two things: are you near me, and how do I book? The site that answers both in the first screen gets the call. The prettier one with a slow video header and “Welcome to our practice” gets a polite glance and a closed tab.
+Plenty of sites in Cape Town look good and still don’t name an area. “Serving the greater Cape Town region” covers everything from Atlantis to Gordon’s Bay, so a customer in Durbanville can’t tell whether you’ll come out to them or whether you’re based in Fish Hoek and will charge for the drive.
 
-Then there’s the site that names no area at all. It says “serving the greater Cape Town region”, which stretches from Atlantis to Gordon’s Bay and tells the customer nothing. A customer in Durbanville can’t tell whether you’ll come out to them or charge them for the drive from Fish Hoek.
-
-So a Cape Town website I build does three things first. It says what you do and where, in the first line. It puts a call or WhatsApp button on every screen. And it shows the work you’ve already done.
+When I build a website for a Cape Town business, I start with what you do and where you do it, in the first line. There’s a call or WhatsApp button on every screen, and the work you’ve already done is easy to find, so your next customer can see you’ve done this before they pick up the phone.
 """),
     "prices_h2": "Website prices in Cape Town",
     "sections": [
         ("How people in Cape Town search", """
-Capetonians search by the area they live in, often by suburb. Someone in Durbanville types “plumber durbanville”. Someone in Claremont types “dentist claremont”. Plenty of people skip “Cape Town” altogether when they can name where they are.
+People here often search by the suburb they’re in. Someone in Durbanville might type “plumber durbanville”, and someone in Claremont might type “dentist claremont”. When they can name where they are, plenty of people leave “Cape Town” out of the search altogether.
 
-That means a site that only says “Cape Town” competes for the broadest search and misses the specific ones. So I write the areas you cover into the pages that matter. Here’s how the city usually splits:
+If your site only says “Cape Town”, it’s up against everyone for the broadest search and can miss the more specific ones where your customers are. That’s why I write the areas you cover into the pages that matter. Here’s how the city usually splits:
 
 | Area | Suburbs | An example search |
 |---|---|---|
@@ -51,36 +49,36 @@ That means a site that only says “Cape Town” competes for the broadest searc
 You don’t need a page for every suburb on that list. Name the areas you serve on your home and services pages. If one area brings in most of your work, the 10 page site has room to give it a page of its own.
 """),
         ("Northern Suburbs or Southern Suburbs?", """
-Most Cape Town trades and practices don’t cover the whole city, and customers know it. A Bellville customer would rather book someone from the Northern Suburbs. A Constantia customer looks for someone close by. Nobody wants to pay for a call-out from Somerset West to Sea Point at 5pm, and the person doing the driving doesn’t want it either.
+Most Cape Town trades and practices don’t cover the whole city, and your customers know that. Someone in Bellville will usually look for a business in the Northern Suburbs, and someone in Constantia will look for one close to home. A call-out from Somerset West to Sea Point at 5pm costs the customer more and costs you an hour in traffic.
 
-So be honest on the site about where you go. If you cover the Northern Suburbs and the West Coast, say exactly that and list the suburbs. If you only work the Southern Suburbs, say that too. You’ll get fewer calls you have to turn down, and the people who do call already know you can reach them.
+It helps to be clear on the site about where you go. If you cover the Northern Suburbs and the West Coast, say so and list the suburbs. If you only work in the Southern Suburbs, say that too. You’ll get fewer calls you have to turn down, and the people who do call already know you can get to them.
 
-If you have a practice or shop that people come to, put the suburb next to the address and the phone number. “Dentist in Claremont” beats “Dentist in Cape Town” for the person standing in Claremont.
+If customers come to your practice or shop, put the suburb next to the address and phone number. For someone standing in Claremont, “Dentist in Claremont” is a lot more useful than “Dentist in Cape Town”.
 """),
         ("Two Cape Town sites I’ve built", """
-Both of the South African sites in the proof above are Cape Town businesses.
+Two of the sites shown above are Cape Town businesses. The Search Console block beside them is for Silver Solutions Logistics, a South African logistics company, with 16 months of its Google data.
 
-**Cape Town Dentist** is an emergency dental practice. The page is headed “Emergency Dentist in Cape Town”, with the phone number and a booking form in the first screen. Someone with toothache doesn’t want to scroll.
+**Cape Town Dentist** is an emergency dental practice. The page is headed “Emergency Dentist in Cape Town”, and the phone number and a booking form are in the first screen, so someone with toothache can book without scrolling.
 
-**Browns Picture Hanging** does artwork installation in Cape Town. The site has a quote request button and WhatsApp a tap away, because most people want a price before anything else.
+**Browns Picture Hanging** installs artwork in Cape Town. The quote button and WhatsApp are a tap away, because most people want a price before they decide anything.
 
-Neither site tries to be clever. They say what the business does, in which city, and how to get hold of it. That’s the brief I start from with every Cape Town website.
+Both sites make it clear what the business does, where it works and how to get in touch, and that’s where I start with every Cape Town website.
 """),
         ("How to choose a web designer in Cape Town", """
-There’s no shortage of web designers in Cape Town, and most of them can make a site look good. Before you pick one, ask these:
+You’ve got plenty of web designers to choose from in Cape Town. Whoever you talk to, these questions will help you compare them:
 
-1. What is the site meant to do? If the answer is “look modern”, keep asking.
+1. What is the site meant to do for my business?
 2. Who writes the words on each page?
 3. Will the site name the suburbs I work in?
 4. What’s the price, and is it fixed before you start?
 5. When will it be live?
 
-My answers: the site is there to get you calls and enquiries. I write the words. Your areas go on the pages that matter. It’s R999 or R1,799, fixed before anything starts. It goes live in 1–3 days.
+Here’s how I’d answer them. The site is there to bring you calls and enquiries. I write the words for you. Your areas go on the pages that matter. It’s R999 or R1,799, and the price is fixed before anything starts. It goes live in 1–3 days.
 
-One small thing worth watching for. If a quote arrives as a PDF with a cover page, a mission statement and the price hidden on page nine, that’s a good preview of how the project will feel.
+It also helps to get the price in writing up front, in a short message you can read in a minute. Then you know exactly what you’re paying for before the work begins.
 """),
         ("Working with me in Cape Town", """
-I’m based in Cape Town and I work remotely, with businesses here and across South Africa. We talk on WhatsApp, a call or email, whichever suits you. There’s no office visit to fit in, so the site is still live in 1–3 days.
+I’m based in Cape Town and I work remotely, with businesses here and across South Africa. We talk on WhatsApp, a call or email, whichever suits you. You don’t have to take time out of your day for a meeting, and the site is still live in 1–3 days.
 
 You don’t need to write anything. Tell me what you do, the areas you cover and how people should reach you. Send photos and a logo if you have them. I write the words, build the pages and send you a link to check before it goes live. I lead the work and bring in specialists if a job needs them.
 """),
@@ -89,11 +87,11 @@ You don’t need to write anything. Tell me what you do, the areas you cover and
         ("How much does website design cost in Cape Town?",
          "R999 for a 3–5 page website: home, about, services and contact. R1,799 for up to 10 pages, which gives each service or area its own page. Bigger than that, I quote a fixed price before I start. The prices are the same in Durbanville, Constantia or Somerset West."),
         ("How long does a website take?",
-         "1–3 days once I have what I need: what you do, where you work and how people should reach you. Most delays on bigger projects come from emails going back and forth. A short brief keeps that to a minimum."),
+         "1–3 days once I have what I need: what you do, where you work and how people should reach you. On bigger projects, most of the waiting comes from emails going back and forth, and a short brief keeps that to a minimum."),
         ("What do I need to send you?",
-         "What you do, the suburbs or areas you cover, your phone number and any photos or logo you already have. You don’t need to write the words. If you don’t have photos of your work yet, we’ll work around it for now."),
+         "What you do, the suburbs or areas you cover, your phone number and any photos or logo you already have. You don’t need to write the words. If you don’t have photos of your work yet, we can work around that for now."),
         ("Will my website show up on Google in Cape Town?",
-         "Quite simply, nobody can promise that, and I’d be wary of anyone who does. I build the site the way Google reads it, with your services and suburbs written out, so it has a fair chance for the searches that matter. If you want to push further after launch, that’s what [SEO in Cape Town](/seo-cape-town) is for."),
+         "No one can promise a ranking, so be careful of anyone who does. I build the site the way Google reads it, with your services and suburbs written out, so it has a fair chance for the searches that matter. If you want to push further after launch, that’s what [SEO in Cape Town](/seo-cape-town) is for."),
         ("Do we meet in person?",
          "Usually not, even though I’m in Cape Town. We talk on WhatsApp, a call or email, which keeps the build to 1–3 days. You see the site on a link before it goes live, and you can ask for changes then."),
         ("Can one website cover the Northern and Southern Suburbs?",
