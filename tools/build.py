@@ -437,7 +437,6 @@ def landing_body(p: dict) -> str:
 <p class="lede">{inline(p["lede"])}</p>
 <ul class="facts">{"".join(f"<li>{inline(f)}</li>" for f in facts)}</ul>
 {cta_buttons(label)}
-{person_chip()}
 </div>{seo_hero_visual(*p["search"]) if seo else search_sketch(*p["search"])}</div></section>'''
     glance = f'<section class="tight"><div class="wrap narrow">{md(p["answer"])}{at_a_glance(glance_rows, p["glance_caption"])}</div></section>'
     proof = proof_block(intro=p.get("proof_intro")) + f'<div class="wrap after-proof">{cta_buttons(label)}</div>'

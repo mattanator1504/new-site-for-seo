@@ -395,6 +395,47 @@ main section:not(.hero):not(.cta-band) .wrap>h2:first-child:not(.h3)::before{cou
 .jr-stage{color:var(--ink)}
 .seo-visual{max-width:520px;margin:clamp(28px,4vw,44px) auto 0;color:var(--ink);text-align:left}
 .seo-visual .serp{box-shadow:0 30px 60px rgba(0,0,0,.35);border:0}
+
+/* hero with the story: the animation is in view on arrival, no scrolling to find it */
+.hero-grid:has(.journey,.seo-visual){text-align:left;justify-items:stretch;align-items:center}
+.hero-grid:has(.journey,.seo-visual)>div:first-child{align-items:flex-start;max-width:none}
+.hero-grid:has(.journey,.seo-visual) .lede{margin-left:0}
+.hero-grid:has(.journey,.seo-visual) .facts,.hero-grid:has(.journey,.seo-visual) .btns{justify-content:flex-start}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.6rem)}
+.hero .journey{grid-template-columns:auto minmax(150px,190px);justify-items:start;justify-content:center;width:auto;gap:24px}
+.hero .jr-stage{padding:0 18px 26px 0}
+.hero .jr-side{width:auto;align-items:flex-start}
+.hero .jr-steps{grid-template-columns:1fr;gap:14px;padding:0 0 0 18px;border-top:0;border-left:1px solid rgba(243,239,228,.22)}
+.hero .jr-steps li{flex-direction:row;gap:10px;padding:0}
+.hero .jr-n{font-size:1.5rem;min-width:18px}
+.hero .jr-steps b{font-size:.95rem}
+.seo-visual{margin:0;width:100%;max-width:460px;justify-self:end}
+@media (min-width:900px){
+ .hero-grid:has(.journey,.seo-visual){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,4vw,56px)}
+ .hero:has(.journey,.seo-visual){padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(36px,4vw,56px)}
+}
+@media (max-width:899px){
+ .hero-grid:has(.journey,.seo-visual){gap:0}
+ .hero-grid:has(.journey,.seo-visual)>div:first-child{display:contents}
+ .hero-grid:has(.journey,.seo-visual) .eyebrow{order:1}
+ .hero-grid:has(.journey,.seo-visual) h1{order:2;font-size:clamp(2.3rem,10vw,3rem)}
+ .hero-grid:has(.journey,.seo-visual) .lede{order:3;font-size:1.02rem}
+ .hero-grid:has(.journey,.seo-visual) .btns{order:4;margin:.9em 0 1.4em}
+ .hero-grid:has(.journey,.seo-visual) .journey,.hero-grid:has(.journey,.seo-visual) .seo-visual{order:5;justify-self:center}
+ .hero-grid:has(.journey,.seo-visual) .facts{order:6;margin-top:1.4em}
+ .hero .journey{grid-template-columns:auto 1fr;gap:14px}
+ .hero .jr-stage{zoom:.68}
+ .hero .jr-steps{gap:10px;padding-left:12px}
+ .hero .jr-steps small{font-size:.76rem}
+ .seo-visual{zoom:.82;max-width:440px}
+}
+@media (max-width:899px){
+ .hero-grid:has(.journey,.seo-visual) .btns{flex-wrap:nowrap;gap:8px;margin:.8em 0 1.1em}
+ .hero-grid:has(.journey,.seo-visual) .btns a{min-height:46px;padding:10px 16px;font-size:.95rem;white-space:nowrap}
+ .hero .jr-stage{zoom:.6}
+}
+@media (max-width:389px){.hero-grid:has(.journey,.seo-visual) .btns a{padding:9px 12px;font-size:.86rem;gap:6px}}
+@media (max-width:339px){.hero-grid:has(.journey,.seo-visual) .btns{flex-wrap:wrap}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "WebPage", "@id": "https://renovostudio.co/wordpress-website-design-south-africa#page", "url": "https://renovostudio.co/wordpress-website-design-south-africa", "name": "WordPress Website Design South Africa · What You Need", "description": "WordPress website design in South Africa, explained plainly: what WordPress is good for, what a small business site needs, and a fixed price from R999.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/wordpress-website-design-south-africa#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/wordpress-website-design-south-africa#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://renovostudio.co/websites"}, {"@type": "ListItem", "position": 3, "name": "WordPress website design", "item": "https://renovostudio.co/wordpress-website-design-south-africa"}]}, {"@type": "FAQPage", "@id": "https://renovostudio.co/wordpress-website-design-south-africa#faq", "mainEntity": [{"@type": "Question", "name": "How much does a website cost in South Africa?", "acceptedAnswer": {"@type": "Answer", "text": "My websites cost R999 for 3–5 pages and R1,799 for up to 10 pages. Bigger than that, I quote a fixed price before I start. Hosting is free for as long as your site is with me. The price is the same wherever you are in South Africa."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Your site is live in 1–3 days once I know what you do, where you work and how people should reach you. Bigger sites get a timeline with the quote. A short brief at the start saves a lot of emails going back and forth."}}, {"@type": "Question", "name": "Do you build on WordPress?", "acceptedAnswer": {"@type": "Answer", "text": "No. I choose what the site runs on, and I choose it for speed, so you don’t need to pick a platform. You get a fast site with a page per service, your areas named, a call or WhatsApp button on every screen and words written for the searches your customers make."}}, {"@type": "Question", "name": "Will my website show up on Google?", "acceptedAnswer": {"@type": "Answer", "text": "I can’t promise a ranking, because Google decides those. Speed, structure and what the pages say count for far more than the software behind the site, and I build every site so Google can read it clearly. If you want to push further after launch, have a look at SEO in South Africa."}}, {"@type": "Question", "name": "Can I update it myself?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on what you want to change and how often, so tell me that before we start. I’ll explain exactly how changes work for your site before any work begins, so there are no surprises later."}}, {"@type": "Question", "name": "Do we meet in person?", "acceptedAnswer": {"@type": "Answer", "text": "No. I’m in Cape Town and work with businesses all over the country on WhatsApp, on a call or by email. It doesn’t slow anything down, and you see the site on a link before it goes live."}}]}, {"@type": "Service", "@id": "https://renovostudio.co/wordpress-website-design-south-africa#service", "name": "Small business website design", "serviceType": "Website design", "provider": {"@id": "https://renovostudio.co/#org"}, "url": "https://renovostudio.co/wordpress-website-design-south-africa", "areaServed": [{"@type": "Country", "name": "South Africa"}], "offers": [{"@type": "Offer", "name": "3–5 pages", "price": "999", "priceCurrency": "ZAR"}, {"@type": "Offer", "name": "Up to 10 pages", "price": "1799", "priceCurrency": "ZAR"}]}]}</script>
 </head>
@@ -413,7 +454,6 @@ main section:not(.hero):not(.cta-band) .wrap>h2:first-child:not(.h3)::before{cou
 <p class="lede">If you searched for WordPress website design in South Africa, you’re probably after an affordable site that loads quickly on a phone and helps customers find you on Google. That’s what I build, though not on WordPress, and below I explain why that won’t matter to your customers. R999 for 3–5 pages, live in 1–3 days.</p>
 <ul class="facts"><li>From <strong>R999</strong></li><li>Live in <strong>1–3 days</strong></li><li><strong>Free hosting</strong> while you’re with me</li></ul>
 <div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
-<div class="person"><img src="/assets/img/site/matthew-rissik-sm.webp" width="56" height="75" alt="Matthew Rissik, founder of Renovo Studio" fetchpriority="high"><p><strong>Matthew Rissik</strong><span>runs Renovo Studio, Cape Town</span></p></div>
 </div><div class="journey" data-journey>
 <div class="jr-stage" role="img" aria-label="Animation: on day 1 a business owner sends Matthew a message, on day 2 the website is built, on day 3 it goes live, and then a customer calls.">
  <div class="jr-phone"><div class="jr-notch"></div><div class="jr-screen">

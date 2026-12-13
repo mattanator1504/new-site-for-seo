@@ -395,6 +395,47 @@ main section:not(.hero):not(.cta-band) .wrap>h2:first-child:not(.h3)::before{cou
 .jr-stage{color:var(--ink)}
 .seo-visual{max-width:520px;margin:clamp(28px,4vw,44px) auto 0;color:var(--ink);text-align:left}
 .seo-visual .serp{box-shadow:0 30px 60px rgba(0,0,0,.35);border:0}
+
+/* hero with the story: the animation is in view on arrival, no scrolling to find it */
+.hero-grid:has(.journey,.seo-visual){text-align:left;justify-items:stretch;align-items:center}
+.hero-grid:has(.journey,.seo-visual)>div:first-child{align-items:flex-start;max-width:none}
+.hero-grid:has(.journey,.seo-visual) .lede{margin-left:0}
+.hero-grid:has(.journey,.seo-visual) .facts,.hero-grid:has(.journey,.seo-visual) .btns{justify-content:flex-start}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.6rem)}
+.hero .journey{grid-template-columns:auto minmax(150px,190px);justify-items:start;justify-content:center;width:auto;gap:24px}
+.hero .jr-stage{padding:0 18px 26px 0}
+.hero .jr-side{width:auto;align-items:flex-start}
+.hero .jr-steps{grid-template-columns:1fr;gap:14px;padding:0 0 0 18px;border-top:0;border-left:1px solid rgba(243,239,228,.22)}
+.hero .jr-steps li{flex-direction:row;gap:10px;padding:0}
+.hero .jr-n{font-size:1.5rem;min-width:18px}
+.hero .jr-steps b{font-size:.95rem}
+.seo-visual{margin:0;width:100%;max-width:460px;justify-self:end}
+@media (min-width:900px){
+ .hero-grid:has(.journey,.seo-visual){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,4vw,56px)}
+ .hero:has(.journey,.seo-visual){padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(36px,4vw,56px)}
+}
+@media (max-width:899px){
+ .hero-grid:has(.journey,.seo-visual){gap:0}
+ .hero-grid:has(.journey,.seo-visual)>div:first-child{display:contents}
+ .hero-grid:has(.journey,.seo-visual) .eyebrow{order:1}
+ .hero-grid:has(.journey,.seo-visual) h1{order:2;font-size:clamp(2.3rem,10vw,3rem)}
+ .hero-grid:has(.journey,.seo-visual) .lede{order:3;font-size:1.02rem}
+ .hero-grid:has(.journey,.seo-visual) .btns{order:4;margin:.9em 0 1.4em}
+ .hero-grid:has(.journey,.seo-visual) .journey,.hero-grid:has(.journey,.seo-visual) .seo-visual{order:5;justify-self:center}
+ .hero-grid:has(.journey,.seo-visual) .facts{order:6;margin-top:1.4em}
+ .hero .journey{grid-template-columns:auto 1fr;gap:14px}
+ .hero .jr-stage{zoom:.68}
+ .hero .jr-steps{gap:10px;padding-left:12px}
+ .hero .jr-steps small{font-size:.76rem}
+ .seo-visual{zoom:.82;max-width:440px}
+}
+@media (max-width:899px){
+ .hero-grid:has(.journey,.seo-visual) .btns{flex-wrap:nowrap;gap:8px;margin:.8em 0 1.1em}
+ .hero-grid:has(.journey,.seo-visual) .btns a{min-height:46px;padding:10px 16px;font-size:.95rem;white-space:nowrap}
+ .hero .jr-stage{zoom:.6}
+}
+@media (max-width:389px){.hero-grid:has(.journey,.seo-visual) .btns a{padding:9px 12px;font-size:.86rem;gap:6px}}
+@media (max-width:339px){.hero-grid:has(.journey,.seo-visual) .btns{flex-wrap:wrap}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "WebPage", "@id": "https://renovostudio.co/seo-south-africa#page", "url": "https://renovostudio.co/seo-south-africa", "name": "SEO Company South Africa · From R600 a Month", "description": "An SEO company for South African small businesses: monthly pages, technical fixes, Google Business Profile and a report you can check. Price agreed first.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/seo-south-africa#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/seo-south-africa#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "SEO", "item": "https://renovostudio.co/seo"}, {"@type": "ListItem", "position": 3, "name": "SEO South Africa", "item": "https://renovostudio.co/seo-south-africa"}]}, {"@type": "FAQPage", "@id": "https://renovostudio.co/seo-south-africa#faq", "mainEntity": [{"@type": "Question", "name": "How long does SEO take in South Africa?", "acceptedAnswer": {"@type": "Answer", "text": "Several months for the searches that other businesses also want. Google can find a new page within days, but moving it up the results takes steady work. A neglected Google Business Profile can improve sooner. The monthly report shows what changed, so you’re never guessing."}}, {"@type": "Question", "name": "How much does an SEO company cost in South Africa?", "acceptedAnswer": {"@type": "Answer", "text": "From R600 a month. The exact price depends on how many services and areas you want covered and how much work the site needs. A business in one town with three services needs less than one covering four provinces. I look at the site and tell you the monthly price before anything starts."}}, {"@type": "Question", "name": "Do you guarantee rankings?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google decides the rankings, and it doesn’t sell guarantees to anyone. What I can promise is the work each month: the pages, the fixes, the profile and a report that shows all of it."}}, {"@type": "Question", "name": "Is SEO better than Google Ads?", "acceptedAnswer": {"@type": "Answer", "text": "They do different jobs. Ads show you at the top from the day they go live and stop when the budget runs out. SEO takes months, and the pages keep bringing people in after they’re built. Many businesses run ads while the SEO builds up."}}, {"@type": "Question", "name": "Can you do SEO on my existing website?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. I check the site first and tell you what I’d fix. If it would cost more to fix than to replace, I’ll tell you that too, and a new website might be the better first step."}}, {"@type": "Question", "name": "Should I hire an SEO company in my own city?", "acceptedAnswer": {"@type": "Answer", "text": "It isn’t necessary. The work happens on your website and in your Google accounts, so it can be done from anywhere in South Africa. What matters is that they understand how people in your area search, and that they can tell you what they did each month."}}, {"@type": "Question", "name": "Do you work with businesses outside the big cities?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I work remotely with businesses anywhere in South Africa, not only in Johannesburg, Cape Town and Durban. The work is the same: pages for the searches people make in your town, technical fixes, your Google Business Profile and a monthly report. Smaller towns often have fewer businesses competing for the same search."}}]}, {"@type": "Service", "@id": "https://renovostudio.co/seo-south-africa#service", "name": "SEO in South Africa", "serviceType": "Search engine optimisation", "provider": {"@id": "https://renovostudio.co/#org"}, "url": "https://renovostudio.co/seo-south-africa", "areaServed": [{"@type": "Country", "name": "South Africa"}], "offers": {"@type": "Offer", "priceCurrency": "ZAR", "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": 600, "priceCurrency": "ZAR", "unitText": "MONTH"}}}]}</script>
 </head>
@@ -413,7 +454,6 @@ main section:not(.hero):not(.cta-band) .wrap>h2:first-child:not(.h3)::before{cou
 <p class="lede">If you’re paying for SEO, you should be able to see what was done each month. Renovo Studio is an SEO company for South African small businesses, led by me, Matthew Rissik. Each month I build pages, fix the site, keep your Google Business Profile current and send you a report on what happened. We agree the price before anything starts.</p>
 <ul class="facts"><li>From <strong>R600</strong> a month</li><li>Exact price agreed <strong>before</strong> anything starts</li><li>A report every month</li></ul>
 <div class="btns"><a class="btn" href="/contact">Ask me about SEO <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
-<div class="person"><img src="/assets/img/site/matthew-rissik-sm.webp" width="56" height="75" alt="Matthew Rissik, founder of Renovo Studio" fetchpriority="high"><p><strong>Matthew Rissik</strong><span>runs Renovo Studio, Cape Town</span></p></div>
 </div><div class="seo-visual"><div class="serp" role="img" aria-label="Example Google results page for “electrician bloemfontein”, showing your business in the map results and in the normal results, linking to a page about that service.">
  <div class="jr-bar serp-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>electrician bloemfontein</span></div>
  <div class="serp-block"><span class="serp-label">Google Business Profile</span>
