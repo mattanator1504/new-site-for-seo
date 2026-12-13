@@ -1,0 +1,15 @@
+---
+/** A Google results page split into its three parts, with what earns a place in each. */
+import Figure from './Figure.astro';
+interface Props { query: string; page: string }
+const { query, page } = Astro.props;
+---
+<Figure cls="fg-serp" caption={`What a phone shows for “${query}”. Each part is filled in a different way, so each needs different work.`}>
+<div class="fgs-q"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>{query}</div>
+<div class="fgs-row"><div class="fgs-mock" aria-hidden="true"><small>Sponsored</small><i></i><i class="s"></i></div>
+ <div class="fgs-note"><b>Ads</b><span>Paid for each click. They show from day one and stop when the budget does.</span></div></div>
+<div class="fgs-row on"><div class="fgs-mock" aria-hidden="true"><div class="fgs-map"><em></em><em class="you"></em><em></em></div><i class="you"></i><i></i><i></i></div>
+ <div class="fgs-note"><b>The map box</b><span>Three Google Business Profiles, picked on relevance, distance and prominence. Usually where local calls start.</span></div></div>
+<div class="fgs-row on"><div class="fgs-mock" aria-hidden="true"><i class="you t">{page}</i><i></i><i class="s"></i></div>
+ <div class="fgs-note"><b>The results</b><span>Pages on websites. A page about that service in that area is the closest match Google can find.</span></div></div>
+</Figure>

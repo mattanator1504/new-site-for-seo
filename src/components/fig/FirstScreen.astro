@@ -1,0 +1,20 @@
+---
+/** The first screen on a phone, with what each part is for. */
+import Figure from './Figure.astro';
+interface Props { name: string; headline: string; line: string; jobs?: string }
+const { name, headline, line, jobs = 'Recent jobs' } = Astro.props;
+const notes = [
+  ['What you do', 'One plain line, the way a customer would say it.'],
+  ['Where you work', 'The suburbs, so nobody has to guess whether you come to them.'],
+  ['How to reach you', 'Call and WhatsApp, one tap away on every screen.'],
+  ['That you’re real', 'Photos of your own work, not stock pictures.'],
+];
+---
+<Figure cls="fg-first" caption={`An example first screen for ${name}. Four answers before anyone has to scroll.`}>
+<div class="fgf-grid">
+<div class="fgf-phone" aria-hidden="true"><div class="fgf-bar"><b>{name}</b><i></i></div>
+ <div class="fgf-body"><div class="fgf-it"><span class="fgf-m">A</span><p class="fgf-h">{headline}</p></div><div class="fgf-it"><span class="fgf-m">B</span><p class="fgf-l">{line}</p></div>
+ <div class="fgf-it"><span class="fgf-m">C</span><div class="fgf-btns"><span>Call now</span><span>WhatsApp</span></div></div>
+ <div class="fgf-it"><span class="fgf-m">D</span><div class="fgf-jobs"><small>{jobs}</small><div><i></i><i></i><i></i></div></div></div></div></div>
+<ol class="fgf-notes">{notes.map(([h, t], i) => <li><span class="fgf-m">{'ABCD'[i]}</span><b>{h}</b><span>{t}</span></li>)}</ol>
+</div></Figure>

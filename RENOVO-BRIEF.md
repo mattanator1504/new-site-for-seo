@@ -94,7 +94,7 @@ Researched Dec 2026 across the page-1 results for these keywords plus Dean's sit
 - **Show a real example search** ("plumber pretoria east") and the result you'd want to own. A small animated sketch of a Google search with the business circled works well (see §9).
 - **Local detail must be real:** suburbs, how people search there (Joburg: by suburb; Durban: North vs South Coast; Cape Town: Southern/Northern Suburbs, Atlantic Seaboard), city-specific FAQs. Never a page that only swaps the city name. Shared blocks (prices, proof, process) are fine.
 - **FAQ order:** cost → timeline → what you need from me → will it show on Google (no promises) → remote / do we meet → changes after launch → who owns it. 3–5 sentences each, each stands alone. SEO pages: how long (months) → cost → "do you guarantee rankings?" (no, and why) → SEO vs Google Ads → existing site.
-- **Length:** 1,800–2,500 words of useful content. Tables, examples and what's included, not padding.
+- **Length:** no fixed word count (owner, 13 Dec 2026). Cover everything the page-1 results for the keyword cover, and more, which often means 3,000+ words (Dean's are). Tables, examples and what's included, not padding: every section must earn its place.
 - **SEO pages:** promise the work, not the result: what gets built each month, the report, the minimum term. Results only as past, named, labelled numbers.
 
 ## 7. How to write (the important bit)

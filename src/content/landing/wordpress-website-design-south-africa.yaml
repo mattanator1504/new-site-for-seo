@@ -58,6 +58,21 @@ sections:
     - **Words written for real searches.** Plain headings that match what people type, and answers to the questions they ask before they call.
 
     All of that comes down to how the site is planned and written, whatever software it runs on, so that’s where we spend the time.
+
+    The page per service matters more than most people expect. Google matches each search to one page. On a site with one Services page, a search for “geyser replacement bellville” and a search for “blocked drain bellville” land on the same list. With a page each, the person lands on the answer. Use the switch on the example to compare.
+  figure:
+    type: pages
+    searches:
+    - q: geyser replacement bellville
+      page: Geyser replacement
+    - q: blocked drain bellville
+      page: Blocked drains
+    - q: leak detection durbanville
+      page: Leak detection
+    - q: plumber brackenfell
+      page: Plumber in Brackenfell
+    - q: emergency plumber northern suburbs
+      page: Emergency call-outs
 - h2: What you want, and whether it needs WordPress
   body: |
     These are the things small business owners usually ask for when they search for WordPress, and whether each one needs it.
@@ -82,7 +97,7 @@ sections:
     You judge the site itself. You see it on a link before it goes live, on your own phone, and if something reads wrong or looks off, we change it. You can see this in the two Cape Town sites shown above. Browns puts its quote button and WhatsApp a tap away, and Cape Town Dentist has its phone number and booking form on the first screen.
 - h2: What R999 and R1,799 get you
   body: |
-    The price depends on how many pages you need:
+    The price depends on how many pages you need, and that depends on how many things you sell and in how many places. The chart beside this shows the usual fit.
 
     | Size | Price | Pages |
     |---|---|---|
@@ -93,6 +108,13 @@ sections:
     Hosting is free for as long as your site is with us. Every site gets the basics a small business needs: a call or WhatsApp button on every screen, a short contact form that works on a phone, and proper titles, headings and a sitemap so Google can read it.
 
     If you want help getting found after launch, [SEO in South Africa](/seo-south-africa) starts from R600 a month, with the price agreed before any work begins.
+  figure:
+    type: fit
+    examples:
+    - A guesthouse in Clarens
+    - A dental practice in Bloemfontein with four treatments
+    - A pool cleaner covering Randburg, Fourways and Northcliff
+    - A plumber with six services across Gqeberha
 - h2: Already have a WordPress site?
   body: |
     You don’t have to replace it. If it loads quickly and brings in enquiries, keep it, because a site that does its job is worth more than a new one that just looks nicer.

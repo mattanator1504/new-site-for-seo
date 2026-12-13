@@ -1,0 +1,21 @@
+---
+/** The first six months of SEO: the work, and the usual order things show up in Search Console. */
+import Figure from './Figure.astro';
+const m = [1, 2, 3, 4, 5, 6];
+---
+<Figure cls="fg-months" caption="An illustration of the usual order, not a forecast. Google shows the site more often before more people click. There’s no minimum term, but we recommend at least 3 months before you judge it.">
+<div class="fgo-chart">
+ <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+  <path class="imp" d="M0 205 C 90 200, 150 175, 210 150 S 330 95, 420 70 S 540 38, 600 28" />
+  <path class="clk" d="M0 212 C 120 211, 190 206, 250 196 S 360 160, 450 128 S 550 96, 600 84" />
+ </svg>
+ <span class="fgo-three"><span class="fg-k">Month 3</span><span>Most sites start to see movement around here</span></span>
+</div>
+<div class="fgo-axis">{m.map((n) => <span>{n}</span>)}</div>
+<div class="fgo-foot"><span class="fgo-lg"><i class="imp"></i>Times shown on Google <i class="clk"></i>Clicks</span><span class="fg-k">Months after we start</span></div>
+<div class="fgo-work">
+ <span style="grid-column:1/2">Fixes first</span>
+ <span style="grid-column:2/7">New pages for your services and areas, every month</span>
+ <span style="grid-column:1/7">Google Business Profile kept up to date, and a report each month</span>
+</div>
+</Figure>

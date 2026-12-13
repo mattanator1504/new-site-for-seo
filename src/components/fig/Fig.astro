@@ -1,0 +1,19 @@
+---
+/** Picks the explainer graphic named in a landing page's YAML. */
+import FirstScreen from './FirstScreen.astro';
+import Fit from './Fit.astro';
+import MapBox from './MapBox.astro';
+import Matrix from './Matrix.astro';
+import Months from './Months.astro';
+import Pages from './Pages.astro';
+import Serp from './Serp.astro';
+interface Props { f: any; id: string }
+const { f, id } = Astro.props;
+---
+{f.type === 'pages' && <Pages searches={f.searches} id={id} />}
+{f.type === 'firstscreen' && <FirstScreen {...f} />}
+{f.type === 'fit' && <Fit examples={f.examples} />}
+{f.type === 'serp' && <Serp {...f} />}
+{f.type === 'matrix' && <Matrix searches={f.searches} />}
+{f.type === 'months' && <Months />}
+{f.type === 'mapbox' && <MapBox {...f} />}

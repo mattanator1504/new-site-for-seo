@@ -38,10 +38,10 @@ const glance = [...p.glance, ...(za && !seo && !p.glance.some((r) => r.label ===
 <section class="tight"><div class="wrap narrow"><Fragment set:html={md(p.answer)} /><Glance rows={glance} caption={p.glanceCaption} /></div></section>
 <ProofBlock intro={p.proofIntro} />
 <div class="wrap after-proof"><CtaButtons label={label} /></div>
-<Section h2={p.problem.h2} body={p.problem.body} />
-{seo && p.monthly ? <Section h2={p.monthly.h2} body={p.monthly.body} band id="prices" /> : za && <PricesBlock h2={p.pricesH2} />}
+<Section h2={p.problem.h2} body={p.problem.body} figure={p.problem.figure} figId="problem" />
+{seo && p.monthly ? <Section h2={p.monthly.h2} body={p.monthly.body} figure={p.monthly.figure} figId="monthly" band id="prices" /> : za && <PricesBlock h2={p.pricesH2} />}
 <StepsBlock seo={seo} />
-{p.sections.map((s, i) => <Section h2={s.h2} body={s.body} band={i % 2 === 1} />)}
+{p.sections.map((s, i) => <Section h2={s.h2} body={s.body} figure={s.figure} figId={`s${i}`} band={i % 2 === 1} />)}
 <FaqBlock faqs={p.faqs} h2={p.faqH2} />
 <RelatedBlock slugs={p.related} />
 <CtaBand h2={p.cta.h2} text={p.cta.text} label={label} />

@@ -39,6 +39,12 @@ problem:
     Plenty of sites in Cape Town look good and still don’t name an area. “Serving the greater Cape Town region” covers everything from Atlantis to Gordon’s Bay, so a customer in Durbanville can’t tell whether you’ll come out to them or whether you’re based in Fish Hoek and will charge for the drive.
 
     When we build a website for a Cape Town business, we start with what you do and where you do it, in the first line. There’s a call or WhatsApp button on every screen, and the work you’ve already done is easy to find, so your next customer can see you’ve done this before they pick up the phone.
+  figure:
+    type: firstscreen
+    name: Your Business
+    headline: Electrician in Durbanville
+    line: Repairs, DB boards and COCs in Durbanville, Bellville and the Northern Suburbs.
+    jobs: Recent jobs in Durbanville
 pricesH2: Website prices in Cape Town
 sections:
 - h2: How people in Cape Town search
@@ -66,26 +72,51 @@ sections:
     If customers come to your practice or shop, put the suburb next to the address and phone number. For someone standing in Claremont, “Dentist in Claremont” is a lot more useful than “Dentist in Cape Town”.
 - h2: Two Cape Town sites we’ve built
   body: |
-    Two of the sites shown above are Cape Town businesses. The Search Console block beside them is for Silver Solutions Logistics, a South African logistics company, with 16 months of its Google data.
+    Browns Picture Hanging, the first site shown above, is a Cape Town business, and so is Cape Town Dentist. The Search Console panel below the sites is for Silver Solutions Logistics, a South African logistics company, with 16 months of its Google data.
 
     **Cape Town Dentist** is an emergency dental practice. The page is headed “Emergency Dentist in Cape Town”, and the phone number and a booking form are in the first screen, so someone with toothache can book without scrolling.
 
     **Browns Picture Hanging** installs artwork in Cape Town. The quote button and WhatsApp are a tap away, because most people want a price before they decide anything.
 
     Both sites make it clear what the business does, where it works and how to get in touch, and that’s where we start with every Cape Town website.
-- h2: How to choose a web designer in Cape Town
+- h2: One Services page, or a page for each search?
   body: |
-    You’ve got plenty of web designers to choose from in Cape Town. Whoever you talk to, these questions will help you compare them:
+    Google matches each search to one page on your site. That page has to be about what the person typed, or Google will usually show someone else.
 
-    1. What is the site meant to do for our business?
-    2. Who writes the words on each page?
-    3. Will the site name the suburbs we work in?
-    4. What’s the price, and is it fixed before you start?
-    5. When will it be live?
+    Take a plumber in the Northern Suburbs. Their customers don’t search “plumbing services”. They type “geyser replacement durbanville” or “blocked drain bellville”, often with the suburb in it. On a 3–5 page site, all of those searches land on one Services page that lists everything. It can show up, but it’s competing with businesses that have a page about exactly that job.
 
-    Here’s how we’d answer them. The site is there to bring you calls and enquiries. We write the words for you. Your areas go on the pages that matter. It’s R999 or R1,799, and the price is fixed before anything starts. It goes live in 1–3 days.
+    On the 10 page site, the searches that bring you the most work get a page each. The geyser page talks about geysers: the sizes you fit, whether you handle the insurance paperwork, and which suburbs you can reach the same day. Someone with a burst geyser in Brackenfell lands on that page, not on a list.
 
-    It also helps to get the price in writing up front, in a short message you can read in a minute. Then you know exactly what you’re paying for before the work begins.
+    Use the switch on the example to see the difference. The searches are examples. Before we build, we ask which jobs pay your bills and which areas you want more of, and the pages follow that.
+  figure:
+    type: pages
+    searches:
+    - q: geyser replacement durbanville
+      page: Geyser replacement
+    - q: blocked drain bellville
+      page: Blocked drains
+    - q: plumber brackenfell
+      page: Plumber in Brackenfell
+    - q: leak detection durbanville
+      page: Leak detection
+    - q: emergency plumber northern suburbs
+      page: Emergency call-outs
+- h2: Which size of site fits a Cape Town business
+  body: |
+    Two questions decide it: how many different things you sell, and how many parts of Cape Town you sell them in.
+
+    If you do one main thing in one area, the 3–5 page site is enough. A mobile dog groomer in Durbanville needs a home page that says exactly that, a page about you, your prices and a way to book. More pages would only repeat the same information.
+
+    Once you sell several services, or cover areas that are far apart, the 10 page site earns its keep. A physio in Claremont with sports injuries, pre- and post-op rehab and dry needling gets a page for each treatment. A pool cleaner covering Table View, Parklands and Milnerton gets a page for each area, because people there search by their own suburb.
+
+    If you’d need more than 10 pages, we’ll say so and quote a fixed price before anything starts. Most small businesses don’t, and we’ll tell you if a smaller site would do the job.
+  figure:
+    type: fit
+    examples:
+    - A mobile dog groomer in Durbanville
+    - A physio in Claremont with four treatments
+    - A pool cleaner in Table View, Parklands and Milnerton
+    - A plumber with six services across the Northern Suburbs
 - h2: Working with us in Cape Town
   body: |
     We’re based in Cape Town and we work remotely, with businesses here and across South Africa. We talk on WhatsApp, a call or email, whichever suits you. You don’t have to take time out of your day for a meeting, and the site is still live in 1–3 days.

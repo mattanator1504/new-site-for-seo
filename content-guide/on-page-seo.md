@@ -61,7 +61,7 @@ The single source of truth for on-page SEO on this site. Every page must pass ev
 
 - [ ] **Primary keyword in the first 100 words**
 - [ ] **Direct answer first**: 40–60 words that answer the search on their own
-- [ ] **Length:** blog posts 800–1,400 words (articles ≤ 1,800). Homepage ≤ 450 words, single service pages ≤ 400, services hub ≤ 300 once individual service pages exist, landing pages 700–1,000
+- [ ] **Length:** blog posts 800–1,400 words (articles ≤ 1,800). Homepage ≤ 450 words, single service pages ≤ 400, services hub ≤ 300 once individual service pages exist, landing pages have no fixed length (see RENOVO-BRIEF.md §6: cover what the page-1 results cover, often 3,000+ words)
 - [ ] **Short paragraphs** (1–4 sentences), grade 8–10, active voice, **"we"**
 - [ ] **Real proof inline**: at least one number from `content-guide/stats.md` or the case study JSON, with where it came from ("across client campaigns", "for one SaaS client")
 - [ ] **"Here's what we'd fix first"**: every blog post leaves the reader one thing they could do this week without hiring anyone. On the homepage and service pages it lives in the closing CTA ("we'll tell you what we'd fix first")

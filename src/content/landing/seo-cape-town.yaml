@@ -38,6 +38,10 @@ problem:
     The map box matters just as much. On a local search it sits above the website results, and Google fills it from Business Profiles rather than from websites. Many profiles were set up once and then left alone, with no photos, the wrong category or an old phone number. Customers notice that when they’re choosing who to call, and Google notices it too.
 
     Monthly SEO works on both. Your website gets pages that name the areas you cover, and your profile is kept complete and up to date, so the people searching near you can see you’re open for work.
+  figure:
+    type: serp
+    query: electrician durbanville
+    page: Electrician in Durbanville
 proofIntro: Silver Solutions Logistics, a South African logistics company, had its website rebuilt with SEO in the foundations. These are its Google Search Console numbers across 16 months.
 monthly:
   h2: What monthly SEO in Cape Town includes
@@ -57,6 +61,10 @@ monthly:
     You’ll see what we did, which pages went live and what Google Search Console shows: how often your site appeared, how many people clicked and which searches they used.
 
     SEO starts from R600 a month, and we agree the exact price before anything starts. It depends on how many services and areas you want covered and how much the site needs fixing first. We can’t promise rankings, because Google decides those, but you’ll see every piece of work we do in the report.
+
+    There’s no minimum term. We do recommend giving it at least 3 months, because that’s usually how long it takes before you start to see improvements in Search Console.
+  figure:
+    type: months
 sections:
 - h2: How people search in Cape Town, area by area
   body: |
@@ -77,13 +85,43 @@ sections:
     The searches in the table are examples. Before we build anything for you, we check what your own customers type in the areas you serve.
 
     You don’t need a page for every row. Most businesses need two or three: the areas that already send you work, and the one you’d like more work from.
+- h2: Which searches we start with
+  body: |
+    The biggest search in your trade is usually the city name: “electrician cape town”. It’s also the hardest to win, because every electrician in the city wants it, along with the directories and the big franchises.
+
+    So we don’t start there. We start with the searches your customers make that a small business can realistically win. They’re usually a service plus a suburb, like “electrician durbanville”, or a specific job, like “db board replacement durbanville” or “coc certificate bellville”. Fewer people type each of these, but the people who do are close by and ready to book. Most of them want someone this week.
+
+    A handful of those pages, each doing well, tends to bring more calls than one page sitting on page three for the city search. Once they’re working, we look at the bigger searches, if they’re worth it for you at all.
+
+    The chart shows how we sort them. Before any work starts, we check what your own customers type in the areas you serve, and the first month’s plan comes from that.
+  figure:
+    type: matrix
+    searches:
+    - q: electrician cape town
+      demand: 4.7
+      competition: 4.6
+    - q: electrician near me
+      demand: 4.4
+      competition: 3.6
+    - q: electrician bellville
+      demand: 3.4
+      competition: 2.9
+    - q: electrician durbanville
+      demand: 2.9
+      competition: 2.1
+    - q: coc certificate bellville
+      demand: 2.2
+      competition: 1.5
+    - q: db board replacement durbanville
+      demand: 1.4
+      competition: 1
 - h2: Google Business Profile and the map box
   body: |
-    Search “electrician Durbanville” on a phone and you’ll usually see a map first, with three businesses under it. Those come from Google Business Profiles. Google says it ranks them on [relevance, distance and popularity](https://support.google.com/business/answer/7091).
+    Search “electrician Durbanville” on a phone and you’ll usually see a map first, with three businesses under it. Those come from Google Business Profiles. Google says it ranks them on [relevance, distance and prominence](https://support.google.com/business/answer/7091).
 
     Distance is the one you can’t change. A business in Somerset West will struggle to appear in the map box for someone searching in Sea Point. That’s where your website helps, because an area page can still rank in the ordinary results under the map, even where your profile is too far away to show.
 
-    Relevance and popularity are where the monthly work goes:
+    Relevance and prominence are where the monthly work goes:
 
     - Your main category matters most. If you’re an electrician, choose “Electrician” rather than something general like “Contractor”.
     - Service areas should match where you really go. If customers don’t come to you, you can list as a service-area business and keep your home address off the map.
@@ -92,6 +130,12 @@ sections:
     - Reviews need asking for, and every one gets a reply, including the unhappy ones.
 
     We won’t add “Electrician Cape Town” to your business name. Google’s rules don’t allow it, and it can get the whole profile suspended.
+  figure:
+    type: mapbox
+    category: Electrician
+    wrong: Contractor
+    near: A business in Somerset West
+    far: Sea Point
 - h2: Working with an SEO company in Cape Town
   body: |
     We’re based in Cape Town, so the area pages on your site are written by someone who knows where Tokai ends and Constantia begins. We lead the work and bring in specialist writers or developers when a job needs them.
@@ -107,6 +151,8 @@ faqs:
   a: SEO starts from R600 a month. The exact price depends on how many services and areas you want covered and how much the site needs fixing first. A plumber who covers the Northern Suburbs needs less than a clinic with branches in three areas. You get the monthly price before any work starts.
 - q: Do you guarantee rankings?
   a: No. Google decides who ranks, and it changes how it decides all the time, so nobody can honestly promise you a position. What we can promise is the work each month, and we’ll show you what Search Console says about it.
+- q: Is there a minimum term?
+  a: No. You can stop at the end of any month. We recommend at least 3 months, because that’s usually how long before you start to see improvements. Google needs time to find the new pages, show them and work out where they belong, and the first month mostly goes on fixes.
 - q: Should we do SEO or Google Ads in Cape Town?
   a: Ads put you at the top from the day they go live and stop the day you stop paying. SEO is slower, and the pages keep working once they’re built. If you need calls this month, run ads. Many businesses run a small ads budget while SEO builds up.
 - q: Can you do SEO on our existing website?

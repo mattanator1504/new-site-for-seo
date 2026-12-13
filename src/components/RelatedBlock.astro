@@ -1,8 +1,17 @@
 ---
+/** Links from one landing page to the others, named by what they are and where
+ * ("Websites in Durban", "SEO in Cape Town"), not by their keyword titles. */
+import { FOOTER_SEO, FOOTER_WEB } from '../data/offer';
 import { landingNames } from '../lib/pages';
 interface Props { slugs: string[]; h2?: string }
 const { slugs, h2 = 'Other pages you might want' } = Astro.props;
 const names = await landingNames();
+const web = new Map(FOOTER_WEB), seo = new Map(FOOTER_SEO);
+const label = (s: string) =>
+  web.has(s) ? `Websites in ${web.get(s)}`
+  : seo.has(s) ? `SEO in ${seo.get(s)}`
+  : s.startsWith('wordpress') ? 'Do you need WordPress?'
+  : names.get(s)!;
 const links = slugs.filter((s) => names.has(s));
 ---
-{links.length > 0 && <section><div class="wrap"><h2 class="h3">{h2}</h2><ul class="chips">{links.map((s) => <li><a href={`/${s}`}>{names.get(s)}</a></li>)}</ul></div></section>}
+{links.length > 0 && <section><div class="wrap"><h2 class="h3">{h2}</h2><ul class="chips">{links.map((s) => <li><a href={`/${s}`}>{label(s)}</a></li>)}</ul></div></section>}

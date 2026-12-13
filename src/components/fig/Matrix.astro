@@ -1,0 +1,14 @@
+---
+/** Which searches are worth the effort: how many people search against how hard it is to win. */
+import Figure from './Figure.astro';
+interface Props { searches: { q: string; demand: number; competition: number }[] }
+const { searches } = Astro.props;
+---
+<Figure cls="fg-matrix" caption="Example searches, placed by judgement rather than measured. We start in the shaded half: searches real customers make that a small business can win. The broad city search comes later, if at all.">
+<div class="fgm-plot">
+ <div class="fgm-easy"><span class="fg-k">Start here</span></div>
+ <span class="fg-k fgm-y">Harder to win</span><span class="fg-k fgm-y2">Easier to win</span>
+ {searches.map((s) => <span class={`fgm-dot${s.competition <= 2.5 ? ' on' : ''}${s.demand > 3 ? ' l' : ''}`} style={`left:${(s.demand - 0.5) * 20}%;bottom:${(s.competition - 0.5) * 20}%`}><i></i>{s.q}</span>)}
+</div>
+<div class="fgm-x"><span class="fg-k">Fewer people search</span><span class="fg-k">More people search</span></div>
+</Figure>

@@ -1,0 +1,6 @@
+---
+/** Frame for an explainer graphic: a paper card and a plain caption under it. */
+interface Props { caption: string; label?: string; cls?: string }
+const { caption, label, cls = '' } = Astro.props;
+---
+<figure class={`fig ${cls}`} aria-label={label}><div class="fig-card"><slot /></div><figcaption>{caption}</figcaption></figure>

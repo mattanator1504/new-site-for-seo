@@ -1,0 +1,18 @@
+---
+/** The three things Google says decide the map box, and which of them monthly work can change. */
+import Figure from './Figure.astro';
+interface Props { category: string; wrong: string; near: string; far: string }
+const { category, wrong, near, far } = Astro.props;
+---
+<Figure cls="fg-mapbox" caption="Google says it ranks the map box on relevance, distance and prominence. Two of the three can be worked on.">
+<div class="fgx-grid">
+ <div class="fgx-col"><span class="fg-k">Relevance</span><p>Does the profile match the search?</p>
+  <div class="fgx-mini"><span class="fgx-chip on">{category}</span><span class="fgx-chip off">{wrong}</span></div>
+  <small>We work on this: category, services, the words you use.</small></div>
+ <div class="fgx-col"><span class="fg-k">Distance</span><p>How far is the business from the person searching?</p>
+  <div class="fgx-mini fgx-rings" aria-hidden="true"><i></i><i></i><i></i><em></em></div>
+  <small>Nobody can change this. {near} won’t show on the map in {far}, but a page can still rank there.</small></div>
+ <div class="fgx-col"><span class="fg-k">Prominence</span><p>How well known and well reviewed is the business?</p>
+  <div class="fgx-mini"><span class="fgx-rev">★★★★★</span><span class="fgx-rev2">Replied</span></div>
+  <small>We work on this: reviews asked for and answered, photos, listings that agree.</small></div>
+</div></Figure>
