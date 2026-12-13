@@ -31,7 +31,7 @@ When someone in Durbanville needs an electrician, they’ll often type “electr
 
 The map box matters just as much. On a local search it sits above the website results, and Google fills it from Business Profiles rather than from websites. Many profiles were set up once and then left alone, with no photos, the wrong category or an old phone number. Customers notice that when they’re choosing who to call, and Google notices it too.
 
-Monthly SEO works on both. Your website gets pages that name the areas you actually cover, and your profile is kept complete and up to date, so the people searching near you can see you’re open for work.
+Monthly SEO works on both. Your website gets pages that name the areas you cover, and your profile is kept complete and up to date, so the people searching near you can see you’re open for work.
 """),
     "monthly": ("What monthly SEO in Cape Town includes", """
 Each month covers the same four things. How much time goes into each one depends on your business and on what the last report showed.

@@ -438,3 +438,4 @@ section.tight{padding:clamp(36px,4vw,56px) 0}
 section.tight .wrap.narrow{max-width:var(--max)}
 section.tight p{font-size:clamp(1.12rem,1.5vw,1.36rem);line-height:1.5;color:var(--ink);max-width:48ch;letter-spacing:-.01em}
 @media (min-width:900px){section.tight .wrap.narrow{display:grid;grid-template-columns:minmax(220px,4fr) minmax(0,8fr);column-gap:clamp(32px,5vw,96px)}section.tight .wrap.narrow>*{grid-column:2}}
+.post-head h1{font-size:clamp(2.4rem,4.4vw,4.2rem);max-width:20ch}
