@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="alternate" type="application/rss+xml" title="Renovo Studio guides" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Renovo Studio blog" href="/feed.xml">
 <style>@font-face{font-family:"Schibsted Grotesk";src:url(/assets/fonts/schibsted-grotesk-latin.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Schibsted Grotesk";src:url(/assets/fonts/schibsted-grotesk-italic-latin.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
 :root{--bg:#f6f5f1;--band:#ecebe6;--card:#fff;--ink:#0b0b0b;--ink2:#2b2b28;--muted:#55554f;--line:rgba(11,11,11,.13);--accent:#17603f;--accent-d:#0f4a30;--accent-soft:#e2eee6;--r:14px;--max:1120px;--g:clamp(18px,4vw,40px)}
@@ -96,8 +96,6 @@ section.tight{padding-top:8px}
 .compare td.old{color:var(--muted)}
 .compare td.new{font-weight:700;color:var(--ink)}
 .compare thead th:last-child{color:var(--accent)}
-.names{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font-size:.9rem;color:var(--muted)}
-.names b{color:var(--ink);font-weight:600;white-space:nowrap}
 .cards.stack{grid-template-columns:1fr}
 
 /* tables */
@@ -110,27 +108,13 @@ thead th{font-size:.85rem;color:var(--muted);font-weight:700}
 tbody th{font-weight:700;width:34%}
 
 /* proof + work */
-.proof{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:1.6em 0}
-.proof-img{border-radius:var(--r)}
-.proof-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.proof-stat dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1em 0}
-.proof-stat dt{font-size:.8rem;color:var(--muted);font-weight:600}
-.proof-stat dd{margin:0;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tiles{list-style:none;padding:0;margin:1.6em 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px 24px}
 .tile{margin:0}
 .tile img{border-radius:6px}
-.tile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:.9em 0 .25em}
-.tile-head h2,.tile-head h3{font-size:1.02rem;letter-spacing:-.01em;margin:0}
-.pill{flex:none;font-size:.74rem;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
+.pill{flex:none;font-size:.8rem;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
 .tile p{font-size:.93rem;color:var(--muted);margin:0 0 .4em}
 .visit{font-weight:700;font-size:.92rem;color:var(--ink)}
-.features{display:grid;gap:clamp(40px,7vw,80px);margin-top:1.6em}
-.feature{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
-.feature:nth-child(even) .feature-media{order:2}
-.feature-media img{border-radius:12px;box-shadow:0 18px 40px rgba(11,11,11,.12)}
-.feature-text p{color:var(--ink2)}
-@media (max-width:760px){.feature{grid-template-columns:1fr}.feature:nth-child(even) .feature-media{order:0}}
 .after-proof{margin-top:-24px;padding-bottom:8px}
 .band + .wrap.after-proof{background:none}
 @media (max-width:760px){.proof{grid-template-columns:1fr}.proof-stat dl{grid-template-columns:1fr 1fr 1fr}}
@@ -165,9 +149,6 @@ tbody th{font-weight:700;width:34%}
 .chips li{margin:0}
 .chips a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:.93rem}
 .chips a:hover{border-color:var(--accent);color:var(--accent)}
-.cta-band{background:var(--ink);color:#f6f5f1}
-.cta-band h2{color:#fff}
-.cta-band p{color:#d9d8d2;font-size:1.08rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:1.2em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .card h3{margin-bottom:.3em}
@@ -213,7 +194,6 @@ h2{font-size:clamp(1.85rem,3.2vw,2.6rem)}
 h1 em,h2 em{font-style:italic;font-weight:700;color:var(--accent)}
 .btn,.btn-2{border-radius:999px}
 .band{background:none}
-.eyebrow{letter-spacing:.12em}
 
 /* hero */
 .crumbs{background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}
@@ -248,7 +228,7 @@ h1 em,h2 em{font-style:italic;font-weight:700;color:var(--accent)}
 .rv{display:grid;gap:22px;min-width:0}
 .rv-stage{position:relative;color:var(--ink)}
 .rv-toast{position:absolute;left:-14px;bottom:-16px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 16px 10px 10px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);opacity:0;z-index:2}
-.rv-toast b{display:block;font-size:.9rem;line-height:1.2}.rv-toast small{display:block;font-size:.74rem;color:var(--muted)}
+.rv-toast b{display:block;font-size:.9rem;line-height:1.2}.rv-toast small{display:block;font-size:.8rem;color:var(--muted)}
 .rv-av{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
 .rv-foot{display:flex;align-items:flex-start;gap:18px}
 .rv-steps{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -280,7 +260,7 @@ h1 em,h2 em{font-style:italic;font-weight:700;color:var(--accent)}
 .rv-nav i{width:3em;height:.4em;border-radius:4px;background:#e6e4dd}
 .rv-pill{margin-left:auto;background:var(--accent);color:#fff;font-size:.72em;font-weight:700;border-radius:999px;padding:.4em 1em}
 .rv-hero{background:#123d2b;color:#fff;padding:1.6em 1.2em 1.4em}
-.rv-hero b{display:block;font-size:1.45em;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.rv-hero b{display:block;font-size:1.45em;font-weight:800;line-height:1.3;letter-spacing:-.02em}
 .rv-hero>span{display:block;font-size:.8em;opacity:.85;margin:.4em 0 1em}
 .rv-btns{display:flex;gap:.5em}
 .rv-btns span{display:inline-flex;align-items:center;gap:.35em;font-size:.76em;font-weight:700;border-radius:999px;padding:.6em 1.1em}
@@ -354,12 +334,12 @@ h1 em,h2 em{font-style:italic;font-weight:700;color:var(--accent)}
 
 /* sections: big plain headings, prose in a right-hand column on wide screens */
 @media (min-width:900px){
- main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow{max-width:var(--max);display:grid;grid-template-columns:minmax(200px,320px) minmax(0,1fr);column-gap:clamp(32px,6vw,88px)}
- main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>*{grid-column:2;min-width:0}
- main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>h2:first-child{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:96px}
- main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>p{max-width:68ch}
+ main section:not(.hero):not(.closer):not(.tight) .wrap.narrow{max-width:var(--max);display:grid;grid-auto-rows:min-content;grid-template-columns:minmax(200px,320px) minmax(0,1fr);column-gap:clamp(32px,6vw,88px)}
+ main section:not(.hero):not(.closer):not(.tight) .wrap.narrow>*{grid-column:2;min-width:0}
+ main section:not(.hero):not(.closer):not(.tight) .wrap.narrow>h2:first-child{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:96px}
+ main section:not(.hero):not(.closer):not(.tight) .wrap.narrow>p{max-width:68ch}
 }
-main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px solid var(--line)}
+main>section:not(.hero):not(.closer)+section:not(.closer){border-top:1px solid var(--line)}
 
 /* ruled content instead of boxes */
 .card,.price,.steps li{background:none;border:0;border-radius:0}
@@ -367,8 +347,6 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 .price{border-top:2px solid var(--ink);padding:18px 0 0}
 .price.featured{border:0;border-top:5px solid var(--accent)}
 .price .amount{font-weight:800;letter-spacing:-.03em}
-.proof-stat{background:none;border:0;border-left:3px solid var(--accent);border-radius:0;padding:4px 0 4px 24px}
-.proof-stat dd{font-weight:800;font-size:clamp(2.2rem,3.8vw,3.2rem);letter-spacing:-.04em}
 .table-wrap{border-radius:0;border-left:0;border-right:0;background:none}
 .chips{gap:6px 22px}
 .chips a{border:0;border-bottom:1px solid currentColor;border-radius:0;background:none;padding:2px 0}
@@ -377,12 +355,6 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 .steps li{padding:18px 0 0}
 .steps li::before{content:counter(s,decimal-leading-zero);display:block;width:auto;height:auto;background:none;border-radius:0;color:var(--accent);font-size:2.2rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin:0 0 10px}
 
-/* closing band */
-.cta-band{background:var(--deep);color:var(--cream)}
-.cta-band h2{color:var(--cream);font-size:clamp(2.2rem,4.6vw,3.6rem)}
-.cta-band p{color:#d3e2d8}
-.cta-band .btn{background:var(--cream);border-color:var(--cream);color:var(--deep)}
-.cta-band .btn:hover{background:#fff;color:var(--deep)}
 .hero-grid:has(.rv) h1{font-size:clamp(2.3rem,4.3vw,3.7rem)}
 .rv-hero{padding:2em 1.2em 1.8em}
 .rv-cards i{height:4.6em}
@@ -399,13 +371,125 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 .frame-bar i{width:9px;height:9px;border-radius:50%;background:#c9c6bd}
 .frame-bar span{margin:0 auto;width:min(60%,260px);background:#fff;border-radius:999px;font-size:.7rem;color:var(--muted);text-align:center;padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frame video,.frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:0;box-shadow:none;background:#f0eee8}
-.feature-media img{box-shadow:none}
 .tile-media{position:relative;border-radius:6px;overflow:hidden}
 .tile-media img{border-radius:0}
 .tile-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
 .tile-media.on video{opacity:1}
 .tile-media{aspect-ratio:16/10;background:#efece4}
 .tile-media img{width:100%;height:100%;object-fit:cover}
+
+/* panels: the two services as big clickable panels */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:1.4em}
+.panel{display:flex;flex-direction:column;gap:12px;min-height:280px;padding:clamp(24px,3vw,36px);border-radius:18px;background:#e7e3d6;color:var(--ink);text-decoration:none;transition:transform .2s}
+.panel:hover{transform:translateY(-3px);color:var(--ink)}
+.panel.dark{background:var(--deep);color:var(--cream)}
+.panel.dark:hover{color:var(--cream)}
+.panel b{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.panel>span:not(.panel-k):not(.panel-go){opacity:.85}
+.panel-go{margin-top:auto;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.panels{grid-template-columns:1fr}.panel{min-height:0}}
+
+/* proof: the numbers, large, in a row */
+
+/* the process as a planner */
+.planner{list-style:none;padding:0;margin:1.6em 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.planner li{margin:0;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.pl-tile{width:72px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(11,11,11,.08),0 10px 24px -14px rgba(11,11,11,.4);text-align:center;position:relative}
+.pl-tile::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:6px;background:radial-gradient(circle,#f5f3ec 2.5px,transparent 3px) 0 0/12px 6px repeat-x}
+.pl-tile small{display:block;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:9px 0 4px}
+.pl-tile b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.04em;padding:6px 4px 8px;line-height:1.1}
+.planner h3{margin:.2em 0 .35em}
+.planner p{margin:0;color:var(--ink2);font-size:.96rem}
+.pl-after{margin:2em 0 0;color:var(--muted)}
+.pl-tile b.word{font-size:1.02rem;padding:12px 4px 13px}
+
+/* a note from Matthew */
+.letter{max-width:640px;margin:0 auto;background:#fff;border-radius:6px;padding:clamp(28px,5vw,56px);box-shadow:0 30px 60px -36px rgba(11,11,11,.35);font-size:1.06rem}
+.letter h2{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.letter p{color:var(--ink2)}
+.sign{display:flex;align-items:center;gap:14px;margin:1.6em 0 0}
+.sign img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.sign b{display:block;font-size:1rem;color:var(--ink)}
+.sign small{display:block;color:var(--muted);font-size:.86rem}
+.note{background:#ebe7da}
+
+/* closing: a two-field enquiry */
+.closer{background:var(--accent-soft)}
+.closer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.closer h2{font-size:clamp(2rem,4vw,3rem)}
+.closer p{color:var(--ink2);font-size:1.08rem}
+.quick{display:grid;gap:14px;background:#fff;border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 50px -30px rgba(11,11,11,.4)}
+.quick label{display:grid;gap:6px;font-weight:700;font-size:.92rem}
+.quick input{font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.quick input:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.quick .btn{justify-self:start;cursor:pointer}
+.quick .small{margin:0}
+@media (max-width:760px){.closer-grid{grid-template-columns:1fr}}
+.planner:has(li:nth-child(4)){grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));column-gap:48px}
+
+/* ---- polish pass (impeccable + taste-skill) ---- */
+:root{--bg:#f4f7f4;--band:#e8efe9;--line:rgba(16,20,15,.12)}
+p,li,figcaption{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+main p{max-width:64ch}
+::selection{background:var(--mint);color:var(--deep)}
+.ic{flex:none;vertical-align:-.15em;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+a:hover>.ic,button:hover>.ic{transform:translateX(3px)}
+.visit:hover>.ic{transform:translate(2px,-2px)}
+.btn:active,.btn-2:active{transform:translateY(1px)}
+.frame-bar span,.rv-chrome span{font-size:max(11px,.72em)}
+.rv-old-bar{letter-spacing:.02em}
+
+/* the showcase: real sites, big */
+.shows{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(32px,4vw,56px) clamp(20px,2.4vw,32px);margin-top:clamp(24px,3vw,40px)}
+.show{grid-column:span 6;min-width:0}
+.shows.n3 .show:not(.big){grid-column:span 4}
+.shows.n1 .show:not(.big){grid-column:span 12}
+.show.big{grid-column:1/-1}
+.show-link{display:block;border-radius:12px;color:inherit;text-decoration:none}
+.show-link .frame{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.show-link:hover .frame{transform:translateY(-4px);box-shadow:0 34px 60px -22px rgba(11,11,11,.38),0 0 0 1px var(--line)}
+.show-link:focus-visible{outline-offset:6px}
+.show-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:16px}
+.show-meta h3,.show-meta h2{margin:0;font-size:1.08rem}
+.show-meta p{margin:0;color:var(--muted);font-size:.95rem}
+.show.big .show-meta h3{font-size:1.3rem}
+.show.big .frame video,.show.big .frame img{aspect-ratio:16/9}
+@media (max-width:760px){.show,.shows.n3 .show:not(.big){grid-column:1/-1}.show.big .frame video,.show.big .frame img{aspect-ratio:16/10}}
+
+/* result: Silver Solutions, as Search Console shows it */
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.result h3{font-size:1.3rem}
+.result p{color:var(--ink2)}
+.gsc{margin:0;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(60,64,67,.25),0 2px 6px 2px rgba(60,64,67,.1);overflow:hidden}
+.gsc-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:16px 20px;border-bottom:1px solid #e0e3e7}
+.gsc-top b{font-size:1rem;font-weight:500;color:#202124}
+.gsc-top span{font-size:.82rem;color:#5f6368}
+.gsc-row{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
+.gsc-m{padding:16px 20px 20px;color:#fff;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}
+.gsc-m.clicks{background:#1967d2}.gsc-m.impr{background:#5e35b1}.gsc-m.pos{background:#b35009}
+.gsc-m dt{font-size:.82rem}
+.gsc-m dd{margin:0;font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.gsc figcaption{padding:10px 20px;font-size:.8rem;color:#5f6368}
+@media (max-width:860px){.result{grid-template-columns:1fr}}
+@media (max-width:420px){.gsc-m{padding:12px 12px 16px}.gsc-m dt{font-size:.8rem}}
+
+/* tiles: the site itself where we have it */
+.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 28px}
+.tile h3,.tile h2{font-size:1.05rem;margin:16px 0 2px}
+.tile p{margin:0 0 .5em;color:var(--muted);font-size:.92rem}
+.tile-media{border-radius:10px;box-shadow:0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .tile-media{transform:translateY(-3px)}
+.tile-media img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .tile-media img{transform:scale(1.025)}
+
+/* panels: a real heading, not a label */
+.panel h3{margin:0;font-size:.95rem;font-weight:700;color:var(--accent)}
+.panel.dark h3{color:var(--mint)}
+.panel{background:var(--band)}
+.note{background:var(--band)}
+.split h2{margin-top:1.8em;margin-bottom:.5em}
+h2+.result{margin-top:clamp(20px,3vw,32px);padding-top:0;border-top:0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "WebPage", "@id": "https://renovostudio.co/website-design-durban#page", "url": "https://renovostudio.co/website-design-durban", "name": "Website Design Durban · From R999, Live in 1–3 Days", "description": "Website design in Durban from R999: a 3–5 page site built in 1–3 days, fixed price agreed first, naming the North Coast, South Coast or inland areas you serve.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/website-design-durban#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/website-design-durban#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://renovostudio.co/websites"}, {"@type": "ListItem", "position": 3, "name": "Website design Durban", "item": "https://renovostudio.co/website-design-durban"}]}, {"@type": "FAQPage", "@id": "https://renovostudio.co/website-design-durban#faq", "mainEntity": [{"@type": "Question", "name": "How much does a website cost in Durban?", "acceptedAnswer": {"@type": "Answer", "text": "A 3–5 page website costs R999, which covers home, about, services and contact. Up to 10 pages costs R1,799. For anything bigger, I quote a fixed price before I start. Every Durban business pays the same, whether you’re in Umhlanga or Amanzimtoti."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Your site is live in 1–3 days once I know what you do, where you work and how people should reach you. Bigger projects usually slow down because of emails going back and forth, and a short brief up front helps avoid that."}}, {"@type": "Question", "name": "What do I need to send you?", "acceptedAnswer": {"@type": "Answer", "text": "Just what you do, the areas you cover, your phone number and any photos or logo you already have. If you sell on quotes, tell me what you need to know to price a job. I write the words for you, and if you don’t have photos of your work yet, we can work around that."}}, {"@type": "Question", "name": "Will my website show up on Google in Durban?", "acceptedAnswer": {"@type": "Answer", "text": "I can’t promise a ranking, because Google decides those. What I can do is build the site so Google can read it easily, with your services and areas written out, which gives it a fair chance for the searches your customers make. If you want to push further after launch, have a look at SEO in Durban."}}, {"@type": "Question", "name": "Do we meet in person?", "acceptedAnswer": {"@type": "Answer", "text": "No. I’m in Cape Town, so we talk on WhatsApp, on a call or by email. It doesn’t slow anything down, and you see the whole site on a link before it goes live."}}, {"@type": "Question", "name": "Can one website cover the North Coast and the South Coast?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you work on both. I write every area you serve into the pages, so someone in Umhlanga or Amanzimtoti can see that you come to them. On the 10 page site, each coast can have a page of its own. If you only cover one side, the site says so clearly, which saves you calls you’d have to turn down."}}, {"@type": "Question", "name": "Do you charge more for Ballito or the South Coast?", "acceptedAnswer": {"@type": "Answer", "text": "No. The prices are the same wherever you are in KwaZulu-Natal: R999 for 3–5 pages and R1,799 for up to 10. Where you work only changes which areas are written on your pages, so a business in Ballito and one in Amanzimtoti pay the same."}}]}, {"@type": "Service", "@id": "https://renovostudio.co/website-design-durban#service", "name": "Website design in Durban", "serviceType": "Website design", "provider": {"@id": "https://renovostudio.co/#org"}, "url": "https://renovostudio.co/website-design-durban", "areaServed": [{"@type": "City", "name": "Durban"}, {"@type": "City", "name": "Umhlanga"}, {"@type": "City", "name": "Ballito"}, {"@type": "City", "name": "Pinetown"}, {"@type": "City", "name": "Amanzimtoti"}], "offers": [{"@type": "Offer", "name": "3–5 pages", "price": "999", "priceCurrency": "ZAR"}, {"@type": "Offer", "name": "Up to 10 pages", "price": "1799", "priceCurrency": "ZAR"}]}]}</script>
 </head>
@@ -413,17 +497,16 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-row">
 <a class="logo" href="/" aria-label="Renovo Studio home"><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio"></a>
-<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul><li><a href="/websites" aria-current="page">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></details><ul class="nav-wide"><li><a href="/websites" aria-current="page">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></nav>
+<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul><li><a href="/websites" aria-current="page">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Blog</a></li></ul></details><ul class="nav-wide"><li><a href="/websites" aria-current="page">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Blog</a></li></ul></nav>
 <a class="btn btn-sm" href="/contact">Get your website started</a>
 </div></header>
 <main id="main">
 <nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/websites">Websites</a></li><li>Website design Durban</li></ol></nav>
 <section class="hero"><div class="wrap hero-grid"><div>
-<p class="eyebrow">Websites for Durban and KZN businesses</p>
 <h1>Website design in Durban, from R999</h1>
 <p class="lede">Your customers in Durban want to know three things fast: what you do, whether you come to their area and how to get a quote. I build websites that answer all of that on the first screen. R999 for 3–5 pages, R1,799 for up to 10, live in 1–3 days.</p>
 <ul class="facts"><li>From <strong>R999</strong></li><li>Live in <strong>1–3 days</strong></li><li><strong>Free hosting</strong> while you’re with me</li></ul>
-<div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
+<div class="btns"><a class="btn" href="/contact">Get your website started <svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
 </div><div class="rv rv-reno" data-rv>
 <div class="rv-stage" role="img" aria-label="Animation: an old, dated website is swept away and replaced by a clean new one, and then a new enquiry comes in.">
  <div class="rv-browser"><div class="rv-chrome"><i></i><i></i><i></i><span>yourbusiness.co.za</span></div>
@@ -431,15 +514,15 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
  <div class="rv-toast"><span class="rv-av"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><b>New enquiry</b><small>From your website</small></span></div>
 </div>
 <div class="rv-foot"><ol class="rv-steps"><li style="--i:0"><b>Before</b><span>Your old site, or none at all</span></li><li style="--i:1"><b>1–3 days</b><span>I rebuild it and write the words</span></li><li style="--i:2"><b>After</b><span>Customers find you and call</span></li></ol><button class="rv-pause" type="button" aria-pressed="false" onclick="var j=this.closest('[data-rv]'),p=j.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play':'Pause'">Pause</button></div>
-</div></div></section><section class="tight"><div class="wrap narrow"><p>Website design in Durban costs R999 for a 3–5 page site or R1,799 for up to 10 pages, and it goes live in 1–3 days. The price is fixed before any work starts. Each site names the areas you serve, from Umhlanga and Ballito to Westville, Pinetown and Amanzimtoti, because people in Durban often add their area when they search.</p><div class="table-wrap glance"><table><caption>Website design in Durban at a glance</caption><tbody><tr><th scope="row">3–5 pages</th><td>R999 · home, about, services, contact</td></tr><tr><th scope="row">Up to 10 pages</th><td>R1,799 · a page per service or area</td></tr><tr><th scope="row">Build time</th><td>1–3 days</td></tr><tr><th scope="row">Areas</th><td>Durban, the North Coast, the South Coast and inland to Westville, Pinetown, Kloof and Hillcrest</td></tr><tr><th scope="row">Meetings</th><td>WhatsApp, a call or email. I’m in Cape Town, same time zone.</td></tr><tr><th scope="row">Hosting</th><td>Free while your site is with me</td></tr></tbody></table></div></div></section><section class="band" id="proof"><div class="wrap">
-<h2>Websites I’ve built, and how one did on Google</h2><p class="lead">Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months.</p>
-<div class="proof"><div class="proof-stat"><p class="tag">Logistics · South Africa · website redesign</p><h3>Silver Solutions Logistics</h3><p>Website redesign with SEO built in. Google Search Console, 16 months from December 2024.</p><dl><div><dt>Clicks from Google</dt><dd>2.11K</dd></div><div><dt>Times shown on Google</dt><dd>60.4K</dd></div><div><dt>Average position</dt><dd>7.2</dd></div></dl><p class="small">Source: Google Search Console.</p></div>
-<img class="proof-img" src="/assets/img/work/silver-solutions-card.webp" srcset="/assets/img/work/silver-solutions-card-480.webp 480w, /assets/img/work/silver-solutions-card.webp 800w" sizes="(min-width: 900px) 520px, 92vw" width="800" height="600" alt="Silver Solutions logo" loading="lazy" decoding="async"></div><ul class="tiles"><li class="tile"><div class="tile-media"><img src="/assets/img/work/browns-picture-hanging-card.webp" srcset="/assets/img/work/browns-picture-hanging-card-480.webp 480w, /assets/img/work/browns-picture-hanging-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Browns Picture Hanging logo" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/assets/video/browns-picture-hanging.mp4" data-hover aria-hidden="true" tabindex="-1"></video></div><div class="tile-head"><h3>Browns Picture Hanging</h3><span class="pill">Website</span></div><p>Website for a Cape Town picture hanging and artwork installation service.</p><a class="visit" href="https://www.brownspicturehanging.co.za/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (Browns Picture Hanging, opens in a new tab)</span></a></li><li class="tile"><div class="tile-media"><img src="/assets/img/work/cape-town-dentist-card.webp" srcset="/assets/img/work/cape-town-dentist-card-480.webp 480w, /assets/img/work/cape-town-dentist-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Cape Town Dentist logo" loading="lazy" decoding="async"></div><div class="tile-head"><h3>Cape Town Dentist</h3><span class="pill">Website</span></div><p>Website for an emergency dental practice in Cape Town.</p></li></ul></div></section><div class="wrap after-proof"><div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div></div><section><div class="wrap narrow"><h2>Why Durban customers ask someone else for a quote</h2><p>If you’re a builder, plumber, pool cleaner or pest control company in Durban, most of your work starts with a quote. Your customer usually opens a few websites, asks a couple of businesses for a price and goes with the one that replies quickly and sounds sure of what the job will cost.</p>
+</div></div></section><section class="tight"><div class="wrap narrow"><p>Website design in Durban costs R999 for a 3–5 page site or R1,799 for up to 10 pages, and it goes live in 1–3 days. The price is fixed before any work starts. Each site names the areas you serve, from Umhlanga and Ballito to Westville, Pinetown and Amanzimtoti, because people in Durban often add their area when they search.</p><div class="table-wrap glance"><table><caption>Website design in Durban at a glance</caption><tbody><tr><th scope="row">3–5 pages</th><td>R999 · home, about, services, contact</td></tr><tr><th scope="row">Up to 10 pages</th><td>R1,799 · a page per service or area</td></tr><tr><th scope="row">Build time</th><td>1–3 days</td></tr><tr><th scope="row">Areas</th><td>Durban, the North Coast, the South Coast and inland to Westville, Pinetown, Kloof and Hillcrest</td></tr><tr><th scope="row">Meetings</th><td>WhatsApp, a call or email. I’m in Cape Town, same time zone.</td></tr><tr><th scope="row">Hosting</th><td>Free while your site is with me</td></tr></tbody></table></div></div></section><section id="proof"><div class="wrap">
+<h2>Websites I’ve built, and how one did on Google</h2><div class="shows n2"><article class="show big"><a class="show-link" href="https://www.brownspicturehanging.co.za/" target="_blank" rel="noopener"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>brownspicturehanging.co.za</span></div><video muted loop playsinline preload="none" poster="/assets/img/work/browns-picture-hanging-preview.webp" data-src="/assets/video/browns-picture-hanging.mp4" data-auto width="960" height="600" aria-label="Browns Picture Hanging website, scrolling down the home page"></video></div><span class="sr">Visit the Browns Picture Hanging website (opens in a new tab)</span></a><div class="show-meta"><h3>Browns Picture Hanging</h3><p>Website for a Cape Town picture hanging and artwork installation service.</p></div></article><article class="show"><a class="show-link" href="https://www.mahnconstruction.com/" target="_blank" rel="noopener"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>mahnconstruction.com</span></div><video muted loop playsinline preload="none" poster="/assets/img/work/mahn-group-preview.webp" data-src="/assets/video/mahn-group.mp4" data-auto width="960" height="600" aria-label="The M.A.H.N Group website, scrolling down the home page"></video></div><span class="sr">Visit the The M.A.H.N Group website (opens in a new tab)</span></a><div class="show-meta"><h3>The M.A.H.N Group</h3><p>Website for a San Antonio builder of custom homes, rentals and commercial projects.</p></div></article><article class="show"><a class="show-link" href="https://www.jbcustomdesign.com/" target="_blank" rel="noopener"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>jbcustomdesign.com</span></div><video muted loop playsinline preload="none" poster="/assets/img/work/jb-custom-design-preview.webp" data-src="/assets/video/jb-custom-design.mp4" data-auto width="960" height="600" aria-label="JB Custom Design website, scrolling down the home page"></video></div><span class="sr">Visit the JB Custom Design website (opens in a new tab)</span></a><div class="show-meta"><h3>JB Custom Design</h3><p>Website for a Las Vegas custom cabinetry and interior design studio.</p></div></article></div>
+<div class="result"><div><h3>Silver Solutions Logistics</h3><p>Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months.</p></div><figure class="gsc"><div class="gsc-top"><b>Performance on Search results</b><span>Silver Solutions Logistics · 16 months from December 2024</span></div><dl class="gsc-row"><div class="gsc-m clicks"><dt>Clicks from Google</dt><dd>2.11K</dd></div><div class="gsc-m impr"><dt>Times shown on Google</dt><dd>60.4K</dd></div><div class="gsc-m pos"><dt>Average position</dt><dd>7.2</dd></div></dl><figcaption>Source: Google Search Console.</figcaption></figure></div>
+</div></section><div class="wrap after-proof"><div class="btns"><a class="btn" href="/contact">Get your website started <svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div></div><section><div class="wrap narrow"><h2>Why Durban customers ask someone else for a quote</h2><p>If you’re a builder, plumber, pool cleaner or pest control company in Durban, most of your work starts with a quote. Your customer usually opens a few websites, asks a couple of businesses for a price and goes with the one that replies quickly and sounds sure of what the job will cost.</p>
 <p>A lot of sites lose that customer early. The phone number sits at the bottom of the page, or the quote form asks for twelve things before it lets them send. Sometimes the form works fine and the message lands in an inbox nobody checks, so the customer hears nothing and phones someone else.</p>
 <p>Location loses people too. Someone in Durban North wants to know you’ll come to Durban North. If your site only says “KZN”, they can’t tell, and they’ll try the next result that mentions their area.</p>
 <p>When I build your Durban website, your areas go near the top of the page and asking for a quote takes about a minute. Your phone number and WhatsApp button stay in view on every screen.</p></div></section><section id="prices"><div class="wrap">
-<h2>Website prices</h2><ul class="prices"><li class="price"><h3>3–5 pages</h3><p class="amount">R999</p><p>Home, about, services and contact. Most small businesses start here.</p><p class="small">Built in 1–3 days · free hosting</p></li><li class="price featured"><h3>Up to 10 pages</h3><p class="amount">R1,799</p><p>Room for a page per service, so each one can show up for its own search.</p><p class="small">Built in 1–3 days · free hosting</p></li><li class="price"><h3>Bigger than 10 pages</h3><p class="amount">Custom quote</p><p>Tell me what you need. You get a fixed price before anything starts.</p><p class="small">Timeline agreed with the quote</p></li></ul><p class="terms">Fixed price, agreed before any work starts. Hosting is free for as long as your site is with me. The same prices wherever you are in South Africa.</p><div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
-</div></section><section class="band"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><h3>Tell me about your business</h3><p>What you do, where you work and how customers should reach you. WhatsApp, email or a quick call, whichever suits you.</p></li><li><h3>Get a quote</h3><p>I’ll suggest how many pages you need and give you a fixed price and a date. Nothing starts until you’re happy with both.</p></li><li><h3>I build it</h3><p>Usually in 1–3 days. I write the words, so all you need to send is photos and a logo if you have them.</p></li><li><h3>Check it and go live</h3><p>You look it over and tell me what to change. Once you’re happy, it goes live.</p></li></ol></div></section><section><div class="wrap narrow"><h2>How people search in Durban</h2><p>Durban is spread out along the coast and up into the hills, so people often search for the part of the city they live in. A homeowner in La Lucia looking for an electrician might type “electrician umhlanga”. Up in Kloof, the search is more likely to be “plumber hillcrest” or “plumber upper highway” than a search for the whole metro.</p>
+<h2>Website prices</h2><ul class="prices"><li class="price"><h3>3–5 pages</h3><p class="amount">R999</p><p>Home, about, services and contact. Most small businesses start here.</p><p class="small">Built in 1–3 days · free hosting</p></li><li class="price featured"><h3>Up to 10 pages</h3><p class="amount">R1,799</p><p>Room for a page per service, so each one can show up for its own search.</p><p class="small">Built in 1–3 days · free hosting</p></li><li class="price"><h3>Bigger than 10 pages</h3><p class="amount">Custom quote</p><p>Tell me what you need. You get a fixed price before anything starts.</p><p class="small">Timeline agreed with the quote</p></li></ul><p class="terms">Fixed price, agreed before any work starts. Hosting is free for as long as your site is with me. The same prices wherever you are in South Africa.</p><div class="btns"><a class="btn" href="/contact">Get your website started <svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
+</div></section><section class="planner-sec"><div class="wrap"><h2>How your week goes</h2><ol class="planner"><li><span class="pl-tile" aria-hidden="true"><small>Day</small><b>1</b></span><div><h3><span class="sr">Day 1: </span>We talk, and you get a price</h3><p>A WhatsApp, a call or an email about what you do, where you work and what you want people to do on the site. You get a fixed price and a date before anything starts.</p></div></li><li><span class="pl-tile" aria-hidden="true"><small>Day</small><b>2</b></span><div><h3><span class="sr">Day 2: </span>I design it and write every word</h3><p>Send photos and your logo if you have them. I build the pages and write the words, with a way to call or message you on every page.</p></div></li><li><span class="pl-tile" aria-hidden="true"><small>Day</small><b>3</b></span><div><h3><span class="sr">Day 3: </span>You check it, and it goes live</h3><p>You look it over on your phone and tell me what to change. Once you’re happy, it goes live on free hosting.</p></div></li></ol><p class="pl-after">After that, if you want more people finding you on Google, that’s what <a href="/seo">SEO</a> is for.</p></div></section><section><div class="wrap narrow"><h2>How people search in Durban</h2><p>Durban is spread out along the coast and up into the hills, so people often search for the part of the city they live in. A homeowner in La Lucia looking for an electrician might type “electrician umhlanga”. Up in Kloof, the search is more likely to be “plumber hillcrest” or “plumber upper highway” than a search for the whole metro.</p>
 <p>Here are the areas most Durban businesses work in, with the kind of search you’d want your site to show up for:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Area</th><th scope="col">Places</th><th scope="col">An example search</th></tr></thead><tbody><tr><th scope="row">North Coast</th><td>Umhlanga, La Lucia, Durban North, Ballito</td><td>pool cleaning umhlanga</td></tr><tr><th scope="row">Central</th><td>Berea, Glenwood, Morningside, the CBD</td><td>dentist glenwood</td></tr><tr><th scope="row">Inland, closer in</th><td>Westville, Pinetown</td><td>accountant westville</td></tr><tr><th scope="row">Upper Highway</th><td>Kloof, Hillcrest</td><td>plumber hillcrest</td></tr><tr><th scope="row">South Coast</th><td>Amanzimtoti and further south</td><td>electrician amanzimtoti</td></tr></tbody></table></div>
 <p>Ballito falls under KwaDukuza rather than eThekwini, but most people still call it the North Coast. If you work there, put Ballito on your site by name, because that’s the word your customers there will type.</p></div></section><section class="band"><div class="wrap narrow"><h2>North Coast, South Coast or inland?</h2><p>Most Durban service businesses don’t cover the whole metro. A pest control company in Pinetown might work in Westville, Kloof and Hillcrest and stop short of Ballito, and that’s perfectly sensible. Your website should say where you go, in plain words, near the top of the page.</p>
@@ -449,7 +532,14 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 <p>You can see the same idea on Browns Picture Hanging, one of the sites shown above. The quote button and WhatsApp are both a tap away, so a customer can ask for a price straight from their phone.</p></div></section><section class="band"><div class="wrap narrow"><h2>Comparing website designers in Durban</h2><p>There are plenty of web designers in Durban, from freelancers to bigger agencies, and their finished sites can look quite similar. What tends to differ is how they price and run the job. These questions help you compare them, and you’re welcome to ask me the same ones:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">A good answer</th></tr></thead><tbody><tr><th scope="row">What does it cost?</th><td>A fixed price in writing, before work starts</td></tr><tr><th scope="row">How long will it take?</th><td>A clear date for when it goes live</td></tr><tr><th scope="row">Who writes the words?</th><td>Included, or clearly priced</td></tr><tr><th scope="row">Will it name my areas?</th><td>Yes, the areas you actually serve</td></tr><tr><th scope="row">Will it work on a phone?</th><td>Checked on a phone before launch</td></tr><tr><th scope="row">Do I see it before it goes live?</th><td>Yes, with a link you can click through</td></tr></tbody></table></div>
 <p>Here’s how I’d answer them. Your site costs R999 or R1,799, and the price is fixed before I start. It goes live in 1–3 days. I write the words, your areas go on the pages and you get a preview link to check before anything goes live.</p></div></section><section><div class="wrap narrow"><h2>Working with me from Durban</h2><p>I’m based in Cape Town and work with businesses all over South Africa, so we’ll talk on WhatsApp, on a call or by email. We’re in the same time zone, and your site is still live in 1–3 days.</p>
-<p>You don’t need to write anything yourself. Tell me what you do, which areas you cover and how people should ask for a quote, and send any photos of your work and your logo if you have one. I write the words, build the pages and send you a link to check on your phone.</p></div></section><section id="faq"><div class="wrap narrow"><h2>Questions from Durban businesses</h2><div class="faq"><details><summary>How much does a website cost in Durban?</summary><div><p>A 3–5 page website costs R999, which covers home, about, services and contact. Up to 10 pages costs R1,799. For anything bigger, I quote a fixed price before I start. Every Durban business pays the same, whether you’re in Umhlanga or Amanzimtoti.</p></div></details><details><summary>How long does it take?</summary><div><p>Your site is live in 1–3 days once I know what you do, where you work and how people should reach you. Bigger projects usually slow down because of emails going back and forth, and a short brief up front helps avoid that.</p></div></details><details><summary>What do I need to send you?</summary><div><p>Just what you do, the areas you cover, your phone number and any photos or logo you already have. If you sell on quotes, tell me what you need to know to price a job. I write the words for you, and if you don’t have photos of your work yet, we can work around that.</p></div></details><details><summary>Will my website show up on Google in Durban?</summary><div><p>I can’t promise a ranking, because Google decides those. What I can do is build the site so Google can read it easily, with your services and areas written out, which gives it a fair chance for the searches your customers make. If you want to push further after launch, have a look at <a href="/seo-durban">SEO in Durban</a>.</p></div></details><details><summary>Do we meet in person?</summary><div><p>No. I’m in Cape Town, so we talk on WhatsApp, on a call or by email. It doesn’t slow anything down, and you see the whole site on a link before it goes live.</p></div></details><details><summary>Can one website cover the North Coast and the South Coast?</summary><div><p>Yes, if you work on both. I write every area you serve into the pages, so someone in Umhlanga or Amanzimtoti can see that you come to them. On the 10 page site, each coast can have a page of its own. If you only cover one side, the site says so clearly, which saves you calls you’d have to turn down.</p></div></details><details><summary>Do you charge more for Ballito or the South Coast?</summary><div><p>No. The prices are the same wherever you are in KwaZulu-Natal: R999 for 3–5 pages and R1,799 for up to 10. Where you work only changes which areas are written on your pages, so a business in Ballito and one in Amanzimtoti pay the same.</p></div></details></div></div></section><section><div class="wrap"><h2 class="h3">Other pages you might want</h2><ul class="chips"><li><a href="/seo-durban">SEO Durban</a></li><li><a href="/website-design-cape-town">Website design Cape Town</a></li><li><a href="/web-design-pretoria">Web design Pretoria</a></li><li><a href="/web-design-sandton">Web design Sandton</a></li><li><a href="/wordpress-website-design-south-africa">WordPress website design</a></li></ul></div></section><section class="cta-band"><div class="wrap narrow"><h2>Tell me about your Durban business</h2><p>What you do and which areas you cover. I’ll come back with the size that fits and the price, before anything starts.</p><div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2 on-dark" href="mailto:matt@renovostudio.co">Email me</a></div></div></section>
+<p>You don’t need to write anything yourself. Tell me what you do, which areas you cover and how people should ask for a quote, and send any photos of your work and your logo if you have one. I write the words, build the pages and send you a link to check on your phone.</p></div></section><section id="faq"><div class="wrap narrow"><h2>Questions from Durban businesses</h2><div class="faq"><details><summary>How much does a website cost in Durban?</summary><div><p>A 3–5 page website costs R999, which covers home, about, services and contact. Up to 10 pages costs R1,799. For anything bigger, I quote a fixed price before I start. Every Durban business pays the same, whether you’re in Umhlanga or Amanzimtoti.</p></div></details><details><summary>How long does it take?</summary><div><p>Your site is live in 1–3 days once I know what you do, where you work and how people should reach you. Bigger projects usually slow down because of emails going back and forth, and a short brief up front helps avoid that.</p></div></details><details><summary>What do I need to send you?</summary><div><p>Just what you do, the areas you cover, your phone number and any photos or logo you already have. If you sell on quotes, tell me what you need to know to price a job. I write the words for you, and if you don’t have photos of your work yet, we can work around that.</p></div></details><details><summary>Will my website show up on Google in Durban?</summary><div><p>I can’t promise a ranking, because Google decides those. What I can do is build the site so Google can read it easily, with your services and areas written out, which gives it a fair chance for the searches your customers make. If you want to push further after launch, have a look at <a href="/seo-durban">SEO in Durban</a>.</p></div></details><details><summary>Do we meet in person?</summary><div><p>No. I’m in Cape Town, so we talk on WhatsApp, on a call or by email. It doesn’t slow anything down, and you see the whole site on a link before it goes live.</p></div></details><details><summary>Can one website cover the North Coast and the South Coast?</summary><div><p>Yes, if you work on both. I write every area you serve into the pages, so someone in Umhlanga or Amanzimtoti can see that you come to them. On the 10 page site, each coast can have a page of its own. If you only cover one side, the site says so clearly, which saves you calls you’d have to turn down.</p></div></details><details><summary>Do you charge more for Ballito or the South Coast?</summary><div><p>No. The prices are the same wherever you are in KwaZulu-Natal: R999 for 3–5 pages and R1,799 for up to 10. Where you work only changes which areas are written on your pages, so a business in Ballito and one in Amanzimtoti pay the same.</p></div></details></div></div></section><section><div class="wrap"><h2 class="h3">Other pages you might want</h2><ul class="chips"><li><a href="/seo-durban">SEO Durban</a></li><li><a href="/website-design-cape-town">Website design Cape Town</a></li><li><a href="/web-design-pretoria">Web design Pretoria</a></li><li><a href="/web-design-sandton">Web design Sandton</a></li><li><a href="/wordpress-website-design-south-africa">WordPress website design</a></li></ul></div></section><section class="closer" id="enquire"><div class="wrap closer-grid">
+<div><h2>Tell me about your Durban business</h2><p>What you do and which areas you cover. I’ll come back with the size that fits and the price, before anything starts.</p><p class="small">Or email <a href="mailto:matt@renovostudio.co">matt@renovostudio.co</a>.</p></div>
+<form class="quick" data-quick action="mailto:matt@renovostudio.co" method="post" enctype="text/plain">
+<label>What you do and where<input name="about" required placeholder="e.g. Electrician in Durbanville"></label>
+<label>Your phone or email<input name="reply" required autocomplete="email"></label>
+<button class="btn" type="submit">Get your website started <svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="small">This opens your email app with your message filled in. Nothing is stored on this website.</p>
+</form></div></section>
 </main>
 <footer class="site-foot"><div class="wrap foot-grid">
 <div><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio" loading="lazy">
@@ -457,8 +547,8 @@ main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px sol
 <ul class="plain"><li><a href="mailto:matt@renovostudio.co">matt@renovostudio.co</a></li></ul></div>
 <div><p class="foot-h">Websites</p><ul class="plain"><li><a href="/website-design-cape-town">Website design Cape Town</a></li><li><a href="/web-design-pretoria">Web design Pretoria</a></li><li><a href="/web-design-sandton">Web design Sandton</a></li><li><a href="/website-design-durban">Website design Durban</a></li><li><a href="/wordpress-website-design-south-africa">Do you need WordPress?</a></li></ul></div>
 <div><p class="foot-h">SEO</p><ul class="plain"><li><a href="/seo-south-africa">SEO South Africa</a></li><li><a href="/seo-cape-town">SEO Cape Town</a></li><li><a href="/seo-johannesburg">SEO Johannesburg</a></li><li><a href="/seo-durban">SEO Durban</a></li></ul></div>
-<div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/work">Work</a></li><li><a href="/about">About Matthew</a></li><li><a href="/blog">Guides</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+<div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/work">Work</a></li><li><a href="/about">About Matthew</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
 </div><div class="wrap foot-base"><p>© 2026 Renovo Studio · Written by Matthew Rissik · Page updated <time datetime="2026-12-13">13 December 2026</time></p></div></footer>
-<script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,hov=matchMedia('(hover: hover)').matches;function play(v){if(rm)return;if(!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else e.target.pause()})},{threshold:.5});document.querySelectorAll('video[data-src]').forEach(function(v){v.addEventListener('playing',function(){v.parentNode.classList.add('on')});if(v.hasAttribute('data-hover')&&hov){var t=v.closest('.tile');t.addEventListener('mouseenter',function(){play(v)});t.addEventListener('mouseleave',function(){v.pause();v.parentNode.classList.remove('on')})}else io.observe(v)})})();</script>
+<script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,hov=matchMedia('(hover: hover)').matches;function play(v){if(rm)return;if(!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else e.target.pause()})},{threshold:.5});document.querySelectorAll('video[data-src]').forEach(function(v){v.addEventListener('playing',function(){v.parentNode.classList.add('on')});if(v.hasAttribute('data-hover')&&hov){var t=v.closest('.tile');t.addEventListener('mouseenter',function(){play(v)});t.addEventListener('mouseleave',function(){v.pause();v.parentNode.classList.remove('on')})}else io.observe(v)})})();</script><script>document.querySelectorAll('form[data-quick]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var a=f.elements.about.value,r=f.elements.reply.value;location.href='mailto:matt@renovostudio.co?subject='+encodeURIComponent('Enquiry: '+a)+'&body='+encodeURIComponent('What we do and where: '+a+'\nReply to: '+r)})});</script>
 </body>
 </html>
