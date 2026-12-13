@@ -235,10 +235,13 @@ def featured_work(limit: int | None = None, heading_level: int = 3) -> str:
     return showcase(limit=limit or 3, heading_level=heading_level)
 
 
-def work_tiles(slugs: list[str] | None = None, heading_level: int = 3) -> str:
+def work_tiles(slugs: list[str] | None = None, heading_level: int = 3, exclude: int = 0) -> str:
     """Every project. A site we have footage of shows the site itself (and plays on
     hover, or in view on touch screens); the rest show their logo."""
     items = [_proj(x) for x in slugs] if slugs else O.PROJECTS
+    if exclude:  # leave out the ones already shown big in the showcase above
+        shown = [x["slug"] for x in O.PROJECTS if x.get("video") and x.get("url")][:exclude]
+        items = [x for x in items if x["slug"] not in shown]
     h = f"h{heading_level}"
     out = []
     for w in items:
@@ -397,15 +400,6 @@ def footer(updated: str = TODAY) -> str:
 </div><div class="wrap foot-base"><p>© {date.today().year} Renovo Studio · Written by Matthew Rissik · Page updated <time datetime="{updated}">{fmt_date(updated)}</time></p></div></footer>'''
 
 
-def breadcrumbs(trail: list[tuple[str, str]]) -> str:
-    if len(trail) < 2:
-        return ""
-    items = []
-    for i, (name, path) in enumerate(trail):
-        last = i == len(trail) - 1
-        items.append(f'<li>{esc(name)}</li>' if last else f'<li><a href="{path}">{esc(name)}</a></li>')
-    return f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{"".join(items)}</ol></nav>'
-
 
 def url_for(path: str) -> str:
     return SITE + ("" if path == "/" else path)
@@ -431,11 +425,6 @@ def schema_graph(page: dict) -> list[dict]:
                "description": page["description"], "isPartOf": {"@id": SITE + "/#website"}, "inLanguage": "en-ZA",
                "about": {"@id": SITE + "/#org"}, "dateModified": page.get("updated", TODAY)}
     graph = [org, person, website, webpage]
-    trail = page.get("trail") or []
-    if len(trail) > 1:
-        graph.append({"@type": "BreadcrumbList", "@id": url + "#crumbs", "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "name": n, "item": url_for(p)} for i, (n, p) in enumerate(trail)]})
-        webpage["breadcrumb"] = {"@id": url + "#crumbs"}
     if page.get("faqs"):
         graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in page["faqs"]]})
@@ -496,7 +485,6 @@ def render(page: dict) -> str:
 <body>
 {header(page.get("nav", ""))}
 <main id="main">
-{breadcrumbs(page.get("trail") or [])}
 {page["body"]}
 </main>
 {footer(page.get("updated", TODAY))}
