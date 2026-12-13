@@ -5,19 +5,19 @@ PAGE = {
     "crumb": "Web design Sandton",
     "service_name": "Web design in Sandton",
     "areas": ["Sandton", "Johannesburg", "Randburg", "Midrand"],
-    "title": "Web Design Sandton · From R600, Live in 1–3 Days",
-    "description": "Web design in Sandton from R600: a 3–5 page website for consultants, firms and service businesses, built in 1–3 days at a fixed price agreed first.",
+    "title": "Web Design Sandton · From R999, Live in 1–3 Days",
+    "description": "Web design in Sandton from R999: a 3–5 page website for consultants, firms and service businesses, built in 1–3 days at a fixed price agreed first.",
     "eyebrow": "Websites for Sandton firms and service businesses",
-    "h1": "Web design in Sandton, from R600",
-    "og_title": "Web design in Sandton, from R600, live in 1–3 days",
-    "lede": "I build websites for Sandton consultants, firms and service businesses that a buyer can compare side by side and still pick you. R600 for 3–5 pages, R1,000 for up to 10, live in 1–3 days.",
+    "h1": "Web design in Sandton, from R999",
+    "og_title": "Web design in Sandton, from R999, live in 1–3 days",
+    "lede": "I build websites for Sandton consultants, firms and service businesses that a buyer can compare side by side and still pick you. R999 for 3–5 pages, R1,799 for up to 10, live in 1–3 days.",
     "search": ("accountant sandton", "Sandton Accountants · Tax and payroll for SMEs"),
     "answer": """
-Web design in Sandton with me costs R600 for a 3–5 page website or R1,000 for up to 10 pages, built in 1–3 days. The price is fixed before any work starts. Bigger sites, like a firm with many partners and practice areas, get a fixed quote first.
+Web design in Sandton with me costs R999 for a 3–5 page website or R1,799 for up to 10 pages, built in 1–3 days. The price is fixed before any work starts. Bigger sites, like a firm with many partners and practice areas, get a fixed quote first.
 """,
     "glance": [
-        ("3–5 pages", "R600 · home, about, services, contact"),
-        ("Up to 10 pages", "R1,000 · a page per service, sector or person"),
+        ("3–5 pages", "R999 · home, about, services, contact"),
+        ("Up to 10 pages", "R1,799 · a page per service, sector or person"),
         ("Build time", "1–3 days"),
         ("Areas", "Sandton, Rivonia, Bryanston, Morningside, Sunninghill, Fourways, plus Rosebank, Randburg and Midrand"),
         ("Meetings", "WhatsApp, a call or email. I’m in Cape Town, same time zone."),
@@ -76,7 +76,7 @@ Randburg has lots of owner-run service businesses. Their customers want to see t
 
 A site that only says “Gauteng” leaves the buyer to work out whether you cover their area. Most won’t bother. They’ll open the next tab.
 """),
-        ("R600 or R1,000 for a Sandton firm?", """
+        ("R999 or R1,799 for a Sandton firm?", """
 It depends on how many different things you sell, and to whom.
 
 A consultant or a small practice with one main service usually fits the 3–5 page site. Home, about, services and contact cover it. The about page carries your name, your background and the kind of clients you work with.
@@ -95,7 +95,7 @@ If partners or directors need to sign off, send them the same link. A preview th
     ],
     "faqs": [
         ("How much does a website cost in Sandton?",
-         "R600 for a 3–5 page website: home, about, services and contact. R1,000 for up to 10 pages, which leaves room for a page per service or sector. For a bigger site, I quote a fixed price before I start. The prices are the same for a Sandton firm as anywhere else in South Africa."),
+         "R999 for a 3–5 page website: home, about, services and contact. R1,799 for up to 10 pages, which leaves room for a page per service or sector. For a bigger site, I quote a fixed price before I start. The prices are the same for a Sandton firm as anywhere else in South Africa."),
         ("How long does it take?",
          "1–3 days once I have what I need: what you do, who for and how people should reach you. On a firm’s website, sign-off is usually the slowest step. A shared preview link helps the partners agree faster."),
         ("What do I need to send you?",

@@ -5,19 +5,19 @@ PAGE = {
     "crumb": "Website design Cape Town",
     "service_name": "Website design in Cape Town",
     "areas": ["Cape Town", "Southern Suburbs", "Northern Suburbs", "Atlantic Seaboard", "City Bowl", "Helderberg", "West Coast"],
-    "title": "Website Design Cape Town · From R600, Live in 1–3 Days",
-    "description": "Website design in Cape Town from R600: a 3–5 page site live in 1–3 days, fixed price agreed first, with the suburbs you serve written into every page.",
+    "title": "Website Design Cape Town · From R999, Live in 1–3 Days",
+    "description": "Website design in Cape Town from R999: a 3–5 page site live in 1–3 days, fixed price agreed first, with the suburbs you serve written into every page.",
     "eyebrow": "Websites for Cape Town businesses",
-    "h1": "Website design in Cape Town, from R600",
-    "og_title": "Website design in Cape Town, from R600, live in 1–3 days",
-    "lede": "I build websites for Cape Town businesses that say what you do, which suburbs you cover and how to reach you. R600 for 3–5 pages, R1,000 for up to 10, live in 1–3 days.",
+    "h1": "Website design in Cape Town, from R999",
+    "og_title": "Website design in Cape Town, from R999, live in 1–3 days",
+    "lede": "I build websites for Cape Town businesses that say what you do, which suburbs you cover and how to reach you. R999 for 3–5 pages, R1,799 for up to 10, live in 1–3 days.",
     "search": ("plumber durbanville", "Plumber in Durbanville · Call or WhatsApp"),
     "answer": """
-Website design in Cape Town costs R600 for a 3–5 page site or R1,000 for up to 10 pages, and the site goes live in 1–3 days. You get a fixed price before any work starts. I’m based in Cape Town, and I write the parts of the city you serve into the pages, because that’s how people here search.
+Website design in Cape Town costs R999 for a 3–5 page site or R1,799 for up to 10 pages, and the site goes live in 1–3 days. You get a fixed price before any work starts. I’m based in Cape Town, and I write the parts of the city you serve into the pages, because that’s how people here search.
 """,
     "glance": [
-        ("3–5 pages", "R600 · home, about, services, contact"),
-        ("Up to 10 pages", "R1,000 · a page per service or area"),
+        ("3–5 pages", "R999 · home, about, services, contact"),
+        ("Up to 10 pages", "R1,799 · a page per service or area"),
         ("Build time", "1–3 days"),
         ("Areas", "Southern and Northern Suburbs, Atlantic Seaboard, City Bowl, Helderberg, West Coast"),
         ("Meetings", "WhatsApp, a call or email. I’m in Cape Town too."),
@@ -75,7 +75,7 @@ There’s no shortage of web designers in Cape Town, and most of them can make a
 4. What’s the price, and is it fixed before you start?
 5. When will it be live?
 
-My answers: the site is there to get you calls and enquiries. I write the words. Your areas go on the pages that matter. It’s R600 or R1,000, fixed before anything starts. It goes live in 1–3 days.
+My answers: the site is there to get you calls and enquiries. I write the words. Your areas go on the pages that matter. It’s R999 or R1,799, fixed before anything starts. It goes live in 1–3 days.
 
 One small thing worth watching for. If a quote arrives as a PDF with a cover page, a mission statement and the price hidden on page nine, that’s a good preview of how the project will feel.
 """),
@@ -87,7 +87,7 @@ You don’t need to write anything. Tell me what you do, the areas you cover and
     ],
     "faqs": [
         ("How much does website design cost in Cape Town?",
-         "R600 for a 3–5 page website: home, about, services and contact. R1,000 for up to 10 pages, which gives each service or area its own page. Bigger than that, I quote a fixed price before I start. The prices are the same in Durbanville, Constantia or Somerset West."),
+         "R999 for a 3–5 page website: home, about, services and contact. R1,799 for up to 10 pages, which gives each service or area its own page. Bigger than that, I quote a fixed price before I start. The prices are the same in Durbanville, Constantia or Somerset West."),
         ("How long does a website take?",
          "1–3 days once I have what I need: what you do, where you work and how people should reach you. Most delays on bigger projects come from emails going back and forth. A short brief keeps that to a minimum."),
         ("What do I need to send you?",

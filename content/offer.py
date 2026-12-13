@@ -5,18 +5,19 @@ in blockers(), and the copy is written around it.
 """
 
 SITE_URL = "https://renovostudio.co"
-EMAIL = "matthew@matthewrissik.com"   # ⚠ public address from matthewrissik.com. Swap for a Renovo address if there is one.
+EMAIL = "matt@renovostudio.co"   # ⚠ mailbox being set up by Matthew
 WHATSAPP = None                        # ⚠ digits only, e.g. "27821234567". When set, every CTA becomes one tap to WhatsApp.
-SEO_PRICE_ZAR = None                   # ⚠ monthly SEO price. Until set, pages say the price comes before anything starts.
+SEO_PRICE_ZAR = 600                    # SEO from R600 a month (Matthew, 13 Dec 2026)
 SEO_MIN_TERM = None                    # ⚠ minimum term for SEO, e.g. "3 months".
-R600_INCLUDES = None                   # ⚠ hosting? domain? edits after launch? who owns it? Unanswered: no copy about it.
+HOSTING = "R49 a month"                # Matthew, 13 Dec 2026: the price includes hosting; hosting is R49 a month
+PRICE_INCLUDES = None                  # ⚠ domain? edits after launch? who owns it? Unanswered: no copy about those.
 US_CHARTS_OK = False                   # ⚠ Extreme Makeover / JB Custom Design / Wayland numbers stay off until confirmed.
 
 CTA = "Get your website started"
 
-ORG_DESCRIPTION = ("Website design and SEO for South African small businesses. Websites from R600, "
+ORG_DESCRIPTION = ("Website design and SEO for South African small businesses. Websites from R999, "
                    "built in 1–3 days at a fixed price agreed before any work starts.")
-OG_SUB = "Renovo Studio · websites from R600, live in 1–3 days"
+OG_SUB = "Renovo Studio · websites from R999, live in 1–3 days"
 ORG_SAME_AS: list[str] = []            # add Google Business Profile, Clutch, GoodFirms etc. as they go live
 PERSON_SAME_AS = [
     "https://matthewrissik.com",
@@ -27,11 +28,11 @@ PERSON_SAME_AS = [
 ]
 
 PACKAGES = [
-    {"name": "3–5 pages", "price": "R600", "amount": 600, "what": "Home, about, services and contact. Most small businesses start here.", "time": "Built in 1–3 days"},
-    {"name": "Up to 10 pages", "price": "R1,000", "amount": 1000, "what": "Room for a page per service, so each one can show up for its own search.", "time": "Built in 1–3 days", "featured": True},
+    {"name": "3–5 pages", "price": "R999", "amount": 999, "what": "Home, about, services and contact. Most small businesses start here.", "time": "Built in 1–3 days · hosting R49 a month"},
+    {"name": "Up to 10 pages", "price": "R1,799", "amount": 1799, "what": "Room for a page per service, so each one can show up for its own search.", "time": "Built in 1–3 days · hosting R49 a month", "featured": True},
     {"name": "Bigger than 10 pages", "price": "Custom quote", "amount": None, "what": "Tell me what you need. You get a fixed price before anything starts.", "time": "Timeline agreed with the quote"},
 ]
-TERMS = "Fixed price, agreed before any work starts. The same prices wherever you are in South Africa."
+TERMS = "Fixed price, agreed before any work starts. Hosting is R49 a month. The same prices wherever you are in South Africa."
 
 STEPS = [
     ("Message me", "Tell me what your business does, where you work and how people should reach you."),
@@ -47,8 +48,8 @@ SEO_STEPS = [
     ("You get a report", "What I did, what went live and what Google Search Console shows. Every month."),
 ]
 
-WEB_FACTS = ["From **R600**", "Live in **1–3 days**", "Fixed price, agreed first"]
-SEO_FACTS = ["Price agreed **before** anything starts", "A report every month", "No ranking promises, just the work"]
+WEB_FACTS = ["From **R999**", "Live in **1–3 days**", "Fixed price, agreed first"]
+SEO_FACTS = ["From **R600** a month", "Exact price agreed **before** anything starts", "A report every month"]
 
 SILVER = {
     "name": "Silver Solutions Logistics",
@@ -75,7 +76,7 @@ FOOTER_WEB = [
     ("web-design-pretoria", "Web design Pretoria"),
     ("web-design-sandton", "Web design Sandton"),
     ("website-design-durban", "Website design Durban"),
-    ("wordpress-website-design-south-africa", "WordPress websites"),
+    ("wordpress-website-design-south-africa", "Do you need WordPress?"),
 ]
 FOOTER_SEO = [
     ("seo-south-africa", "SEO South Africa"),
@@ -89,16 +90,15 @@ def blockers() -> list[str]:
     out = []
     if not WHATSAPP:
         out.append("WhatsApp number (content/offer.py WHATSAPP). CTAs point to /contact and email until it's set.")
-    if EMAIL == "matthew@matthewrissik.com":
-        out.append("Email: using matthew@matthewrissik.com. Confirm, or give a Renovo address.")
-    if not R600_INCLUDES:
-        out.append("What R600 includes (hosting, domain, edits after launch, ownership). FAQs about it are left out.")
+    out.append("Email matt@renovostudio.co must be receiving mail before launch.")
+    if not PRICE_INCLUDES:
+        out.append("What the website price includes besides hosting (domain, edits after launch, ownership). No copy about those yet.")
+    out.append("Hosting: pages say 'Hosting is R49 a month'. Confirm that's monthly and separate from the build price.")
     if not SEO_PRICE_ZAR:
         out.append("SEO monthly price. SEO pages say the price comes before anything starts.")
     if not SEO_MIN_TERM:
         out.append("SEO minimum term. Not mentioned on SEO pages yet.")
     if not US_CHARTS_OK:
         out.append("US Search Console charts (Extreme Makeover, JB Custom Design, Wayland). Not shown.")
-    out.append("SA/UK spelling is used (colour, optimise, enquiry). Confirm.")
     out.append("Matthew adds 301s on matthewrissik.com only after each page here is live.")
     return out

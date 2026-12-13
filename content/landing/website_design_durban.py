@@ -5,19 +5,19 @@ PAGE = {
     "crumb": "Website design Durban",
     "service_name": "Website design in Durban",
     "areas": ["Durban", "Umhlanga", "Ballito", "Pinetown", "Amanzimtoti"],
-    "title": "Website Design Durban · From R600, Live in 1–3 Days",
-    "description": "Website design in Durban from R600: a 3–5 page site built in 1–3 days, fixed price agreed first, naming the North Coast, South Coast or inland areas you serve.",
+    "title": "Website Design Durban · From R999, Live in 1–3 Days",
+    "description": "Website design in Durban from R999: a 3–5 page site built in 1–3 days, fixed price agreed first, naming the North Coast, South Coast or inland areas you serve.",
     "eyebrow": "Websites for Durban and KZN businesses",
-    "h1": "Website design in Durban, from R600",
-    "og_title": "Website design in Durban, from R600, live in 1–3 days",
-    "lede": "I build websites for Durban businesses that say what you do, which side of the city you cover and how to ask for a quote. R600 for 3–5 pages, R1,000 for up to 10, live in 1–3 days.",
+    "h1": "Website design in Durban, from R999",
+    "og_title": "Website design in Durban, from R999, live in 1–3 days",
+    "lede": "I build websites for Durban businesses that say what you do, which side of the city you cover and how to ask for a quote. R999 for 3–5 pages, R1,799 for up to 10, live in 1–3 days.",
     "search": ("pool cleaning umhlanga", "Pool Cleaning in Umhlanga · Free quote"),
     "answer": """
-Website design in Durban costs R600 for a 3–5 page site or R1,000 for up to 10 pages, and it goes live in 1–3 days. The price is fixed before any work starts. Each site names the areas you serve, from Umhlanga and Ballito to Westville, Pinetown and Amanzimtoti, because Durban people search by area.
+Website design in Durban costs R999 for a 3–5 page site or R1,799 for up to 10 pages, and it goes live in 1–3 days. The price is fixed before any work starts. Each site names the areas you serve, from Umhlanga and Ballito to Westville, Pinetown and Amanzimtoti, because Durban people search by area.
 """,
     "glance": [
-        ("3–5 pages", "R600 · home, about, services, contact"),
-        ("Up to 10 pages", "R1,000 · a page per service or area"),
+        ("3–5 pages", "R999 · home, about, services, contact"),
+        ("Up to 10 pages", "R1,799 · a page per service or area"),
         ("Build time", "1–3 days"),
         ("Areas", "Durban, the North Coast, the South Coast and inland to Westville, Pinetown, Kloof and Hillcrest"),
         ("Meetings", "WhatsApp, a call or email. I’m in Cape Town, same time zone."),
@@ -53,7 +53,7 @@ Most Durban service businesses don’t cover the whole metro. A pest control com
 
 Naming your areas does two jobs. It tells Google which searches you belong in. It also stops calls from people you can’t help, which saves you a few awkward “sorry, we don’t come out that far” conversations.
 
-On the R600 site, your areas go on the home page and the services page. On the R1,000 site, your two busiest areas can each have their own page. A North Coast page that talks about Umhlanga, La Lucia and Ballito will read better to someone in Umhlanga than a page that lists 30 suburbs in a row.
+On the R999 site, your areas go on the home page and the services page. On the R1,799 site, your two busiest areas can each have their own page. A North Coast page that talks about Umhlanga, La Lucia and Ballito will read better to someone in Umhlanga than a page that lists 30 suburbs in a row.
 """),
         ("A quote form people actually finish", """
 People want a rough price before they want a conversation. A good quote form gets them there quickly and gives you what you need to price the job. Here’s what I put on a Durban site that sells on quotes:
@@ -78,7 +78,7 @@ You’ll find plenty of options in Durban, from people working on their own to l
 | Will it work on a phone? | Tested on a phone, not only a big screen |
 | Do I see it before it goes live? | Yes, with a link you can click through |
 
-My answers: R600 or R1,000, fixed first. 1–3 days. I write the words. Your areas go on the pages. You get a preview link before anything goes live.
+My answers: R999 or R1,799, fixed first. 1–3 days. I write the words. Your areas go on the pages. You get a preview link before anything goes live.
 """),
         ("Working with me from Durban", """
 I’m based in Cape Town and work with businesses across South Africa. We talk on WhatsApp, a call or email. Same time zone, and the site is still live in 1–3 days.
@@ -88,7 +88,7 @@ You don’t need to write anything. Tell me what you do, the areas you cover and
     ],
     "faqs": [
         ("How much does a website cost in Durban?",
-         "R600 for a 3–5 page website: home, about, services and contact. R1,000 for up to 10 pages. Bigger than that, I quote a fixed price before I start. The prices are the same for every Durban business, whether you’re in Umhlanga or Amanzimtoti."),
+         "R999 for a 3–5 page website: home, about, services and contact. R1,799 for up to 10 pages. Bigger than that, I quote a fixed price before I start. The prices are the same for every Durban business, whether you’re in Umhlanga or Amanzimtoti."),
         ("How long does it take?",
          "1–3 days once I have what I need: what you do, where you work and how people should reach you. Most delays on bigger projects come from emails going back and forth. A short brief avoids most of them."),
         ("What do I need to send you?",
@@ -100,7 +100,7 @@ You don’t need to write anything. Tell me what you do, the areas you cover and
         ("Can one website cover the North Coast and the South Coast?",
          "Yes, if you work on both. I write every area you serve into the pages, so someone in Umhlanga or Amanzimtoti can see you come to them. On the 10 page site, each coast can have its own page. If you only cover one side, the site says that clearly, which saves you calls you’d have to turn down."),
             ('Do you charge more for Ballito or the South Coast?',
-         'No. The prices are the same wherever you are in KwaZulu-Natal: R600 for 3–5 pages and R1,000 for up to 10. Where you work changes the areas written on your pages, not the price. A business in Ballito and one in Amanzimtoti pay the same.'),
+         'No. The prices are the same wherever you are in KwaZulu-Natal: R999 for 3–5 pages and R1,799 for up to 10. Where you work changes the areas written on your pages, not the price. A business in Ballito and one in Amanzimtoti pay the same.'),
     ],
     "faq_h2": "Questions from Durban businesses",
     "related": ["seo-durban", "website-design-cape-town", "web-design-pretoria", "web-design-sandton", "wordpress-website-design-south-africa"],

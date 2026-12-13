@@ -10,6 +10,11 @@
 - One primary keyword per page, never reused: `content-guide/used-keywords.md` (generated).
 - After writing: apply the `humanizer` skill, then `python3 -I tools/watermark-cleaner/inspect_text.py <file>` and `score_stylometry.py <file> --explain` (exit 1 = rewrite).
 
+## Prices (South African clients only)
+- Websites R999 (3–5 pages) and R1,799 (up to 10), custom above that. Hosting R49 a month. SEO from R600 a month. All in `content/offer.py`.
+- These rand prices are for SA clients and appear **only on SA pages**. A landing page is SA by default; for a page aimed at anyone else set `"market": "intl"` (and its own `"facts"`), and the build leaves out the price cards, hosting row, rand facts and price schema.
+- The platform isn't WordPress and doesn't matter to clients. Never say sites are built on WordPress.
+
 ## Building
 - Pages are generated. Edit `content/` (core pages in `content/core.py`, landing pages in `content/landing/*.py`, guides in `content/blog/*.py`), never the HTML.
 - `python3 tools/build.py` writes every page, `sitemap.xml`, `robots.txt`, `llms.txt`, `feed.xml` and OG images (`assets/img/og/`).

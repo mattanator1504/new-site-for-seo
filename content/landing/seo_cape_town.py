@@ -5,7 +5,7 @@ PAGE = {
     "crumb": "SEO Cape Town",
     "service_name": "SEO in Cape Town",
     "areas": ["Cape Town", "Bellville", "Durbanville", "Somerset West"],
-    "title": "SEO Company Cape Town · Monthly SEO, Price Agreed First",
+    "title": "SEO Company Cape Town · From R600 a Month",
     "description": "SEO company in Cape Town: monthly area pages, Google Business Profile work for the map box, technical fixes and a report. Price agreed before anything starts.",
     "eyebrow": "SEO for Cape Town businesses",
     "h1": "SEO company in Cape Town, area by area",
@@ -18,7 +18,7 @@ SEO for a Cape Town business is monthly work, and rankings for searches other bu
     "glance": [
         ("Each month", "Area and service pages, technical fixes, Google Business Profile updates"),
         ("Areas", "Southern and Northern Suburbs, Atlantic Seaboard, City Bowl, Helderberg, Blouberg, South Peninsula"),
-        ("Price", "Agreed per month, before anything starts"),
+        ("Price", "From R600 a month, exact price agreed before anything starts"),
         ("Report", "Monthly, with Google Search Console numbers"),
         ("Where I am", "Cape Town. We talk on WhatsApp, a call or email."),
     ],
@@ -48,7 +48,7 @@ Pages that crawl along on mobile data, broken links, missing page titles, pages 
 ### A report every month
 What I did, which pages went live, and what Google Search Console shows: how often your site appeared, how many people clicked, and which searches they used.
 
-The monthly price is agreed before anything starts. It depends on how many services and areas you want covered and how much the site needs fixing first. I don’t promise rankings. I promise the work, and the report shows it.
+The monthly price is agreed before anything starts. SEO starts from R600 a month. The exact price depends on how many services and areas you want covered and how much the site needs fixing first. I don’t promise rankings. I promise the work, and the report shows it.
 """),
     "sections": [
         ("How Cape Town searches, area by area", """
@@ -97,13 +97,13 @@ We talk on WhatsApp, a call or email, and meetings are online. Nobody has to sit
         ("How long does SEO take in Cape Town?",
          "Expect months, not weeks. Google can pick up a new page within days, and a filled-in Business Profile often starts showing in the map box before the website climbs. Ranking for a search other Cape Town businesses want takes steady work over several months. Each report shows what moved and what didn’t."),
         ("How much does SEO cost in Cape Town?",
-         "It depends on how many services and areas you want covered and how much the site needs fixing first. A plumber who covers the Northern Suburbs needs less than a clinic with branches in three areas. You get the monthly price before any work starts."),
+         "SEO starts from R600 a month. The exact price depends on how many services and areas you want covered and how much the site needs fixing first. A plumber who covers the Northern Suburbs needs less than a clinic with branches in three areas. You get the monthly price before any work starts."),
         ("Do you guarantee rankings?",
          "No. Google decides who ranks, and it changes how it decides all the time. A company that guarantees page one has usually picked a search nobody makes, so it can point at it in the report. I promise the work each month and show you what Search Console says about it."),
         ("Should I do SEO or Google Ads in Cape Town?",
          "Ads put you at the top from the day they go live and stop the day you stop paying. SEO is slower, and the pages keep working once they’re built. If you need calls this month, run ads. Many businesses run a small ads budget while SEO builds up."),
         ("Can you do SEO on my existing website?",
-         "Usually, yes. I look at the site first and tell you what I’d fix, in order. If it’s too slow or too thin to fix sensibly, I’ll tell you that too. A [new website](/websites) from R600 can cost less than months of patching an old one."),
+         "Usually, yes. I look at the site first and tell you what I’d fix, in order. If it’s too slow or too thin to fix sensibly, I’ll tell you that too. A [new website](/websites) from R999 can cost less than months of patching an old one."),
         ("Can I show up in the map box all over Cape Town?",
          "Not everywhere. The map box leans heavily on distance, so a business in Bellville will rarely appear there for a search in Muizenberg. Good area pages can still rank in the normal results across the city. Most businesses do better by winning the map box near them and letting their pages cover the rest."),
     ],

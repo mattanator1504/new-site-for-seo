@@ -5,19 +5,19 @@ PAGE = {
     "crumb": "Web design Pretoria",
     "service_name": "Web design in Pretoria",
     "areas": ["Pretoria", "Centurion"],
-    "title": "Web Design Pretoria · From R600, Live in 1–3 Days",
-    "description": "Web design in Pretoria from R600: a 3–5 page website built in 1–3 days, fixed price agreed first, with your suburbs written into the pages people search.",
+    "title": "Web Design Pretoria · From R999, Live in 1–3 Days",
+    "description": "Web design in Pretoria from R999: a 3–5 page website built in 1–3 days, fixed price agreed first, with your suburbs written into the pages people search.",
     "eyebrow": "Websites for Pretoria and Centurion businesses",
-    "h1": "Web design in Pretoria, from R600",
-    "og_title": "Web design in Pretoria, from R600, live in 1–3 days",
-    "lede": "I build websites for Pretoria and Centurion businesses that say what you do, which suburbs you cover and how to reach you. R600 for 3–5 pages, R1,000 for up to 10, live in 1–3 days.",
+    "h1": "Web design in Pretoria, from R999",
+    "og_title": "Web design in Pretoria, from R999, live in 1–3 days",
+    "lede": "I build websites for Pretoria and Centurion businesses that say what you do, which suburbs you cover and how to reach you. R999 for 3–5 pages, R1,799 for up to 10, live in 1–3 days.",
     "search": ("plumber pretoria east", "Plumber in Pretoria East · Call today"),
     "answer": """
-A website for a Pretoria business costs R600 for 3–5 pages or R1,000 for up to 10 pages, and it goes live in 1–3 days. The price is fixed before any work starts. Each site names the suburbs you work in, because that’s how people in Pretoria search.
+A website for a Pretoria business costs R999 for 3–5 pages or R1,799 for up to 10 pages, and it goes live in 1–3 days. The price is fixed before any work starts. Each site names the suburbs you work in, because that’s how people in Pretoria search.
 """,
     "glance": [
-        ("3–5 pages", "R600 · home, about, services, contact"),
-        ("Up to 10 pages", "R1,000 · a page per service or area"),
+        ("3–5 pages", "R999 · home, about, services, contact"),
+        ("Up to 10 pages", "R1,799 · a page per service or area"),
         ("Build time", "1–3 days"),
         ("Areas", "Pretoria, Pretoria East, Centurion, Pretoria North and the rest of Tshwane"),
         ("Meetings", "WhatsApp, a call or email. I’m in Cape Town, same time zone."),
@@ -55,7 +55,7 @@ Centurion sits between Pretoria and Johannesburg, and many businesses there serv
 
 The same goes for Midrand if you cover it. Midrand sits between Centurion and Johannesburg, and people there search for Midrand by name too. A Centurion business that only says “Gauteng” is relying on Google to guess. Google is good at a lot of things, but guessing what you meant isn’t one I’d bet the phone on.
 """),
-        ("What R1,000 buys a Pretoria business", """
+        ("What R1,799 buys a Pretoria business", """
 Here’s an example of how a 10 page site could be laid out for a plumber in Pretoria East. It’s an example, not a client.
 
 | Page | What it’s for |
@@ -71,7 +71,7 @@ Here’s an example of how a 10 page site could be laid out for a plumber in Pre
 | Reviews and photos | Proof from jobs you’ve done |
 | Contact | Phone, WhatsApp, email, the areas you cover |
 
-The 3–5 page site for R600 puts all your services on one services page. That works well if you do one or two things. If you do five, the 10 page site gives each one its own chance on Google.
+The 3–5 page site for R999 puts all your services on one services page. That works well if you do one or two things. If you do five, the 10 page site gives each one its own chance on Google.
 """),
         ("What the first screen should say", """
 The first screen is the part of your home page someone sees before they scroll. On a phone, that’s about two sentences and a button. It decides whether they stay.
@@ -97,7 +97,7 @@ You don’t need to write anything. Tell me what you do, the areas you cover and
     ],
     "faqs": [
         ("How much does a website cost in Pretoria?",
-         "R600 for a 3–5 page website: home, about, services and contact. R1,000 for up to 10 pages. Bigger than that, I quote a fixed price before I start. The prices are the same for every Pretoria and Centurion business."),
+         "R999 for a 3–5 page website: home, about, services and contact. R1,799 for up to 10 pages. Bigger than that, I quote a fixed price before I start. The prices are the same for every Pretoria and Centurion business."),
         ("How long does it take?",
          "1–3 days once I have what I need: what you do, where you work and how people should reach you. Most of the waiting on bigger projects is emails going back and forth. A short brief doesn’t have that problem."),
         ("What do I need to send you?",
@@ -107,7 +107,7 @@ You don’t need to write anything. Tell me what you do, the areas you cover and
         ("Do we meet in person?",
          "No. I’m in Cape Town, so we talk on WhatsApp, a call or email. It doesn’t slow anything down, and you see the site before it goes live."),
         ("Do you charge more for Centurion or Pretoria North?",
-         "No. The prices are the same wherever you are: R600 for 3–5 pages and R1,000 for up to 10. Where you work changes the words on your pages, not the price."),
+         "No. The prices are the same wherever you are: R999 for 3–5 pages and R1,799 for up to 10. Where you work changes the words on your pages, not the price."),
         ("Can my website cover Pretoria East and Centurion?",
          "Yes. I write every area you serve into the pages, so someone searching for Centurion or Pretoria East sees that you work there. On the 10 page site, your main area can get its own page."),
     ],

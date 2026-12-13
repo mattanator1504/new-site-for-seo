@@ -250,7 +250,7 @@ def schema_graph(page: dict) -> list[dict]:
            "logo": SITE + "/assets/img/renovo-logo.png", "email": O.EMAIL,
            "description": O.ORG_DESCRIPTION, "founder": {"@id": SITE + "/#matthew"},
            "areaServed": {"@type": "Country", "name": "South Africa"},
-           "knowsAbout": ["Website design", "WordPress", "Search engine optimisation", "Local SEO"]}
+           "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}
     if O.ORG_SAME_AS:
         org["sameAs"] = O.ORG_SAME_AS
     if O.WHATSAPP:
@@ -279,10 +279,13 @@ def schema_graph(page: dict) -> list[dict]:
         s = {"@type": "Service", "@id": url + "#service", "name": sv["name"], "serviceType": sv["type"],
              "provider": {"@id": SITE + "/#org"}, "url": url,
              "areaServed": [{"@type": sv.get("area_type", "City"), "name": a} for a in sv["areas"]]}
-        if sv["type"] == "Website design":
+        if page.get("market", "za") != "za":
+            pass
+        elif sv["type"] == "Website design":
             s["offers"] = [{"@type": "Offer", "name": p["name"], "price": str(p["amount"]), "priceCurrency": "ZAR"} for p in O.PACKAGES if p.get("amount")]
         elif O.SEO_PRICE_ZAR:
-            s["offers"] = {"@type": "Offer", "price": str(O.SEO_PRICE_ZAR), "priceCurrency": "ZAR"}
+            s["offers"] = {"@type": "Offer", "priceCurrency": "ZAR", "priceSpecification": {
+                "@type": "UnitPriceSpecification", "minPrice": O.SEO_PRICE_ZAR, "priceCurrency": "ZAR", "unitText": "MONTH"}}
         graph.append(s)
     if page.get("post"):
         p = page["post"]
@@ -338,20 +341,25 @@ def render(page: dict) -> str:
 def landing_body(p: dict) -> str:
     """The anatomy from the brief, section 6."""
     seo = p["kind"] == "seo"
+    za = p.get("market", "za") == "za"   # SA prices, hosting and rands only on SA pages
     label = "Ask me about SEO" if seo else O.CTA
+    facts = (O.SEO_FACTS if seo else O.WEB_FACTS) if za else p.get("facts", [])
+    glance_rows = list(p["glance"]) + ([("Hosting", O.HOSTING)] if za and not seo and not any(r[0] == "Hosting" for r in p["glance"]) else [])
     hero = f'''<section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">{esc(p["eyebrow"])}</p>
 <h1>{esc(p["h1"])}</h1>
 <p class="lede">{inline(p["lede"])}</p>
-<ul class="facts">{"".join(f"<li>{inline(f)}</li>" for f in (O.SEO_FACTS if seo else O.WEB_FACTS))}</ul>
+<ul class="facts">{"".join(f"<li>{inline(f)}</li>" for f in facts)}</ul>
 {cta_buttons(label)}
 {person_chip()}
 </div>{search_sketch(*p["search"])}</div></section>'''
-    glance = f'<section class="tight"><div class="wrap narrow">{md(p["answer"])}{at_a_glance(p["glance"], p["glance_caption"])}</div></section>'
+    glance = f'<section class="tight"><div class="wrap narrow">{md(p["answer"])}{at_a_glance(glance_rows, p["glance_caption"])}</div></section>'
     proof = proof_block(intro=p.get("proof_intro")) + f'<div class="wrap after-proof">{cta_buttons(label)}</div>'
     problem = section(p["problem"][0], p["problem"][1])
     if seo:
         money = section(p["monthly"][0], p["monthly"][1], band=True, id_="prices")
+    elif not za:
+        money = ""
     else:
         money = prices_block(p.get("prices_h2", "Website prices"), p.get("prices_note"))
     extra = "".join(section(h, b, band=(i % 2 == 1)) for i, (h, b) in enumerate(p["sections"]))
@@ -369,7 +377,7 @@ def landing_page(mod) -> dict:
         "service": {"name": p["service_name"], "type": "Search engine optimisation" if seo else "Website design",
                     "areas": p["areas"], "area_type": p.get("area_type", "City")},
         "nav": parent[1], "body": landing_body(p), "og_title": p.get("og_title", p["h1"]),
-        "keyword": p["keyword"], "priority": "0.9", "updated": p.get("updated", TODAY),
+        "keyword": p["keyword"], "priority": "0.9", "updated": p.get("updated", TODAY), "market": p.get("market", "za"),
     }
 
 

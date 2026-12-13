@@ -6,7 +6,7 @@ PAGE = {
     "service_name": "SEO in South Africa",
     "areas": ["South Africa"],
     "area_type": "Country",
-    "title": "SEO Company South Africa · Monthly SEO, Price Agreed First",
+    "title": "SEO Company South Africa · From R600 a Month",
     "description": "An SEO company for South African small businesses: monthly pages, technical fixes, Google Business Profile and a report you can check. Price agreed first.",
     "eyebrow": "Monthly SEO for businesses anywhere in South Africa",
     "h1": "An SEO company in South Africa, with reports you can check",
@@ -20,7 +20,7 @@ An SEO company in South Africa should be able to tell you, every month, which pa
     "glance": [
         ("Each month", "New service and area pages, technical fixes, Google Business Profile updates"),
         ("Report", "What was done, which pages went live, clicks and searches from Search Console"),
-        ("Price", "Agreed before anything starts"),
+        ("Price", "From R600 a month, exact price agreed before anything starts"),
         ("Rankings", "Not promised. The work is."),
         ("Where", "Businesses anywhere in South Africa, run from Cape Town"),
     ],
@@ -35,7 +35,7 @@ There’s an unwritten rule that if you pay someone every month, they should be 
 So that’s where I start. Every month you get a list of pages and fixes you can click on and check, next to the numbers from Google Search Console.
 """),
     "monthly": ("What you get each month", """
-The monthly price depends on how many services and areas you want covered and how much the site needs fixing. I look at your site first and tell you the price before anything starts.
+SEO starts from R600 a month. The exact price depends on how many services and areas you want covered and how much the site needs fixing. I look at your site first and tell you the price before anything starts.
 
 ### New and rebuilt pages
 
@@ -104,7 +104,7 @@ There’s more on each city at [SEO in Cape Town](/seo-cape-town), [SEO in Johan
         ("How long does SEO take in South Africa?",
          "Several months for the searches that other businesses also want. Google can find a new page within days, but moving it up the results takes steady work. A neglected Google Business Profile can improve sooner. The monthly report shows what changed, so you’re never guessing."),
         ("How much does an SEO company cost in South Africa?",
-         "It depends on how many services and areas you want covered and how much work the site needs. A business in one town with three services needs less than one covering four provinces. I look at the site and tell you the monthly price before anything starts."),
+         "From R600 a month. The exact price depends on how many services and areas you want covered and how much work the site needs. A business in one town with three services needs less than one covering four provinces. I look at the site and tell you the monthly price before anything starts."),
         ("Do you guarantee rankings?",
          "No. Google decides the rankings, and it doesn’t sell guarantees to anyone. What I can promise is the work each month: the pages, the fixes, the profile and a report that shows all of it."),
         ("Is SEO better than Google Ads?",
