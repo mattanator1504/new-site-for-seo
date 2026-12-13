@@ -53,6 +53,10 @@ monthly:
     ### The report
 
     One short document: what we did, links to the pages, and the Search Console numbers. Plus what we plan to do next month, so you can tell us if your priorities have changed. It’s written in plain English, so you can forward it to a business partner and they’ll follow it.
+
+    There’s no minimum term. We do recommend giving it at least 3 months, because that’s usually how long it takes before you start to see improvements in Search Console.
+  figure:
+    type: months
 sections:
 - h2: What a monthly SEO report should show
   body: |
@@ -73,6 +77,33 @@ sections:
     If you’d like to see a report before you choose someone, ask the SEO company you’re talking to for a recent one with the client’s name hidden. It will show you how clearly they explain their work.
 
     Clicks, and the searches behind them, tell you more than impressions do, because they show people actually coming to your site.
+- h2: Which searches we start with
+  body: |
+    Ask most business owners which search they want to rank for and they’ll name the biggest one: their trade and their city. In a big city that’s often the hardest search to win, and it’s rarely the one that pays first.
+
+    Take an electrician in Bloemfontein. “Electrician near me” is searched a lot, and the map box decides most of it. “Electrician bloemfontein” is smaller, and in a city that size it’s often winnable. Below that are the searches nobody fights over, like “coc certificate bloemfontein” or “electrician langenhoven park”. The people typing those need the job done and are close by.
+
+    We start where a small business can win, usually a service plus a place, and build a page for each one that matters. Then we watch which pages Google shows and which ones get clicks, and the next month’s pages follow that.
+
+    The chart shows how we sort the searches. The same thinking works in Joburg or Gqeberha, with different suburbs. Before any work starts, we check what your own customers type in the places you serve.
+  figure:
+    type: matrix
+    searches:
+    - q: electrician near me
+      demand: 4.5
+      competition: 3.8
+    - q: solar installer bloemfontein
+      demand: 3.7
+      competition: 3.2
+    - q: electrician bloemfontein
+      demand: 3.0
+      competition: 2.3
+    - q: coc certificate bloemfontein
+      demand: 2.0
+      competition: 1.4
+    - q: electrician langenhoven park
+      demand: 1.3
+      competition: 1.0
 - h2: What to check when choosing an SEO company in South Africa
   body: |
     These are worth checking with anyone you talk to, us included.
@@ -107,6 +138,8 @@ faqs:
   a: From R600 a month. The exact price depends on how many services and areas you want covered and how much work the site needs. A business in one town with three services needs less than one covering four provinces. We look at the site and tell you the monthly price before anything starts.
 - q: Do you guarantee rankings?
   a: 'No. Google decides the rankings, and it doesn’t sell guarantees to anyone. What we can promise is the work each month: the pages, the fixes, the profile and a report that shows all of it.'
+- q: Is there a minimum term?
+  a: No. You can stop at the end of any month. We recommend at least 3 months, because that’s usually how long before businesses start to see improvements. Google needs time to find the new pages, show them and work out where they belong, and the first month mostly goes on fixes.
 - q: Is SEO better than Google Ads?
   a: They do different jobs. Ads show you at the top from the day they go live and stop when the budget runs out. SEO takes months, and the pages keep bringing people in after they’re built. Many businesses run ads while the SEO builds up.
 - q: Can you do SEO on our existing website?
