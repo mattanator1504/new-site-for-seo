@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { CORE } from '../data/core';
+---
+<Base page={CORE.notFound}>
+<section class="hero"><div class="wrap narrow">
+<h1>That page isn’t here</h1>
+<p class="lede">It may have moved when the site was rebuilt. These are the pages most people want:</p>
+<ul class="chips"><li><a href="/">Home</a></li><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/contact">Get started</a></li></ul>
+</div></section>
+</Base>

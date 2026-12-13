@@ -1,0 +1,16 @@
+---
+/** The work, shown big: the first site full width, the rest beside it. Each frame plays the
+ * real site scrolling and links to it. */
+import { PROJECTS } from '../data/offer';
+import Frame from './Frame.astro';
+interface Props { slugs?: string[]; limit?: number; headingLevel?: number }
+const { slugs, limit = 3, headingLevel = 3 } = Astro.props;
+const items = slugs ? slugs.map((s) => PROJECTS.find((p) => p.slug === s)!) : PROJECTS.filter((p) => p.video && p.url).slice(0, limit);
+const H = `h${headingLevel}`;
+---
+<div class={`shows n${items.length - 1}`}>{items.map((w, i) => (
+  <article class={`show${i === 0 ? ' big' : ''}`}>{w.url
+    ? <a class="show-link" href={w.url} target="_blank" rel="noopener"><Frame w={w} /><span class="sr">Visit the {w.name} website (opens in a new tab)</span></a>
+    : <Frame w={w} />}<div class="show-meta"><H>{w.name}</H><p>{w.note}</p></div></article>
+))}</div>
+<script src="../scripts/video.ts"></script>

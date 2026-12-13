@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/icons/Arrow.astro';
+import WhatsApp from '../components/icons/WhatsApp.astro';
+import { CORE } from '../data/core';
+import { CTA, EMAIL, STEPS } from '../data/offer';
+import { waLink } from '../lib/site';
+const wa = waLink();
+---
+<Base page={CORE.contact}>
+<section class="hero"><div class="wrap split">
+<div><h1>Get your website started</h1>
+<p class="lede">Tell us what your business does, where you work and how customers should reach you. We’ll get back to you with a quote and a date.</p>
+{wa && <p><a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><WhatsApp />WhatsApp us</a></p>}
+<p>Or email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+<h2 class="h3 next">What happens next</h2>
+<ol>{STEPS.map(([a, c]) => <li><strong>{a}.</strong> {c}</li>)}</ol>
+</div>
+<form class="form" id="start" action={`mailto:${EMAIL}`} method="post" enctype="text/plain">
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Business name<input name="business" autocomplete="organization"></label>
+<label>What you do and where<textarea name="about" required placeholder="e.g. Plumber in Pretoria East and Centurion"></textarea></label>
+<label>What you need<select name="size"><option>A website (3–5 pages)</option><option>A website (up to 10 pages)</option><option>A bigger website</option><option>SEO for our existing website</option><option>Not sure yet</option></select></label>
+<label>Your phone or email<input name="reply" required autocomplete="email"></label>
+<button class="btn" type="submit">{CTA} <Arrow /></button>
+<p class="small">This opens your email app with your message filled in. Nothing is stored on this website.</p>
+</form>
+</div></section>
+</Base>
+<script>
+  // Opens the visitor's email app with the enquiry filled in; nothing is stored.
+  const f = document.getElementById('start') as HTMLFormElement;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
+    const body = `Name: ${v('name')}\nBusiness: ${v('business')}\nWhat we do and where: ${v('about')}\nNeed: ${v('size')}\nReply to: ${v('reply')}`;
+    location.href = `mailto:${f.action.replace(/^mailto:/, '')}?subject=${encodeURIComponent('Website enquiry: ' + (v('business') || v('name')))}&body=${encodeURIComponent(body)}`;
+  });
+</script>

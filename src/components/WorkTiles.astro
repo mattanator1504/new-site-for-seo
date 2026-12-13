@@ -1,0 +1,26 @@
+---
+/** Every project. A site we have footage of shows the site itself (and plays on hover, or in
+ * view on touch screens); the rest show their logo. */
+import { PROJECTS } from '../data/offer';
+import External from './icons/External.astro';
+interface Props { slugs?: string[]; headingLevel?: number; exclude?: number }
+const { slugs, headingLevel = 3, exclude = 0 } = Astro.props;
+let items = slugs ? slugs.map((s) => PROJECTS.find((p) => p.slug === s)!) : PROJECTS;
+if (exclude) {
+  // leave out the ones already shown big in the showcase above
+  const shown = PROJECTS.filter((p) => p.video && p.url).slice(0, exclude).map((p) => p.slug);
+  items = items.filter((p) => !shown.includes(p.slug));
+}
+const H = `h${headingLevel}`;
+---
+<ul class="tiles">{items.map((w) => {
+  const prev = `/assets/img/work/${w.slug}-preview`;
+  const card = `/assets/img/work/${w.slug}-card`;
+  return (
+  <li class="tile"><div class="tile-media">{w.video
+    ? <><img src={`${prev}-600.webp`} srcset={`${prev}-600.webp 600w, ${prev}.webp 960w`} sizes="(min-width: 900px) 360px, 92vw" width="960" height="600" alt={`${w.name} website home page`} loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src={`/assets/video/${w.slug}.mp4`} data-hover aria-hidden="true" tabindex="-1"></video></>
+    : <img src={`${card}.webp`} srcset={`${card}-480.webp 480w, ${card}.webp 800w`} sizes="(min-width: 900px) 360px, 92vw" width="800" height="600" alt={`${w.name} logo`} loading="lazy" decoding="async">}</div>
+  <H>{w.name}</H><p>{w.kind ?? 'Website'} · {w.sector}</p>{w.url && <a class="visit" href={w.url} target="_blank" rel="noopener">Visit the site <External /><span class="sr"> ({w.name}, opens in a new tab)</span></a>}</li>
+  );
+})}</ul>
+<script src="../scripts/video.ts"></script>

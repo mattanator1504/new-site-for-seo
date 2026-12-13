@@ -1,0 +1,18 @@
+---
+/** Hero for SEO pages: one search, and the places your business shows up on the results page. */
+import { slugify } from '../lib/site';
+interface Props { query: string; title: string; url?: string }
+const { query, title, url = 'yourbusiness.co.za' } = Astro.props;
+const head = title.split(' · ')[0];
+const slug = slugify(head);
+---
+<div class="seo-visual"><div class="serp" role="img" aria-label={`Example Google results page for “${query}”, showing your business in the map results and in the normal results, linking to a page about that service.`}>
+ <div class="jr-bar serp-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>{query}</span></div>
+ <div class="serp-block"><span class="serp-label">Google Business Profile</span>
+  <div class="serp-map"><i class="pin"></i><i class="pin you"></i><i class="pin"></i></div>
+  <div class="serp-row"><b>Your Business</b><span class="stars">★★★★★</span><span class="chip">Call</span></div></div>
+ <div class="serp-block"><span class="serp-label">A page for that search</span>
+  <span class="jr-url">{url} › {slug}</span><span class="jr-title">{head}</span><div class="jr-ghost"><i></i><i></i></div></div>
+ <div class="serp-block"><span class="serp-label">Your website</span>
+  <div class="serp-site"><b>{head}</b><div class="jr-btns"><span class="jr-call">Call now</span><span class="jr-wa">WhatsApp</span></div></div></div>
+</div></div>

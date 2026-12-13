@@ -1,0 +1,12 @@
+---
+import { CTA, EMAIL } from '../data/offer';
+import { waLink } from '../lib/site';
+import Arrow from './icons/Arrow.astro';
+import WhatsApp from './icons/WhatsApp.astro';
+interface Props { label?: string; waText?: string }
+const { label = CTA, waText } = Astro.props;
+const wa = waText ? waLink(waText) : waLink();
+---
+<div class="btns">{wa
+  ? <><a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><WhatsApp />WhatsApp us</a><a class="btn-2" href="/contact">{label}</a></>
+  : <><a class="btn" href="/contact">{label} <Arrow /></a><a class="btn-2" href={`mailto:${EMAIL}`}>Email us</a></>}</div>

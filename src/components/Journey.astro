@@ -1,0 +1,35 @@
+---
+/** Hero animation for website pages: day 1 you message us, day 2 we build it, day 3 it's live,
+ * then the phone rings. Pure CSS, one 14s loop, a pause button, a still frame for reduced motion. */
+import Phone from './icons/Phone.astro';
+interface Props { query: string; title: string; url?: string }
+const { title, url = 'yourbusiness.co.za' } = Astro.props;
+const [head, extra = 'Call today'] = title.split(' · ');
+const steps = [['Day 1', 'You tell us what you do'], ['Day 2', 'We build it and write the words'], ['Day 3', 'Your new site goes live'], ['After that', 'Customers find you and call']];
+---
+<div class="journey" data-journey>
+<div class="jr-stage" role="img" aria-label="Animation: on day 1 a business owner sends Renovo Studio a message, on day 2 the website is built, on day 3 it goes live, and then a customer calls.">
+ <div class="jr-phone"><div class="jr-notch"></div><div class="jr-screen">
+  <div class="jr-scene jr-chat" style="--i:0"><div class="jr-chat-head"><span class="jr-dot">R</span><span><b>Renovo Studio</b><small>Web design and SEO</small></span></div>
+   <p class="jr-msg me">Hi. {head}. Can you build our website?</p>
+   <p class="jr-msg">Yes. Send us a few photos and we’ll do the rest.</p>
+   <p class="jr-msg me jr-late">Great, sending them now.</p></div>
+  {[1, 2].map((i) => (
+  <div class={`jr-scene jr-site${i === 1 ? ' jr-building' : ''}`} style={`--i:${i}`}><div class="jr-addr">{url}</div><div class="jr-hero jr-b" style="--d:1"><b>{head}</b><span>{extra}</span></div><div class="jr-btns jr-b" style="--d:2"><span class="jr-call"><Phone />Call now</span><span class="jr-wa">WhatsApp</span></div><div class="jr-ghost jr-b" style="--d:3"><i></i><i></i></div><div class="jr-tiles jr-b" style="--d:4"><i></i><i></i><i></i></div>{i === 1 ? <span class="jr-badge build">Building…</span> : <span class="jr-badge live">Live</span>}</div>
+  ))}
+  <div class="jr-scene jr-calling" style="--i:3"><span class="jr-av"><Phone /></span><b>Incoming call</b><span>New customer</span></div>
+ </div></div>
+ <div class="jr-toast"><span class="jr-av sm"><Phone /></span><span><b>New enquiry</b><small>From your website</small></span></div>
+</div>
+<div class="jr-side"><ol class="jr-steps">{steps.map(([a, c], i) => <li style={`--i:${i}`}><span class="jr-n">{i + 1}</span><span><b>{a}</b><small>{c}</small></span></li>)}</ol>
+<button class="jr-pause" type="button" aria-pressed="false">Pause</button></div>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-journey] .jr-pause').forEach((b) => {
+    b.addEventListener('click', () => {
+      const p = b.closest('[data-journey]')!.classList.toggle('paused');
+      b.setAttribute('aria-pressed', String(p));
+      b.textContent = p ? 'Play' : 'Pause';
+    });
+  });
+</script>

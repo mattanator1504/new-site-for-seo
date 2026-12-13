@@ -1,0 +1,25 @@
+---
+/** Blog posts, from src/content/blog/*.md. */
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import PersonChip from '../../components/PersonChip.astro';
+import { md } from '../../lib/markup';
+import { postMeta, posts, type Post } from '../../lib/pages';
+import { fmtDate } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await posts()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: Post };
+const p = entry.data;
+const { Content } = await render(entry);
+---
+<Base page={postMeta(entry)}>
+<article class="post"><header class="wrap narrow post-head"><h1>{p.h1}</h1>
+<div class="byline"><PersonChip note="Renovo Studio, Cape Town" /><span>Published <time datetime={p.published}>{fmtDate(p.published)}</time> · Updated <time datetime={p.updated}>{fmtDate(p.updated)}</time></span></div></header>
+<div class="wrap narrow prose"><Fragment set:html={md(p.answer)} /><Content /></div>
+<FaqBlock faqs={p.faqs} h2={p.faqH2} />
+<CtaBand h2={p.cta.h2} text={p.cta.text} /></article>
+</Base>

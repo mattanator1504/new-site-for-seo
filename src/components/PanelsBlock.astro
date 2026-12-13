@@ -1,0 +1,9 @@
+---
+import Arrow from './icons/Arrow.astro';
+interface Props { h2?: string }
+const { h2 = 'What we can help with' } = Astro.props;
+---
+<section><div class="wrap"><h2>{h2}</h2><div class="panels">
+<a class="panel dark" href="/websites"><h3>Websites</h3><b>A site that says what you do and makes it easy to get in touch</b><span>Live in 1–3 days. We write the words, and hosting is free while your site is with us.</span><span class="panel-go">Small business websites <Arrow /></span></a>
+<a class="panel" href="/seo"><h3>SEO</h3><b>More people finding you on Google, month by month</b><span>New pages for each service and area, fixes to the site and your Google Business Profile, and a report every month.</span><span class="panel-go">SEO for small businesses <Arrow /></span></a>
+</div></div></section>

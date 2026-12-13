@@ -1,0 +1,7 @@
+---
+import { md } from '../lib/markup';
+import type { Faq } from '../lib/types';
+interface Props { faqs: Faq[]; h2: string }
+const { faqs, h2 } = Astro.props;
+---
+<section id="faq"><div class="wrap narrow"><h2>{h2}</h2><div class="faq">{faqs.map(({ q, a }) => <details><summary>{q}</summary><div set:html={md(a)} /></details>)}</div></div></section>

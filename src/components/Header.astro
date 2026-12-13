@@ -1,0 +1,12 @@
+---
+import { CTA } from '../data/offer';
+import { NAV } from '../lib/site';
+interface Props { active?: string }
+const { active } = Astro.props;
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-row">
+<a class="logo" href="/" aria-label="Renovo Studio home"><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio"></a>
+<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul>{NAV.map(([h, t]) => <li><a href={h} aria-current={h === active ? 'page' : undefined}>{t}</a></li>)}</ul></details><ul class="nav-wide">{NAV.map(([h, t]) => <li><a href={h} aria-current={h === active ? 'page' : undefined}>{t}</a></li>)}</ul></nav>
+<a class="btn btn-sm" href="/contact">{CTA}</a>
+</div></header>
