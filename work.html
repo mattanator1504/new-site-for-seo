@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website Design Portfolio South Africa | Renovo Studio</title>
-<meta name="description" content="South African websites built by Renovo Studio: Silver Solutions Logistics, Cape Town Dentist and Browns Picture Hanging, with real Search Console numbers.">
+<title>Website Design Portfolio | Renovo Studio</title>
+<meta name="description" content="Website design portfolio from Renovo Studio: sites for builders, roofers, a dental practice, an artwork installer and more, in South Africa and the US.">
 <meta name="author" content="Matthew Rissik">
 <link rel="canonical" href="https://renovostudio.co/work">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Renovo Studio"><meta property="og:locale" content="en_ZA">
-<meta property="og:title" content="Website Design Portfolio South Africa | Renovo Studio"><meta property="og:description" content="South African websites built by Renovo Studio: Silver Solutions Logistics, Cape Town Dentist and Browns Picture Hanging, with real Search Console numbers.">
+<meta property="og:title" content="Website Design Portfolio | Renovo Studio"><meta property="og:description" content="Website design portfolio from Renovo Studio: sites for builders, roofers, a dental practice, an artwork installer and more, in South Africa and the US.">
 <meta property="og:url" content="https://renovostudio.co/work"><meta property="og:image" content="https://renovostudio.co/assets/img/og/work.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f5f1">
@@ -79,7 +79,7 @@ section.tight{padding-top:8px}
 
 /* hero */
 .hero{padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(28px,4vw,48px)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
 .lede{font-size:1.15rem;color:var(--ink2);max-width:58ch}
 .facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;margin:1em 0 0;font-size:.98rem}
 .facts li{margin:0;padding-left:22px;position:relative}
@@ -90,30 +90,88 @@ section.tight{padding-top:8px}
 .person span{color:var(--muted)}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
 
-/* search sketch */
-.sketch{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 40px rgba(11,11,11,.06)}
-.sk-bar{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--muted);font-size:.98rem}
-.sk-q{color:var(--ink);white-space:nowrap;overflow:hidden;display:inline-block;max-width:calc(var(--n)*1ch + 2px);border-right:2px solid transparent}
-.sk-hit{position:relative;margin:22px 4px 14px;padding:14px 34px;display:flex;flex-direction:column;gap:2px}
-.sk-url{font-size:.8rem;color:var(--muted)}
-.sk-title{color:#1a4fb4;font-weight:600;font-size:1.04rem}
-.sk-meta{font-size:.82rem;color:var(--muted)}
-.sk-meta b{color:var(--ink);font-weight:700}
-.sk-ring{position:absolute;left:-6px;top:-18px;width:calc(100% + 12px);height:calc(100% + 36px);overflow:visible}
-.sk-ring path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
-.sk-ghost{margin:12px 20px;display:grid;gap:7px}
-.sk-ghost i{display:block;height:9px;border-radius:6px;background:var(--band)}
-.sk-ghost i+i{width:70%}
-.sketch .sk-cap{font-size:.82rem;color:var(--muted);margin:12px 6px 0}
+/* hero journey: search, find, check, call (one 14s loop) */
+.journey{display:grid;grid-template-columns:auto minmax(170px,1fr);gap:24px;align-items:center}
+.jr-stage{position:relative;padding:0 18px 26px 0}
+.jr-phone{width:236px;height:476px;border:9px solid var(--ink);border-radius:38px;background:#fff;position:relative;box-shadow:0 30px 60px -20px rgba(11,11,11,.35)}
+.jr-notch{position:absolute;top:8px;left:50%;width:74px;height:20px;margin-left:-37px;background:var(--ink);border-radius:12px;z-index:2}
+.jr-screen{position:absolute;inset:0;border-radius:29px;overflow:hidden}
+.jr-scene{position:absolute;inset:0;padding:40px 12px 12px;display:flex;flex-direction:column;gap:12px;background:#fff;opacity:0}
+.jr-bar{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:.8rem;color:var(--ink);white-space:nowrap;overflow:hidden}
+.jr-bar svg{flex:none;color:var(--muted)}
+.jr-q{display:inline-block;overflow:hidden;white-space:nowrap;max-width:calc(var(--n)*1ch);border-right:2px solid var(--ink)}
+.jr-ghost{display:grid;gap:6px;padding:4px 6px}
+.jr-ghost i{display:block;height:7px;border-radius:5px;background:var(--band)}
+.jr-ghost i:nth-child(2){width:82%}.jr-ghost i:nth-child(3){width:55%}
+.jr-hit{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;border:2px solid transparent}
+.jr-url{font-size:.66rem;color:var(--muted)}
+.jr-title{font-size:.86rem;font-weight:700;color:#1a4fb4;line-height:1.25}
+.jr-meta{font-size:.68rem;color:var(--muted)}
+.jr-site{padding:34px 0 0;gap:10px}
+.jr-addr{margin:0 12px;font-size:.62rem;color:var(--muted);text-align:center;background:var(--band);border-radius:999px;padding:3px}
+.jr-hero{background:#123d2b;color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.jr-hero b{font-size:1.02rem;line-height:1.2}.jr-hero span{font-size:.72rem;opacity:.85}
+.jr-btns{display:flex;gap:8px;padding:0 12px}
+.jr-btns span{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:.72rem;font-weight:700;border-radius:9px;padding:9px 4px}
+.jr-call{background:var(--accent);color:#fff}.jr-wa{border:1.5px solid var(--ink);color:var(--ink)}
+.jr-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px}.jr-tiles i{height:46px;border-radius:8px;background:var(--band)}
+.jr-calling{align-items:center;justify-content:center;background:#0f2e21;color:#fff;text-align:center;gap:6px}
+.jr-calling b{font-size:1.1rem}.jr-calling span{font-size:.8rem;opacity:.8}
+.jr-av{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;margin-bottom:8px}
+.jr-av svg{width:26px;height:26px}
+.jr-av.sm{width:38px;height:38px;margin:0;flex:none}.jr-av.sm svg{width:17px;height:17px}
+.jr-tap{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(23,96,63,.35);opacity:0;pointer-events:none}
+.jr-toast{position:absolute;right:-6px;bottom:0;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 14px 30px -10px rgba(11,11,11,.25);opacity:0}
+.jr-toast b{display:block;font-size:.9rem}.jr-toast small{display:block;font-size:.74rem;color:var(--muted)}
+.jr-side{display:flex;flex-direction:column;gap:18px}
+.jr-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.jr-steps li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.jr-steps b{display:block;font-size:.95rem;line-height:1.25;color:inherit}.jr-steps small{display:block;font-size:.8rem}
+.jr-n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:.78rem;font-weight:700}
+.jr-pause{align-self:flex-start;font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.journey.paused *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:no-preference){
- .sk-q{animation:type 1.6s steps(var(--n)) .3s both,caret .8s step-end 4}
- .sk-ring path{stroke-dashoffset:1;animation:draw 1.1s ease-out 2.1s forwards}
- .sk-hit{animation:rise .5s ease-out 1.8s both}
+ .jr-scene{animation:jr-scene 14s calc(var(--i)*3.5s) infinite both}
+ .jr-q{animation:jr-type 14s steps(var(--n)) infinite both}
+ .jr-hit{animation:jr-hit 14s infinite both}
+ .jr-tap1{animation:jr-tap1 14s infinite}
+ .jr-tap2{animation:jr-tap2 14s infinite}
+ .jr-calling .jr-av{animation:jr-ring 1.2s ease-out infinite}
+ .jr-toast{animation:jr-toast 14s infinite both}
+ .jr-steps li{animation:jr-step 14s calc(var(--i)*3.5s) infinite both}
 }
-@keyframes type{from{max-width:0}}
-@keyframes caret{50%{border-color:var(--ink)}}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){
+ .jr-scene[style*="--i:2"]{opacity:1}.jr-toast{opacity:1}.jr-pause{display:none}.jr-steps li{color:var(--ink)}
+}
+@keyframes jr-scene{0%{opacity:0;transform:translateY(10px)}2.5%{opacity:1;transform:none}23%{opacity:1;transform:none}25%,100%{opacity:0}}
+@keyframes jr-type{0%,3%{max-width:0}16%,100%{max-width:calc(var(--n)*1ch)}}
+@keyframes jr-hit{0%,29%{border-color:transparent;background:#fff}32%,50%{border-color:var(--accent);background:var(--accent-soft)}100%{border-color:transparent}}
+@keyframes jr-tap1{0%,40%{opacity:0;transform:scale(.4)}42%{opacity:1;transform:scale(.7)}48%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes jr-tap2{0%,64%{opacity:0;transform:scale(.4)}66%{opacity:1;transform:scale(.7)}72%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes jr-ring{0%{box-shadow:0 0 0 0 rgba(23,96,63,.7)}100%{box-shadow:0 0 0 22px rgba(23,96,63,0)}}
+@keyframes jr-toast{0%,79%{opacity:0;transform:translateY(14px)}82%,97%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes jr-step{0%{color:var(--muted)}2.5%,23%{color:var(--accent)}25%,100%{color:var(--muted)}}
+@media (max-width:560px){.journey{grid-template-columns:1fr;justify-items:center}.jr-side{width:100%}.jr-steps{grid-template-columns:1fr 1fr;gap:12px}.jr-steps small{display:none}}
+
+/* where you show up on Google */
+.split-serp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:start}
+.cards.stack{grid-template-columns:1fr}
+@media (max-width:860px){.split-serp{grid-template-columns:1fr}}
+.serp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 18px 40px rgba(11,11,11,.06)}
+.serp-block{position:relative;border:1px solid var(--line);border-radius:12px;padding:26px 14px 12px;display:flex;flex-direction:column;gap:4px}
+.serp-label{position:absolute;top:-10px;left:12px;background:var(--ink);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.serp-map{position:relative;height:78px;border-radius:8px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(var(--line) 1px,transparent 1px) 0 0/34px 34px,var(--band)}
+.pin{position:absolute;top:32%;left:22%;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#9a9a92}
+.pin:nth-child(3){left:72%;top:52%}
+.pin.you{left:48%;top:22%;width:20px;height:20px;background:var(--accent)}
+.serp-row{display:flex;align-items:center;gap:8px;font-size:.86rem;margin-top:6px}
+.stars{color:#d4a017;font-size:.8rem;letter-spacing:1px}
+.chip{margin-left:auto;background:var(--ink);color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 12px}
+.serp-site{background:#123d2b;color:#fff;border-radius:8px;padding:14px 0 12px;display:grid;gap:10px}
+.serp-site b{padding:0 12px}
+.serp-site .jr-wa{border-color:rgba(255,255,255,.8);color:#fff}
+@media (prefers-reduced-motion:no-preference){.pin.you{animation:pin-bob 2.4s ease-in-out infinite}}
+@keyframes pin-bob{50%{transform:rotate(-45deg) translate(3px,-3px)}}
 
 /* tables */
 .table-wrap{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
@@ -126,16 +184,26 @@ tbody th{font-weight:700;width:34%}
 
 /* proof + work */
 .proof{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:1.6em 0}
-.proof img,.work-card img{border-radius:var(--r);border:1px solid var(--line)}
+.proof-img{border-radius:var(--r)}
 .proof-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .proof-stat dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1em 0}
 .proof-stat dt{font-size:.8rem;color:var(--muted);font-weight:600}
 .proof-stat dd{margin:0;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em}
-.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.work-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 18px}
-.work-card h3{margin:.8em 0 .2em}
-.work-card p{font-size:.95rem;margin-bottom:.5em}
-.work-card a{font-weight:700;font-size:.92rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tiles{list-style:none;padding:0;margin:1.6em 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px 24px}
+.tile{margin:0}
+.tile img{border-radius:6px}
+.tile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:.9em 0 .25em}
+.tile-head h2,.tile-head h3{font-size:1.02rem;letter-spacing:-.01em;margin:0}
+.pill{flex:none;font-size:.74rem;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
+.tile p{font-size:.93rem;color:var(--muted);margin:0 0 .4em}
+.visit{font-weight:700;font-size:.92rem;color:var(--ink)}
+.features{display:grid;gap:clamp(40px,7vw,80px);margin-top:1.6em}
+.feature{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+.feature:nth-child(even) .feature-media{order:2}
+.feature-media img{border-radius:12px;box-shadow:0 18px 40px rgba(11,11,11,.12)}
+.feature-text p{color:var(--ink2)}
+@media (max-width:760px){.feature{grid-template-columns:1fr}.feature:nth-child(even) .feature-media{order:0}}
 .after-proof{margin-top:-24px;padding-bottom:8px}
 .band + .wrap.after-proof{background:none}
 @media (max-width:760px){.proof{grid-template-columns:1fr}.proof-stat dl{grid-template-columns:1fr 1fr 1fr}}
@@ -206,36 +274,45 @@ tbody th{font-weight:700;width:34%}
 .foot-base{color:var(--muted);font-size:.85rem;margin-top:24px}
 @media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for South African small businesses. Websites from R999, built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "areaServed": {"@type": "Country", "name": "South Africa"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "WebPage", "@id": "https://renovostudio.co/work#page", "url": "https://renovostudio.co/work", "name": "Website Design Portfolio South Africa | Renovo Studio", "description": "South African websites built by Renovo Studio: Silver Solutions Logistics, Cape Town Dentist and Browns Picture Hanging, with real Search Console numbers.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/work#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/work#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://renovostudio.co/work"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "WebPage", "@id": "https://renovostudio.co/work#page", "url": "https://renovostudio.co/work", "name": "Website Design Portfolio | Renovo Studio", "description": "Website design portfolio from Renovo Studio: sites for builders, roofers, a dental practice, an artwork installer and more, in South Africa and the US.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/work#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/work#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://renovostudio.co/work"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-row">
 <a class="logo" href="/" aria-label="Renovo Studio home"><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio"></a>
-<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work" aria-current="page">Work</a></li><li><a href="/websites#prices">Prices</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></details><ul class="nav-wide"><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work" aria-current="page">Work</a></li><li><a href="/websites#prices">Prices</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></nav>
+<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work" aria-current="page">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></details><ul class="nav-wide"><li><a href="/websites">Websites</a></li><li><a href="/seo">SEO</a></li><li><a href="/work" aria-current="page">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></nav>
 <a class="btn btn-sm" href="/contact">Get your website started</a>
 </div></header>
 <main id="main">
 <nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Work</li></ol></nav>
 <section class="hero"><div class="wrap narrow">
 <p class="eyebrow">Work</p>
-<h1>Websites I’ve built in South Africa</h1>
-<p class="lede">Three South African websites: a logistics company, an emergency dental practice and an artwork installer, all live today. Where I have Google Search Console numbers, they’re shown with the dates. They’re not sales figures.</p>
+<h1>Websites I’ve built</h1>
+<p class="lede">Builders, roofers, a dental practice, an artwork installer, logistics companies and more, in South Africa and the US. Here are some recent projects.</p>
 <div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
 </div></section>
-<section class="band" id="proof"><div class="wrap">
-<h2>South African websites</h2><p class="lead">Silver Solutions is the one with 16 months of Search Console data. Cape Town Dentist and Browns Picture Hanging are shown as they look today.</p>
-<div class="proof"><div class="proof-stat"><p class="tag">Logistics · South Africa · website redesign</p><h3>Silver Solutions Logistics</h3><p>A website redesign of mine. Google Search Console, 16 months from December 2024.</p><dl><div><dt>Clicks from Google</dt><dd>2.11K</dd></div><div><dt>Times shown on Google</dt><dd>60.4K</dd></div><div><dt>Average position</dt><dd>7.2</dd></div></dl><p class="small">Search Console numbers, not sales.</p></div>
-<img src="/assets/img/site/silver-solutions.webp" srcset="/assets/img/site/silver-solutions-600.webp 600w, /assets/img/site/silver-solutions.webp 1200w" sizes="(min-width: 900px) 520px, 92vw" width="1200" height="900" alt="Silver Solutions Logistics website home page with a row of white trucks, on a lilac background" loading="lazy" decoding="async"></div><div class="work-grid"><article class="work-card"><img src="/assets/img/site/cape-town-dentist.webp" srcset="/assets/img/site/cape-town-dentist-600.webp 600w, /assets/img/site/cape-town-dentist.webp 1200w" sizes="(min-width: 900px) 520px, 92vw" width="1200" height="900" alt="Cape Town Dentist website home page, headed “Emergency Dentist in Cape Town”, on a green background" loading="lazy" decoding="async"><h3>Cape Town Dentist</h3><p class="tag">Emergency dental practice · Cape Town</p><p>Headed “Emergency Dentist in Cape Town”, with the phone number and a booking form in the first screen.</p></article><article class="work-card"><img src="/assets/img/site/browns-picture-hanging.webp" srcset="/assets/img/site/browns-picture-hanging-600.webp 600w, /assets/img/site/browns-picture-hanging.webp 1200w" sizes="(min-width: 900px) 520px, 92vw" width="1200" height="900" alt="Browns Picture Hanging website home page, headed “Art deserves the perfect place”, on a charcoal background" loading="lazy" decoding="async"><h3>Browns Picture Hanging</h3><p class="tag">Artwork installation · Cape Town</p><p>Picture hanging and artwork installation in Cape Town, with a quote request button and WhatsApp a tap away.</p><a href="https://www.brownspicturehanging.co.za/" target="_blank" rel="noopener">See the live site <span aria-hidden="true">↗</span></a></article></div></div></section>
-<section><div class="wrap narrow">
-<h2>Work for clients outside South Africa</h2>
-<p>I’ve also built websites and run campaigns for businesses in the US, from contractors to clinics. Those case studies live on my personal site, <a href="https://matthewrissik.com/projects" target="_blank" rel="noopener">matthewrissik.com</a>.</p>
+<section><div class="wrap">
+<h2>Recent projects</h2>
+<div class="features"><article class="feature"><div class="feature-media"><img src="/assets/img/work/browns-picture-hanging-preview.webp" srcset="/assets/img/work/browns-picture-hanging-preview-600.webp 600w, /assets/img/work/browns-picture-hanging-preview.webp 960w" sizes="(min-width: 900px) 600px, 92vw" width="960" height="600" alt="Browns Picture Hanging website home page" loading="lazy" decoding="async"></div><div class="feature-text"><p class="tag">Website · Artwork installation</p><h3>Browns Picture Hanging</h3><p>Website for a Cape Town picture hanging and artwork installation service.</p><a class="visit" href="https://www.brownspicturehanging.co.za/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (Browns Picture Hanging, opens in a new tab)</span></a></div></article><article class="feature"><div class="feature-media"><img src="/assets/img/work/mahn-group-preview.webp" srcset="/assets/img/work/mahn-group-preview-600.webp 600w, /assets/img/work/mahn-group-preview.webp 960w" sizes="(min-width: 900px) 600px, 92vw" width="960" height="600" alt="The M.A.H.N Group website home page" loading="lazy" decoding="async"></div><div class="feature-text"><p class="tag">Website · Construction</p><h3>The M.A.H.N Group</h3><p>Website for a San Antonio builder of custom homes, rentals and commercial projects.</p><a class="visit" href="https://www.mahnconstruction.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (The M.A.H.N Group, opens in a new tab)</span></a></div></article><article class="feature"><div class="feature-media"><img src="/assets/img/work/jb-custom-design-preview.webp" srcset="/assets/img/work/jb-custom-design-preview-600.webp 600w, /assets/img/work/jb-custom-design-preview.webp 960w" sizes="(min-width: 900px) 600px, 92vw" width="960" height="600" alt="JB Custom Design website home page" loading="lazy" decoding="async"></div><div class="feature-text"><p class="tag">Website · Cabinetry and interiors</p><h3>JB Custom Design</h3><p>Website for a Las Vegas custom cabinetry and interior design studio.</p><a class="visit" href="https://www.jbcustomdesign.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (JB Custom Design, opens in a new tab)</span></a></div></article><article class="feature"><div class="feature-media"><img src="/assets/img/work/extreme-makeover-preview.webp" srcset="/assets/img/work/extreme-makeover-preview-600.webp 600w, /assets/img/work/extreme-makeover-preview.webp 960w" sizes="(min-width: 900px) 600px, 92vw" width="960" height="600" alt="Extreme Makeover website home page" loading="lazy" decoding="async"></div><div class="feature-text"><p class="tag">Website · Home repair</p><h3>Extreme Makeover</h3><p>Website for a Pelham, NH contractor doing remodels, repairs and decks.</p><a class="visit" href="https://www.extrememakeovercustomhomerepair.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (Extreme Makeover, opens in a new tab)</span></a></div></article></div>
 </div></section>
-<section class="cta-band"><div class="wrap narrow"><h2>Want yours on this page?</h2><p>Tell me what your business does and where you work. R999 or R1,799, live in 1–3 days.</p><div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2 on-dark" href="mailto:matt@renovostudio.co">Email me</a></div></div></section>
+<section class="band" id="proof"><div class="wrap">
+<h2>How one site did on Google</h2><p class="lead">Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months.</p>
+<div class="proof"><div class="proof-stat"><p class="tag">Logistics · South Africa · website redesign</p><h3>Silver Solutions Logistics</h3><p>Website redesign with SEO built in. Google Search Console, 16 months from December 2024.</p><dl><div><dt>Clicks from Google</dt><dd>2.11K</dd></div><div><dt>Times shown on Google</dt><dd>60.4K</dd></div><div><dt>Average position</dt><dd>7.2</dd></div></dl><p class="small">Source: Google Search Console.</p></div>
+<img class="proof-img" src="/assets/img/work/silver-solutions-card.webp" srcset="/assets/img/work/silver-solutions-card-480.webp 480w, /assets/img/work/silver-solutions-card.webp 800w" sizes="(min-width: 900px) 520px, 92vw" width="800" height="600" alt="Silver Solutions logo" loading="lazy" decoding="async"></div></div></section>
+<section><div class="wrap">
+<h2>All projects</h2>
+<p class="lead">Click through to see the ones that are live.</p>
+<ul class="tiles"><li class="tile"><img src="/assets/img/work/browns-picture-hanging-card.webp" srcset="/assets/img/work/browns-picture-hanging-card-480.webp 480w, /assets/img/work/browns-picture-hanging-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Browns Picture Hanging logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Browns Picture Hanging</h3><span class="pill">Website</span></div><p>Website for a Cape Town picture hanging and artwork installation service.</p><a class="visit" href="https://www.brownspicturehanging.co.za/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (Browns Picture Hanging, opens in a new tab)</span></a></li><li class="tile"><img src="/assets/img/work/mahn-group-card.webp" srcset="/assets/img/work/mahn-group-card-480.webp 480w, /assets/img/work/mahn-group-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="The M.A.H.N Group logo" loading="lazy" decoding="async"><div class="tile-head"><h3>The M.A.H.N Group</h3><span class="pill">Website</span></div><p>Website for a San Antonio builder of custom homes, rentals and commercial projects.</p><a class="visit" href="https://www.mahnconstruction.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (The M.A.H.N Group, opens in a new tab)</span></a></li><li class="tile"><img src="/assets/img/work/jb-custom-design-card.webp" srcset="/assets/img/work/jb-custom-design-card-480.webp 480w, /assets/img/work/jb-custom-design-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="JB Custom Design logo" loading="lazy" decoding="async"><div class="tile-head"><h3>JB Custom Design</h3><span class="pill">Website</span></div><p>Website for a Las Vegas custom cabinetry and interior design studio.</p><a class="visit" href="https://www.jbcustomdesign.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (JB Custom Design, opens in a new tab)</span></a></li><li class="tile"><img src="/assets/img/work/extreme-makeover-card.webp" srcset="/assets/img/work/extreme-makeover-card-480.webp 480w, /assets/img/work/extreme-makeover-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Extreme Makeover logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Extreme Makeover</h3><span class="pill">Website</span></div><p>Website for a Pelham, NH contractor doing remodels, repairs and decks.</p><a class="visit" href="https://www.extrememakeovercustomhomerepair.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (Extreme Makeover, opens in a new tab)</span></a></li><li class="tile"><img src="/assets/img/work/cape-town-dentist-card.webp" srcset="/assets/img/work/cape-town-dentist-card-480.webp 480w, /assets/img/work/cape-town-dentist-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Cape Town Dentist logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Cape Town Dentist</h3><span class="pill">Website</span></div><p>Website for an emergency dental practice in Cape Town.</p></li><li class="tile"><img src="/assets/img/work/silver-solutions-card.webp" srcset="/assets/img/work/silver-solutions-card-480.webp 480w, /assets/img/work/silver-solutions-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Silver Solutions Logistics logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Silver Solutions Logistics</h3><span class="pill">Website</span></div><p>A logistics website redesign that leads with the company’s main services, with a simple quote request.</p></li><li class="tile"><img src="/assets/img/work/karpel-associates-card.webp" srcset="/assets/img/work/karpel-associates-card-480.webp 480w, /assets/img/work/karpel-associates-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Karpel Associates logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Karpel Associates</h3><span class="pill">Website</span></div><p>Website for an executive search firm that recruits for renewable energy.</p><a class="visit" href="https://karpelassociates.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (Karpel Associates, opens in a new tab)</span></a></li><li class="tile"><img src="/assets/img/work/a-better-quality-roofing-card.webp" srcset="/assets/img/work/a-better-quality-roofing-card-480.webp 480w, /assets/img/work/a-better-quality-roofing-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="A Better Quality Roofing logo" loading="lazy" decoding="async"><div class="tile-head"><h3>A Better Quality Roofing</h3><span class="pill">Website</span></div><p>Website for a roofing company serving the St. Louis metro area and Illinois.</p><a class="visit" href="https://www.abetterqualityroofingllc.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (A Better Quality Roofing, opens in a new tab)</span></a></li><li class="tile"><img src="/assets/img/work/wayland-kitchens-card.webp" srcset="/assets/img/work/wayland-kitchens-card-480.webp 480w, /assets/img/work/wayland-kitchens-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Wayland Kitchens &amp; Baths logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Wayland Kitchens &amp; Baths</h3><span class="pill">Website</span></div><p>Website for a kitchen and bath remodelling company in Needham, Massachusetts.</p><a class="visit" href="https://waylandkitchens.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (Wayland Kitchens &amp; Baths, opens in a new tab)</span></a></li><li class="tile"><img src="/assets/img/work/lloyds-global-logistics-card.webp" srcset="/assets/img/work/lloyds-global-logistics-card-480.webp 480w, /assets/img/work/lloyds-global-logistics-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Lloyd’s Global Logistics logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Lloyd’s Global Logistics</h3><span class="pill">Website and SEO</span></div><p>Website and SEO for a logistics company.</p></li><li class="tile"><img src="/assets/img/work/ramjee-aesthetics-card.webp" srcset="/assets/img/work/ramjee-aesthetics-card-480.webp 480w, /assets/img/work/ramjee-aesthetics-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Ramjee Aesthetics logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Ramjee Aesthetics</h3><span class="pill">Website</span></div><p>Website for a medical aesthetics clinic, with online booking.</p></li><li class="tile"><img src="/assets/img/work/mike-k-realtor-card.webp" srcset="/assets/img/work/mike-k-realtor-card-480.webp 480w, /assets/img/work/mike-k-realtor-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Mike K Realtor logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Mike K Realtor</h3><span class="pill">Website</span></div><p>A brand website for a new real estate agent.</p></li><li class="tile"><img src="/assets/img/work/fractional-ceo-card.webp" srcset="/assets/img/work/fractional-ceo-card-480.webp 480w, /assets/img/work/fractional-ceo-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Fractional CEO logo" loading="lazy" decoding="async"><div class="tile-head"><h3>Fractional CEO</h3><span class="pill">Website and SEO</span></div><p>A launch website and SEO plan for a new fractional executive firm.</p></li></ul>
+</div></section>
+<section><div class="wrap narrow">
+<h2>More of my work</h2>
+<p>You’ll find more projects, including case studies, on my personal site, <a href="https://matthewrissik.com/projects" target="_blank" rel="noopener">matthewrissik.com</a>.</p>
+</div></section>
+<section class="cta-band"><div class="wrap narrow"><h2>Want your business here next?</h2><p>Tell me what you do and where you work, and I’ll send you a quote.</p><div class="btns"><a class="btn" href="/contact">Get your website started <span aria-hidden="true">→</span></a><a class="btn-2 on-dark" href="mailto:matt@renovostudio.co">Email me</a></div></div></section>
 </main>
 <footer class="site-foot"><div class="wrap foot-grid">
 <div><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio" loading="lazy">
-<p>Websites and SEO for South African businesses. Run by Matthew Rissik from Cape Town, for clients anywhere in South Africa.</p>
+<p>Websites and SEO for small businesses. Run by Matthew Rissik from Cape Town, for clients in South Africa and abroad.</p>
 <ul class="plain"><li><a href="mailto:matt@renovostudio.co">matt@renovostudio.co</a></li></ul></div>
 <div><p class="foot-h">Websites</p><ul class="plain"><li><a href="/website-design-cape-town">Website design Cape Town</a></li><li><a href="/web-design-pretoria">Web design Pretoria</a></li><li><a href="/web-design-sandton">Web design Sandton</a></li><li><a href="/website-design-durban">Website design Durban</a></li><li><a href="/wordpress-website-design-south-africa">Do you need WordPress?</a></li></ul></div>
 <div><p class="foot-h">SEO</p><ul class="plain"><li><a href="/seo-south-africa">SEO South Africa</a></li><li><a href="/seo-cape-town">SEO Cape Town</a></li><li><a href="/seo-johannesburg">SEO Johannesburg</a></li><li><a href="/seo-durban">SEO Durban</a></li></ul></div>

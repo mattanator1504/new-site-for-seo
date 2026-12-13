@@ -11,28 +11,24 @@ PAGE = {
     "eyebrow": "Monthly SEO for businesses anywhere in South Africa",
     "h1": "An SEO company in South Africa, with reports you can check",
     "og_title": "An SEO company in South Africa, with reports you can check",
-    "lede": "Renovo Studio is an SEO company for South African small businesses, led by me, Matthew Rissik. Each month I build pages, fix the site, keep your Google Business Profile current and send a report that says what happened. The price is agreed before anything starts.",
+    "lede": "If you’re paying for SEO, you should be able to see what was done each month. Renovo Studio is an SEO company for South African small businesses, led by me, Matthew Rissik. Each month I build pages, fix the site, keep your Google Business Profile current and send you a report on what happened. We agree the price before anything starts.",
     "search": ("electrician bloemfontein", "Electrician in Bloemfontein · Call today"),
-    "proof_intro": "Silver Solutions, a South African logistics company, had a website redesign with SEO built in. These are its Google Search Console numbers over 16 months. Impressions are how often Google showed the site. Clicks are people who came through.",
+    "proof_intro": "Silver Solutions Logistics, a South African logistics company, had a website redesign with SEO built in. These are its Google Search Console numbers over 16 months.",
     "answer": """
-An SEO company in South Africa should be able to tell you, every month, which pages it built, which problems it fixed and what Google Search Console shows. With me, that’s the monthly work: service and area pages, technical fixes, your Google Business Profile and a report you can check. The monthly price is agreed before any work starts, and no rankings are promised.
+An SEO company in South Africa should be able to tell you, every month, which pages it built, which problems it fixed and what Google Search Console shows. With me, that’s the monthly work: service and area pages, technical fixes, your Google Business Profile and a report you can check. We agree the monthly price before any work starts, though nobody can honestly promise rankings.
 """,
     "glance": [
         ("Each month", "New service and area pages, technical fixes, Google Business Profile updates"),
         ("Report", "What was done, which pages went live, clicks and searches from Search Console"),
         ("Price", "From R600 a month, exact price agreed before anything starts"),
-        ("Rankings", "Not promised. The work is."),
+        ("Rankings", "Google decides them, so I don’t promise any"),
         ("Where", "Businesses anywhere in South Africa, run from Cape Town"),
     ],
     "glance_caption": "SEO with Renovo Studio at a glance",
-    "problem": ("Why South African businesses give up on SEO", """
-Most owners I speak to have paid for SEO before. Few of them can tell me what they got.
+    "problem": ("Knowing what your SEO money paid for", """
+If you’ve paid for SEO before, you may have found it hard to tell what you were getting for the money. The fee goes off your card each month and a report arrives full of graphs, but there’s no list of what was actually done. When you ask, you’re told it’s “ongoing optimisation”, and the next month’s report looks much the same.
 
-The pattern is familiar. A monthly retainer goes off the card. A PDF arrives with a line graph going up and the word “impressions” in large type. You ask what was actually done in March, and the answer is “ongoing optimisation”. You ask again in April and get the same answer, now with a bigger graph.
-
-There’s an unwritten rule that if you pay someone every month, they should be able to tell you what they did that month. I didn’t write the rule. I just think it’s a reasonable one.
-
-So that’s where I start. Every month you get a list of pages and fixes you can click on and check, next to the numbers from Google Search Console.
+When you pay someone every month, you should be able to see what they did that month, and that’s where I start. Each month you get a list of the pages I built and the fixes I made, with links you can click and check, next to the numbers from Google Search Console.
 """),
     "monthly": ("What you get each month", """
 SEO starts from R600 a month. The exact price depends on how many services and areas you want covered and how much the site needs fixing. I look at your site first and tell you the price before anything starts.
@@ -51,37 +47,37 @@ Categories, services, photos and service areas filled in and kept up to date, so
 
 ### The report
 
-One short document: what I did, links to the pages, and the Search Console numbers. Plus what I plan to do next month, so you can tell me if your priorities have changed. It’s written in plain English, so you can forward it to a business partner without a glossary.
+One short document: what I did, links to the pages, and the Search Console numbers. Plus what I plan to do next month, so you can tell me if your priorities have changed. It’s written in plain English, so you can forward it to a business partner and they’ll follow it.
 """),
     "sections": [
         ("What a monthly SEO report should show", """
-Whoever you hire, the report is how you know the money is doing something. A useful one fits on a page or two and has these in it:
+Whoever you hire, the report is how you see what your money is paying for. A useful one fits on a page or two and has these in it:
 
 | Line in the report | What it tells you |
 |---|---|
 | Pages built or rewritten | The work you paid for, with links you can open |
 | Fixes made | What was broken, on which page, and that it’s fixed |
 | Clicks from Google | People who came to the site from a search |
-| Impressions | How often Google showed the site. Useful next to clicks, not on its own |
+| Impressions | How often Google showed the site, worth reading alongside clicks |
 | Searches that brought clicks | Whether people find you for what you sell, or only your name |
 | Numbers by page | Whether the new pages are being shown at all |
 | Next month’s plan | What happens next, so nothing drifts |
 
 All of the Search Console numbers come from your own Search Console account. You should have access to it, and so should anyone you hire. If an SEO company won’t give you access to your own Search Console, ask why.
 
-Not sure what a good report looks like? Ask any SEO company you’re talking to for a recent one, with the client’s name hidden. Most keep one ready. If they can’t find one, you’ve learnt something.
+If you’d like to see a report before you choose someone, ask the SEO company you’re talking to for a recent one with the client’s name hidden. It will show you how clearly they explain their work.
 
-Impressions on their own are like counting the cars that drove past your shop. It’s a real number. It doesn’t tell you who came in.
+Clicks, and the searches behind them, tell you more than impressions do, because they show people actually coming to your site.
 """),
-        ("Red flags when choosing an SEO company in South Africa", """
-These are behaviours to watch for, from anyone, including me.
+        ("What to check when choosing an SEO company in South Africa", """
+These are worth checking with anyone you talk to, me included.
 
-- **A promised ranking.** Google doesn’t sell guarantees, so nobody can resell one. A guarantee usually means a search nobody makes.
-- **Reports full of impressions.** Big numbers with no clicks, no pages and no list of work.
-- **Retainers where nobody can say what happened that month.** If the answer is “ongoing optimisation” three months running, that’s your answer.
-- **A price you only see after three meetings.** It takes one look at a site to know roughly what it needs.
-- **No access to your own accounts.** Your Search Console and your Google Business Profile belong to you.
-- **Hundreds of pages with the town name swapped.** It looks busy, and Google’s spam rules treat it as doorway pages.
+- Be careful of a promised ranking. Google decides rankings, so nobody can honestly guarantee you a position.
+- Look for reports that list the work. A report that’s mostly impressions, with no clicks and no pages, doesn’t tell you much.
+- Ask what happened each month. If nobody can tell you, ask again before the next payment goes off.
+- Expect a price early. One look at a site is usually enough to know roughly what it needs.
+- Keep access to your own accounts. Your Search Console and your Google Business Profile belong to you.
+- Watch for hundreds of pages with only the town name changed. Google’s spam rules treat these as doorway pages.
 """),
         ("Questions to ask before you sign", """
 1. Who does the work, and can I talk to them?
@@ -90,12 +86,12 @@ These are behaviours to watch for, from anyone, including me.
 4. What’s the monthly price, before anything starts?
 5. Will I have access to Search Console and my Google Business Profile?
 
-Good answers are short and specific. Vague ones tend to stay vague once you’ve signed.
+The answers should be short and specific. If any of them are vague, ask again before you sign anything.
 """),
         ("SEO across South Africa, run from Cape Town", """
 I’m based in Cape Town and work with businesses anywhere in South Africa, over WhatsApp, calls and email. I lead the work and bring in specialists when a month needs more hands. SEO is done on the website and in Google’s tools, so it works the same from anywhere in the country.
 
-What changes from city to city is how people search. In Johannesburg they search by suburb: Sandton, Randburg, Fourways. In Durban it’s the North Coast, the South Coast or inland. In Cape Town it’s the Southern Suburbs, the Northern Suburbs or the Atlantic Seaboard. Smaller cities like Bloemfontein or Polokwane are often searched by the city name alone. The pages I build follow how your customers search.
+What changes from city to city is how people tend to search. In Johannesburg they often search by suburb: Sandton, Randburg, Fourways. In Durban it’s the North Coast, the South Coast or inland. In Cape Town it’s the Southern Suburbs, the Northern Suburbs or the Atlantic Seaboard. Smaller cities like Bloemfontein or Polokwane are often searched by the city name alone. The pages I build follow how your customers search.
 
 There’s more on each city at [SEO in Cape Town](/seo-cape-town), [SEO in Johannesburg](/seo-johannesburg) and [SEO in Durban](/seo-durban).
 """),

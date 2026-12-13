@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEO for Small Businesses in South Africa · From R600 a Month</title>
-<meta name="description" content="Monthly SEO for South African small businesses: new service pages, technical fixes, Google Business Profile and a report. From R600 a month.">
+<title>SEO for Small Businesses · Monthly SEO | Renovo Studio</title>
+<meta name="description" content="SEO for small businesses: new pages for your services and areas, fixes to your site, your Google Business Profile and a clear report every month.">
 <meta name="author" content="Matthew Rissik">
 <link rel="canonical" href="https://renovostudio.co/seo">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Renovo Studio"><meta property="og:locale" content="en_ZA">
-<meta property="og:title" content="SEO for Small Businesses in South Africa · From R600 a Month"><meta property="og:description" content="Monthly SEO for South African small businesses: new service pages, technical fixes, Google Business Profile and a report. From R600 a month.">
+<meta property="og:title" content="SEO for Small Businesses · Monthly SEO | Renovo Studio"><meta property="og:description" content="SEO for small businesses: new pages for your services and areas, fixes to your site, your Google Business Profile and a clear report every month.">
 <meta property="og:url" content="https://renovostudio.co/seo"><meta property="og:image" content="https://renovostudio.co/assets/img/og/seo.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f5f1">
@@ -79,7 +79,7 @@ section.tight{padding-top:8px}
 
 /* hero */
 .hero{padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(28px,4vw,48px)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
 .lede{font-size:1.15rem;color:var(--ink2);max-width:58ch}
 .facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;margin:1em 0 0;font-size:.98rem}
 .facts li{margin:0;padding-left:22px;position:relative}
@@ -90,30 +90,88 @@ section.tight{padding-top:8px}
 .person span{color:var(--muted)}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
 
-/* search sketch */
-.sketch{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 40px rgba(11,11,11,.06)}
-.sk-bar{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--muted);font-size:.98rem}
-.sk-q{color:var(--ink);white-space:nowrap;overflow:hidden;display:inline-block;max-width:calc(var(--n)*1ch + 2px);border-right:2px solid transparent}
-.sk-hit{position:relative;margin:22px 4px 14px;padding:14px 34px;display:flex;flex-direction:column;gap:2px}
-.sk-url{font-size:.8rem;color:var(--muted)}
-.sk-title{color:#1a4fb4;font-weight:600;font-size:1.04rem}
-.sk-meta{font-size:.82rem;color:var(--muted)}
-.sk-meta b{color:var(--ink);font-weight:700}
-.sk-ring{position:absolute;left:-6px;top:-18px;width:calc(100% + 12px);height:calc(100% + 36px);overflow:visible}
-.sk-ring path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
-.sk-ghost{margin:12px 20px;display:grid;gap:7px}
-.sk-ghost i{display:block;height:9px;border-radius:6px;background:var(--band)}
-.sk-ghost i+i{width:70%}
-.sketch .sk-cap{font-size:.82rem;color:var(--muted);margin:12px 6px 0}
+/* hero journey: search, find, check, call (one 14s loop) */
+.journey{display:grid;grid-template-columns:auto minmax(170px,1fr);gap:24px;align-items:center}
+.jr-stage{position:relative;padding:0 18px 26px 0}
+.jr-phone{width:236px;height:476px;border:9px solid var(--ink);border-radius:38px;background:#fff;position:relative;box-shadow:0 30px 60px -20px rgba(11,11,11,.35)}
+.jr-notch{position:absolute;top:8px;left:50%;width:74px;height:20px;margin-left:-37px;background:var(--ink);border-radius:12px;z-index:2}
+.jr-screen{position:absolute;inset:0;border-radius:29px;overflow:hidden}
+.jr-scene{position:absolute;inset:0;padding:40px 12px 12px;display:flex;flex-direction:column;gap:12px;background:#fff;opacity:0}
+.jr-bar{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:.8rem;color:var(--ink);white-space:nowrap;overflow:hidden}
+.jr-bar svg{flex:none;color:var(--muted)}
+.jr-q{display:inline-block;overflow:hidden;white-space:nowrap;max-width:calc(var(--n)*1ch);border-right:2px solid var(--ink)}
+.jr-ghost{display:grid;gap:6px;padding:4px 6px}
+.jr-ghost i{display:block;height:7px;border-radius:5px;background:var(--band)}
+.jr-ghost i:nth-child(2){width:82%}.jr-ghost i:nth-child(3){width:55%}
+.jr-hit{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;border:2px solid transparent}
+.jr-url{font-size:.66rem;color:var(--muted)}
+.jr-title{font-size:.86rem;font-weight:700;color:#1a4fb4;line-height:1.25}
+.jr-meta{font-size:.68rem;color:var(--muted)}
+.jr-site{padding:34px 0 0;gap:10px}
+.jr-addr{margin:0 12px;font-size:.62rem;color:var(--muted);text-align:center;background:var(--band);border-radius:999px;padding:3px}
+.jr-hero{background:#123d2b;color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.jr-hero b{font-size:1.02rem;line-height:1.2}.jr-hero span{font-size:.72rem;opacity:.85}
+.jr-btns{display:flex;gap:8px;padding:0 12px}
+.jr-btns span{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:.72rem;font-weight:700;border-radius:9px;padding:9px 4px}
+.jr-call{background:var(--accent);color:#fff}.jr-wa{border:1.5px solid var(--ink);color:var(--ink)}
+.jr-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px}.jr-tiles i{height:46px;border-radius:8px;background:var(--band)}
+.jr-calling{align-items:center;justify-content:center;background:#0f2e21;color:#fff;text-align:center;gap:6px}
+.jr-calling b{font-size:1.1rem}.jr-calling span{font-size:.8rem;opacity:.8}
+.jr-av{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;margin-bottom:8px}
+.jr-av svg{width:26px;height:26px}
+.jr-av.sm{width:38px;height:38px;margin:0;flex:none}.jr-av.sm svg{width:17px;height:17px}
+.jr-tap{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(23,96,63,.35);opacity:0;pointer-events:none}
+.jr-toast{position:absolute;right:-6px;bottom:0;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 14px 30px -10px rgba(11,11,11,.25);opacity:0}
+.jr-toast b{display:block;font-size:.9rem}.jr-toast small{display:block;font-size:.74rem;color:var(--muted)}
+.jr-side{display:flex;flex-direction:column;gap:18px}
+.jr-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.jr-steps li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.jr-steps b{display:block;font-size:.95rem;line-height:1.25;color:inherit}.jr-steps small{display:block;font-size:.8rem}
+.jr-n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:.78rem;font-weight:700}
+.jr-pause{align-self:flex-start;font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.journey.paused *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:no-preference){
- .sk-q{animation:type 1.6s steps(var(--n)) .3s both,caret .8s step-end 4}
- .sk-ring path{stroke-dashoffset:1;animation:draw 1.1s ease-out 2.1s forwards}
- .sk-hit{animation:rise .5s ease-out 1.8s both}
+ .jr-scene{animation:jr-scene 14s calc(var(--i)*3.5s) infinite both}
+ .jr-q{animation:jr-type 14s steps(var(--n)) infinite both}
+ .jr-hit{animation:jr-hit 14s infinite both}
+ .jr-tap1{animation:jr-tap1 14s infinite}
+ .jr-tap2{animation:jr-tap2 14s infinite}
+ .jr-calling .jr-av{animation:jr-ring 1.2s ease-out infinite}
+ .jr-toast{animation:jr-toast 14s infinite both}
+ .jr-steps li{animation:jr-step 14s calc(var(--i)*3.5s) infinite both}
 }
-@keyframes type{from{max-width:0}}
-@keyframes caret{50%{border-color:var(--ink)}}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){
+ .jr-scene[style*="--i:2"]{opacity:1}.jr-toast{opacity:1}.jr-pause{display:none}.jr-steps li{color:var(--ink)}
+}
+@keyframes jr-scene{0%{opacity:0;transform:translateY(10px)}2.5%{opacity:1;transform:none}23%{opacity:1;transform:none}25%,100%{opacity:0}}
+@keyframes jr-type{0%,3%{max-width:0}16%,100%{max-width:calc(var(--n)*1ch)}}
+@keyframes jr-hit{0%,29%{border-color:transparent;background:#fff}32%,50%{border-color:var(--accent);background:var(--accent-soft)}100%{border-color:transparent}}
+@keyframes jr-tap1{0%,40%{opacity:0;transform:scale(.4)}42%{opacity:1;transform:scale(.7)}48%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes jr-tap2{0%,64%{opacity:0;transform:scale(.4)}66%{opacity:1;transform:scale(.7)}72%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes jr-ring{0%{box-shadow:0 0 0 0 rgba(23,96,63,.7)}100%{box-shadow:0 0 0 22px rgba(23,96,63,0)}}
+@keyframes jr-toast{0%,79%{opacity:0;transform:translateY(14px)}82%,97%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes jr-step{0%{color:var(--muted)}2.5%,23%{color:var(--accent)}25%,100%{color:var(--muted)}}
+@media (max-width:560px){.journey{grid-template-columns:1fr;justify-items:center}.jr-side{width:100%}.jr-steps{grid-template-columns:1fr 1fr;gap:12px}.jr-steps small{display:none}}
+
+/* where you show up on Google */
+.split-serp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:start}
+.cards.stack{grid-template-columns:1fr}
+@media (max-width:860px){.split-serp{grid-template-columns:1fr}}
+.serp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 18px 40px rgba(11,11,11,.06)}
+.serp-block{position:relative;border:1px solid var(--line);border-radius:12px;padding:26px 14px 12px;display:flex;flex-direction:column;gap:4px}
+.serp-label{position:absolute;top:-10px;left:12px;background:var(--ink);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.serp-map{position:relative;height:78px;border-radius:8px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(var(--line) 1px,transparent 1px) 0 0/34px 34px,var(--band)}
+.pin{position:absolute;top:32%;left:22%;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#9a9a92}
+.pin:nth-child(3){left:72%;top:52%}
+.pin.you{left:48%;top:22%;width:20px;height:20px;background:var(--accent)}
+.serp-row{display:flex;align-items:center;gap:8px;font-size:.86rem;margin-top:6px}
+.stars{color:#d4a017;font-size:.8rem;letter-spacing:1px}
+.chip{margin-left:auto;background:var(--ink);color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 12px}
+.serp-site{background:#123d2b;color:#fff;border-radius:8px;padding:14px 0 12px;display:grid;gap:10px}
+.serp-site b{padding:0 12px}
+.serp-site .jr-wa{border-color:rgba(255,255,255,.8);color:#fff}
+@media (prefers-reduced-motion:no-preference){.pin.you{animation:pin-bob 2.4s ease-in-out infinite}}
+@keyframes pin-bob{50%{transform:rotate(-45deg) translate(3px,-3px)}}
 
 /* tables */
 .table-wrap{overflow-x:auto;margin:1.2em 0 1.4em;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
@@ -126,16 +184,26 @@ tbody th{font-weight:700;width:34%}
 
 /* proof + work */
 .proof{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:1.6em 0}
-.proof img,.work-card img{border-radius:var(--r);border:1px solid var(--line)}
+.proof-img{border-radius:var(--r)}
 .proof-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .proof-stat dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1em 0}
 .proof-stat dt{font-size:.8rem;color:var(--muted);font-weight:600}
 .proof-stat dd{margin:0;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em}
-.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.work-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 18px}
-.work-card h3{margin:.8em 0 .2em}
-.work-card p{font-size:.95rem;margin-bottom:.5em}
-.work-card a{font-weight:700;font-size:.92rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tiles{list-style:none;padding:0;margin:1.6em 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px 24px}
+.tile{margin:0}
+.tile img{border-radius:6px}
+.tile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:.9em 0 .25em}
+.tile-head h2,.tile-head h3{font-size:1.02rem;letter-spacing:-.01em;margin:0}
+.pill{flex:none;font-size:.74rem;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
+.tile p{font-size:.93rem;color:var(--muted);margin:0 0 .4em}
+.visit{font-weight:700;font-size:.92rem;color:var(--ink)}
+.features{display:grid;gap:clamp(40px,7vw,80px);margin-top:1.6em}
+.feature{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+.feature:nth-child(even) .feature-media{order:2}
+.feature-media img{border-radius:12px;box-shadow:0 18px 40px rgba(11,11,11,.12)}
+.feature-text p{color:var(--ink2)}
+@media (max-width:760px){.feature{grid-template-columns:1fr}.feature:nth-child(even) .feature-media{order:0}}
 .after-proof{margin-top:-24px;padding-bottom:8px}
 .band + .wrap.after-proof{background:none}
 @media (max-width:760px){.proof{grid-template-columns:1fr}.proof-stat dl{grid-template-columns:1fr 1fr 1fr}}
@@ -206,57 +274,72 @@ tbody th{font-weight:700;width:34%}
 .foot-base{color:var(--muted);font-size:.85rem;margin-top:24px}
 @media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for South African small businesses. Websites from R999, built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "areaServed": {"@type": "Country", "name": "South Africa"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "WebPage", "@id": "https://renovostudio.co/seo#page", "url": "https://renovostudio.co/seo", "name": "SEO for Small Businesses in South Africa · From R600 a Month", "description": "Monthly SEO for South African small businesses: new service pages, technical fixes, Google Business Profile and a report. From R600 a month.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/seo#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/seo#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "SEO", "item": "https://renovostudio.co/seo"}]}, {"@type": "FAQPage", "@id": "https://renovostudio.co/seo#faq", "mainEntity": [{"@type": "Question", "name": "How long does SEO take?", "acceptedAnswer": {"@type": "Answer", "text": "Months, not weeks. Google can pick up a new page within days, but climbing for a search other businesses want takes steady work over several months. You’ll see what was done each month in the report, so you’re never waiting in the dark."}}, {"@type": "Question", "name": "How much does SEO cost?", "acceptedAnswer": {"@type": "Answer", "text": "From R600 a month. The exact price depends on how many pages and areas you need covered, and I tell you the monthly price before anything starts. No surprises on the invoice."}}, {"@type": "Question", "name": "Do you guarantee rankings?", "acceptedAnswer": {"@type": "Answer", "text": "Quite simply, no. Google decides the rankings, and anyone who guarantees one is guessing or planning to rank you for a search nobody makes. What I can promise is the work: the pages, the fixes and the report, every month."}}, {"@type": "Question", "name": "Should I do SEO or Google Ads?", "acceptedAnswer": {"@type": "Answer", "text": "Ads put you at the top today and stop the day you stop paying. SEO is slower, and the pages keep working after the work is done. Plenty of businesses run ads while SEO catches up."}}, {"@type": "Question", "name": "Can you do SEO on my existing website?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. I look at the site first and tell you what I’d fix. If the site itself is the problem, I’ll say so, and a rebuild may cost less than patching it."}}]}, {"@type": "Service", "@id": "https://renovostudio.co/seo#service", "name": "SEO for small businesses", "serviceType": "Search engine optimisation", "provider": {"@id": "https://renovostudio.co/#org"}, "url": "https://renovostudio.co/seo", "areaServed": [{"@type": "Country", "name": "South Africa"}], "offers": {"@type": "Offer", "priceCurrency": "ZAR", "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": 600, "priceCurrency": "ZAR", "unitText": "MONTH"}}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "WebPage", "@id": "https://renovostudio.co/seo#page", "url": "https://renovostudio.co/seo", "name": "SEO for Small Businesses · Monthly SEO | Renovo Studio", "description": "SEO for small businesses: new pages for your services and areas, fixes to your site, your Google Business Profile and a clear report every month.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/seo#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/seo#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "SEO", "item": "https://renovostudio.co/seo"}]}, {"@type": "FAQPage", "@id": "https://renovostudio.co/seo#faq", "mainEntity": [{"@type": "Question", "name": "How long does SEO take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a few months. Google can find a new page within days, but moving up for searches other businesses want takes steady work. Your monthly report shows what’s been done in the meantime."}}, {"@type": "Question", "name": "How much does SEO cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how many services and areas you want to cover. You’ll get a monthly price before we start. South African businesses can see rand pricing on the city pages: South Africa, Cape Town, Johannesburg, Durban."}}, {"@type": "Question", "name": "Can you guarantee I’ll rank first?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google decides rankings, so anyone promising a specific position is guessing. What I can promise is the work itself: new pages, fixes and a report every month."}}, {"@type": "Question", "name": "Should I do SEO or Google Ads?", "acceptedAnswer": {"@type": "Answer", "text": "Ads put you at the top straight away, but they stop as soon as you stop paying. SEO takes longer, and the pages keep working for you afterwards. Some businesses run ads while their SEO builds up."}}, {"@type": "Question", "name": "Can you work on my existing website?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. I’ll take a look first and tell you what I’d fix. If the site itself is holding you back, I’ll tell you that too, since sometimes a rebuild costs less than patching an old site."}}]}, {"@type": "Service", "@id": "https://renovostudio.co/seo#service", "name": "SEO for small businesses", "serviceType": "Search engine optimisation", "provider": {"@id": "https://renovostudio.co/#org"}, "url": "https://renovostudio.co/seo"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-row">
 <a class="logo" href="/" aria-label="Renovo Studio home"><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio"></a>
-<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul><li><a href="/websites">Websites</a></li><li><a href="/seo" aria-current="page">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/websites#prices">Prices</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></details><ul class="nav-wide"><li><a href="/websites">Websites</a></li><li><a href="/seo" aria-current="page">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/websites#prices">Prices</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></nav>
+<nav aria-label="Main"><details class="menu"><summary>Menu</summary><ul><li><a href="/websites">Websites</a></li><li><a href="/seo" aria-current="page">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></details><ul class="nav-wide"><li><a href="/websites">Websites</a></li><li><a href="/seo" aria-current="page">SEO</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Guides</a></li></ul></nav>
 <a class="btn btn-sm" href="/contact">Get your website started</a>
 </div></header>
 <main id="main">
 <nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>SEO</li></ol></nav>
 <section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">SEO</p>
-<h1>SEO for small businesses in South Africa</h1>
-<p class="lede">SEO is monthly work that gets your website shown for more of the searches your customers make. Each month I build service and area pages, fix what slows Google down, keep your Google Business Profile active, and send you a report.</p>
-<ul class="facts"><li>From <strong>R600</strong> a month</li><li>Exact price agreed <strong>before</strong> anything starts</li><li>A report every month</li></ul>
+<h1>SEO for small businesses</h1>
+<p class="lede">SEO helps more of the right people find you on Google. Each month I add pages for the services and areas you want to be found for, fix anything holding the site back and keep your Google Business Profile up to date. Then I send you a report showing what was done.</p>
+<ul class="facts"><li>Monthly price agreed <strong>upfront</strong></li><li>New pages and fixes every month</li><li>A clear report each month</li></ul>
 <div class="btns"><a class="btn" href="/contact">Ask me about SEO <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
 <div class="person"><img src="/assets/img/site/matthew-rissik-sm.webp" width="56" height="75" alt="Matthew Rissik, founder of Renovo Studio" fetchpriority="high"><p><strong>Matthew Rissik</strong><span>runs Renovo Studio, Cape Town</span></p></div>
-</div><div class="sketch" role="img" aria-label="Example Google search for “physio rondebosch”, with your business circled as the top result">
-  <div class="sk-bar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sk-q" style="--n:17">physio rondebosch</span></div>
-  <div class="sk-hit"><span class="sk-url">yourbusiness.co.za</span><span class="sk-title">Physiotherapist in Rondebosch · Book online</span><span class="sk-meta">Open now · <b>Call</b> · <b>WhatsApp</b></span>
-    <svg class="sk-ring" aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M34 9C130 3 300 4 370 10c22 3 27 28 26 52-1 30-7 50-34 52-100 6-240 5-328 0C10 111 4 92 4 62 4 30 9 11 34 9C60 7 84 6 104 6" pathLength="1"/></svg></div>
-  <div class="sk-ghost"><i></i><i></i></div><div class="sk-ghost"><i></i><i></i></div>
-  <p class="sk-cap">Example search. The top result is the one you want to own.</p>
+</div><div class="journey" data-journey>
+<div class="jr-stage" role="img" aria-label="Animation: a customer searches Google for “physio rondebosch”, finds your business at the top, opens your website and taps Call.">
+ <div class="jr-phone"><div class="jr-notch"></div><div class="jr-screen">
+  <div class="jr-scene" style="--i:0"><div class="jr-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="jr-q" style="--n:17">physio rondebosch</span></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div></div>
+  <div class="jr-scene" style="--i:1"><div class="jr-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>physio rondebosch</span></div>
+   <div class="jr-hit"><span class="jr-url">yourbusiness.co.za</span><span class="jr-title">Physiotherapist in Rondebosch</span><span class="jr-meta">Open now · Call · WhatsApp</span><i class="jr-tap jr-tap1"></i></div><div class="jr-ghost"><i></i><i></i><i></i></div><div class="jr-ghost"><i></i><i></i><i></i></div></div>
+  <div class="jr-scene jr-site" style="--i:2"><div class="jr-addr">yourbusiness.co.za</div><div class="jr-hero"><b>Physiotherapist in Rondebosch</b><span>Book online</span></div>
+   <div class="jr-btns"><span class="jr-call"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call now<i class="jr-tap jr-tap2"></i></span><span class="jr-wa">WhatsApp</span></div><div class="jr-ghost"><i></i><i></i></div><div class="jr-tiles"><i></i><i></i><i></i></div></div>
+  <div class="jr-scene jr-calling" style="--i:3"><span class="jr-av"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><b>Calling…</b><span>Your business</span></div>
+ </div></div>
+ <div class="jr-toast"><span class="jr-av sm"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><b>New call</b><small>Found you on Google</small></span></div>
+</div>
+<div class="jr-side"><ol class="jr-steps"><li style="--i:0"><span class="jr-n">1</span><span><b>They search</b><small>“physio rondebosch”</small></span></li><li style="--i:1"><span class="jr-n">2</span><span><b>They find you first</b><small>Top of the results</small></span></li><li style="--i:2"><span class="jr-n">3</span><span><b>They check your site</b><small>Clear, fast, one tap to call</small></span></li><li style="--i:3"><span class="jr-n">4</span><span><b>They call you</b><small>A new customer</small></span></li></ol>
+<button class="jr-pause" type="button" aria-pressed="false" onclick="var j=this.closest('[data-journey]'),p=j.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play':'Pause'">Pause</button></div>
 </div></div></section>
-<section class="tight"><div class="wrap narrow">
-<div class="table-wrap glance"><table><caption>What monthly SEO includes</caption><tbody><tr><th scope="row">Each month</th><td>New service and area pages, technical fixes, Google Business Profile updates</td></tr><tr><th scope="row">Report</th><td>Every month: what was done, and what Google Search Console shows</td></tr><tr><th scope="row">Price</th><td>From R600 a month, exact price agreed before anything starts</td></tr><tr><th scope="row">Rankings</th><td>Not promised. The work is.</td></tr><tr><th scope="row">Where</th><td>Businesses anywhere in South Africa, run from Cape Town</td></tr></tbody></table></div>
-</div></section>
 <section class="band" id="proof"><div class="wrap">
-<h2>What SEO looked like for a client</h2><p class="lead">Silver Solutions had a website redesign with SEO built in. These are its Google Search Console numbers over 16 months. Impressions are how often Google showed the site. Clicks are people who came through.</p>
-<div class="proof"><div class="proof-stat"><p class="tag">Logistics · South Africa · website redesign</p><h3>Silver Solutions Logistics</h3><p>A website redesign of mine. Google Search Console, 16 months from December 2024.</p><dl><div><dt>Clicks from Google</dt><dd>2.11K</dd></div><div><dt>Times shown on Google</dt><dd>60.4K</dd></div><div><dt>Average position</dt><dd>7.2</dd></div></dl><p class="small">Search Console numbers, not sales.</p></div>
-<img src="/assets/img/site/silver-solutions.webp" srcset="/assets/img/site/silver-solutions-600.webp 600w, /assets/img/site/silver-solutions.webp 1200w" sizes="(min-width: 900px) 520px, 92vw" width="1200" height="900" alt="Silver Solutions Logistics website home page with a row of white trucks, on a lilac background" loading="lazy" decoding="async"></div></div></section>
-<section><div class="wrap narrow">
-<h2>What gets done each month</h2>
+<h2>How one site did on Google</h2><p class="lead">Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months.</p>
+<div class="proof"><div class="proof-stat"><p class="tag">Logistics · South Africa · website redesign</p><h3>Silver Solutions Logistics</h3><p>Website redesign with SEO built in. Google Search Console, 16 months from December 2024.</p><dl><div><dt>Clicks from Google</dt><dd>2.11K</dd></div><div><dt>Times shown on Google</dt><dd>60.4K</dd></div><div><dt>Average position</dt><dd>7.2</dd></div></dl><p class="small">Source: Google Search Console.</p></div>
+<img class="proof-img" src="/assets/img/work/silver-solutions-card.webp" srcset="/assets/img/work/silver-solutions-card-480.webp 480w, /assets/img/work/silver-solutions-card.webp 800w" sizes="(min-width: 900px) 520px, 92vw" width="800" height="600" alt="Silver Solutions logo" loading="lazy" decoding="async"></div></div></section>
+<section><div class="wrap split-serp">
+<div><h2>What I do each month</h2>
 <h3>Pages for the searches you’re missing</h3>
-<p>Most small business sites have one services page. People search for one service in one area, like “geyser repairs Bryanston”. A page built for that search has a chance. A page that lists eleven services doesn’t.</p>
-<h3>Technical fixes</h3>
-<p>Slow pages, broken links, missing titles, pages Google can’t read. Dull work, and it’s often the reason good pages sit on page five.</p>
+<p>Most small business sites have a single services page. But people search for one thing in one place, like “geyser repairs Bryanston” or “deck repair Pelham”. A page written for that search stands a much better chance of showing up.</p>
+<h3>Fixes to the site</h3>
+<p>Slow pages, broken links, missing titles and pages Google can’t read properly. It isn’t glamorous, but it’s often what keeps a good site off the first page.</p>
 <h3>Your Google Business Profile</h3>
-<p>The listing that shows in the map box. I keep it filled in, matched to your website, and active, so Google sees a business that’s open and paying attention.</p>
-<h3>A report you can read</h3>
-<p>Every month: what I did, which pages went live, and what Google Search Console shows. No 30-slide deck. If a report needs a table of contents, it isn’t a report.</p>
-</div></section>
-<section class="band"><div class="wrap"><h2>How SEO with me works</h2><ol class="steps"><li><h3>Send me your website</h3><p>And tell me what you do, where you work and which searches you want to show up for.</p></li><li><h3>I tell you what I’d fix first</h3><p>The pages, the fixes and the monthly price. Agreed before anything starts.</p></li><li><h3>I do the work each month</h3><p>New pages, technical fixes and your Google Business Profile, in the order that matters most.</p></li><li><h3>You get a report</h3><p>What I did, what went live and what Google Search Console shows. Every month.</p></li></ol></div></section>
-<section id="faq"><div class="wrap narrow"><h2>Questions about SEO</h2><div class="faq"><details><summary>How long does SEO take?</summary><div><p>Months, not weeks. Google can pick up a new page within days, but climbing for a search other businesses want takes steady work over several months. You’ll see what was done each month in the report, so you’re never waiting in the dark.</p></div></details><details><summary>How much does SEO cost?</summary><div><p>From R600 a month. The exact price depends on how many pages and areas you need covered, and I tell you the monthly price before anything starts. No surprises on the invoice.</p></div></details><details><summary>Do you guarantee rankings?</summary><div><p>Quite simply, no. Google decides the rankings, and anyone who guarantees one is guessing or planning to rank you for a search nobody makes. What I can promise is the work: the pages, the fixes and the report, every month.</p></div></details><details><summary>Should I do SEO or Google Ads?</summary><div><p>Ads put you at the top today and stop the day you stop paying. SEO is slower, and the pages keep working after the work is done. Plenty of businesses run ads while SEO catches up.</p></div></details><details><summary>Can you do SEO on my existing website?</summary><div><p>Usually, yes. I look at the site first and tell you what I’d fix. If the site itself is the problem, I’ll say so, and a rebuild may cost less than patching it.</p></div></details></div></div></section>
-<section><div class="wrap"><h2 class="h3">SEO in your city</h2><ul class="chips"><li><a href="/seo-south-africa">SEO South Africa</a></li><li><a href="/seo-cape-town">SEO Cape Town</a></li><li><a href="/seo-johannesburg">SEO Johannesburg</a></li><li><a href="/seo-durban">SEO Durban</a></li></ul></div></section>
-<section class="cta-band"><div class="wrap narrow"><h2>Ask me what I’d fix first</h2><p>Send me your website address. I’ll tell you what I’d fix first and what it costs per month, before anything starts.</p><div class="btns"><a class="btn" href="/contact">Ask me about SEO <span aria-hidden="true">→</span></a><a class="btn-2 on-dark" href="mailto:matt@renovostudio.co">Email me</a></div></div></section>
+<p>That’s the listing that appears in the map results. I keep it complete, consistent with your website and regularly updated.</p>
+<h3>A report you can actually read</h3>
+<p>Each month you get a short summary of what I did, which pages went live and what Google Search Console is showing. Plain English, no jargon.</p>
+</div>
+<div class="serp" role="img" aria-label="Example Google results page for “geyser repairs bryanston”, showing your business in the map results and in the normal results, linking to a page about that service.">
+ <div class="jr-bar serp-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>geyser repairs bryanston</span></div>
+ <div class="serp-block"><span class="serp-label">Google Business Profile</span>
+  <div class="serp-map"><i class="pin"></i><i class="pin you"></i><i class="pin"></i></div>
+  <div class="serp-row"><b>Your Business</b><span class="stars">★★★★★</span><span class="chip">Call</span></div></div>
+ <div class="serp-block"><span class="serp-label">A page for the search (SEO)</span>
+  <span class="jr-url">yourbusiness.co.za › geyser-repairs-bryanston</span><span class="jr-title">Geyser repairs in Bryanston</span><div class="jr-ghost"><i></i><i></i></div></div>
+ <div class="serp-block"><span class="serp-label">Your website</span>
+  <div class="serp-site"><b>Geyser repairs in Bryanston</b><div class="jr-btns"><span class="jr-call">Call now</span><span class="jr-wa">WhatsApp</span></div></div></div>
+</div></div></section>
+<section class="band"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><h3>Send me your website</h3><p>Tell me what you do, where you work and which searches you’d like to show up for.</p></li><li><h3>I tell you where I’d start</h3><p>The pages I’d add, what I’d fix and the monthly price. We agree on it before anything starts.</p></li><li><h3>I do the work each month</h3><p>New pages, fixes to the site and updates to your Google Business Profile, starting with what matters most.</p></li><li><h3>You get a report</h3><p>A short summary each month of what I did and how the site is doing in Google Search Console.</p></li></ol></div></section>
+<section id="faq"><div class="wrap narrow"><h2>Common questions about SEO</h2><div class="faq"><details><summary>How long does SEO take?</summary><div><p>Usually a few months. Google can find a new page within days, but moving up for searches other businesses want takes steady work. Your monthly report shows what’s been done in the meantime.</p></div></details><details><summary>How much does SEO cost?</summary><div><p>It depends on how many services and areas you want to cover. You’ll get a monthly price before we start. South African businesses can see rand pricing on the city pages: <a href="/seo-south-africa">South Africa</a>, <a href="/seo-cape-town">Cape Town</a>, <a href="/seo-johannesburg">Johannesburg</a>, <a href="/seo-durban">Durban</a>.</p></div></details><details><summary>Can you guarantee I’ll rank first?</summary><div><p>No. Google decides rankings, so anyone promising a specific position is guessing. What I can promise is the work itself: new pages, fixes and a report every month.</p></div></details><details><summary>Should I do SEO or Google Ads?</summary><div><p>Ads put you at the top straight away, but they stop as soon as you stop paying. SEO takes longer, and the pages keep working for you afterwards. Some businesses run ads while their SEO builds up.</p></div></details><details><summary>Can you work on my existing website?</summary><div><p>Usually, yes. I’ll take a look first and tell you what I’d fix. If the site itself is holding you back, I’ll tell you that too, since sometimes a rebuild costs less than patching an old site.</p></div></details></div></div></section>
+<section><div class="wrap"><h2 class="h3">SEO in South Africa</h2><ul class="chips"><li><a href="/seo-south-africa">SEO South Africa</a></li><li><a href="/seo-cape-town">SEO Cape Town</a></li><li><a href="/seo-johannesburg">SEO Johannesburg</a></li><li><a href="/seo-durban">SEO Durban</a></li></ul></div></section>
+<section class="cta-band"><div class="wrap narrow"><h2>Not sure where to start?</h2><p>Send me your website and I’ll tell you what I’d work on first and what it would cost each month.</p><div class="btns"><a class="btn" href="/contact">Ask me about SEO <span aria-hidden="true">→</span></a><a class="btn-2 on-dark" href="mailto:matt@renovostudio.co">Email me</a></div></div></section>
 </main>
 <footer class="site-foot"><div class="wrap foot-grid">
 <div><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio" loading="lazy">
-<p>Websites and SEO for South African businesses. Run by Matthew Rissik from Cape Town, for clients anywhere in South Africa.</p>
+<p>Websites and SEO for small businesses. Run by Matthew Rissik from Cape Town, for clients in South Africa and abroad.</p>
 <ul class="plain"><li><a href="mailto:matt@renovostudio.co">matt@renovostudio.co</a></li></ul></div>
 <div><p class="foot-h">Websites</p><ul class="plain"><li><a href="/website-design-cape-town">Website design Cape Town</a></li><li><a href="/web-design-pretoria">Web design Pretoria</a></li><li><a href="/web-design-sandton">Web design Sandton</a></li><li><a href="/website-design-durban">Website design Durban</a></li><li><a href="/wordpress-website-design-south-africa">Do you need WordPress?</a></li></ul></div>
 <div><p class="foot-h">SEO</p><ul class="plain"><li><a href="/seo-south-africa">SEO South Africa</a></li><li><a href="/seo-cape-town">SEO Cape Town</a></li><li><a href="/seo-johannesburg">SEO Johannesburg</a></li><li><a href="/seo-durban">SEO Durban</a></li></ul></div>

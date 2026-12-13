@@ -10,7 +10,7 @@ PAGE = {
     "eyebrow": "Websites for Sandton firms and service businesses",
     "h1": "Web design in Sandton, from R999",
     "og_title": "Web design in Sandton, from R999, live in 1–3 days",
-    "lede": "I build websites for Sandton consultants, firms and service businesses that a buyer can compare side by side and still pick you. R999 for 3–5 pages, R1,799 for up to 10, live in 1–3 days.",
+    "lede": "I build websites for Sandton consultants, firms and service businesses that make it easy for a buyer to choose you. R999 for 3–5 pages, R1,799 for up to 10, live in 1–3 days.",
     "search": ("accountant sandton", "Sandton Accountants · Tax and payroll for SMEs"),
     "answer": """
 Web design in Sandton with me costs R999 for a 3–5 page website or R1,799 for up to 10 pages, built in 1–3 days. The price is fixed before any work starts. Bigger sites, like a firm with many partners and practice areas, get a fixed quote first.
@@ -24,19 +24,19 @@ Web design in Sandton with me costs R999 for a 3–5 page website or R1,799 for 
     ],
     "glance_caption": "Web design in Sandton at a glance",
     "problem": ("Why Sandton buyers pick the other firm", """
-A buyer in Sandton rarely emails the first firm they find. They open two or three websites, read them over coffee or between meetings, and then email one. Sometimes they forward the links to a partner first.
+Your next client may well be comparing you with two or three other firms right now. A buyer in Sandton will often open a few websites, read them between meetings, and email the one that makes the most sense. Sometimes they forward the links to a partner first.
 
-So your website is in a side-by-side test you never see. The firm that wins it is usually the one that answers three questions fastest. What exactly do you do? Who have you done it for? Who will I be speaking to?
+The firm that gets the email is usually the one whose site quickly answers what the buyer wants to know: what exactly you do, who you’ve done it for and who they’ll be speaking to.
 
-Most professional services sites answer none of them on the first screen. They open with a photo of a glass building and a line about “partnering for success”. Somewhere there’s a stock photo of two people shaking hands in a boardroom. Plenty of Sandton firms have used it, and I’d like it quietly retired.
+Many professional services sites leave those answers further down the page. The first screen shows a photo of an office building and a general line about “partnering for success”, and the buyer has to dig for the detail they came for.
 
-A Sandton website I build puts those three answers at the top, with your name, your people and a way to get in touch on every page.
+When I build a Sandton website, those answers go at the top, and your name, your people and a way to get in touch are on every page.
 """),
     "sections": [
         ("How people search in and around Sandton", """
-Johannesburg people search by suburb. Someone in Bryanston looking for a bookkeeper types “bookkeeper bryanston”, not “bookkeeper johannesburg”. An office manager in Sunninghill searches for an IT company in Sunninghill, because nobody wants a technician stuck on William Nicol at 4pm.
+People in Johannesburg often search by suburb. Someone in Bryanston looking for a bookkeeper might type “bookkeeper bryanston”. An office manager in Sunninghill might look for an IT company in Sunninghill, so a technician can get there quickly when something breaks.
 
-Sandton is also one name covering a lot of ground. Bryanston, Rivonia, Morningside, Sunninghill and Fourways all sit inside it, and people often search for those names on their own. Rosebank and Illovo are right next door and get searched separately too.
+Sandton also covers a lot of ground. Bryanston, Rivonia, Morningside, Sunninghill and Fourways all sit inside it, and people often search for those names on their own. Rosebank and Illovo are right next door and get searched separately too.
 
 These are the groups most Sandton businesses work in:
 
@@ -59,22 +59,22 @@ One line at the top. “Tax and payroll for owner-run businesses” beats “Fin
 
 ### The people
 
-Names, photos and what each person does. Buyers in professional services are hiring judgement, and judgement belongs to people. A firm with no names on its site looks like it’s hiding something, even when it isn’t.
+Names, photos and what each person does. When someone hires a professional firm, they’re trusting the people in it, so they want to see who those people are. A site without names makes that harder.
 
 ### Proof
 
-The sectors you know, the kinds of clients you work with, and case studies if you have them. You don’t need to name clients who’d rather stay private. “A 40-person logistics company in Midrand” tells the buyer plenty.
+The sectors you know, the kinds of clients you work with, and case studies if you have them. You don’t need to name clients who’d rather stay private. A short description, such as “a 40-person logistics company in Midrand”, still tells the buyer plenty.
 
 ### An easy next step
 
-A phone number, an email address and a WhatsApp button, on every page. A short contact form is fine. A form that asks for annual turnover before you can say hello is not.
+A phone number, an email address and a WhatsApp button, on every page. A short contact form works well too, as long as it only asks for what you need to reply.
 """),
         ("Sandton, Randburg or Midrand?", """
 Many Sandton firms work right across the north of Johannesburg. If that’s you, say which areas you cover in plain words, near the top.
 
 Randburg has lots of owner-run service businesses. Their customers want to see the areas covered, real photos of the work and a quick way to call. Midrand sits between Sandton and Centurion, so a Midrand business often serves Pretoria clients too. If you do, name both. For Pretoria-side businesses, I’ve written a page on [web design in Pretoria](/web-design-pretoria).
 
-A site that only says “Gauteng” leaves the buyer to work out whether you cover their area. Most won’t bother. They’ll open the next tab.
+A site that only says “Gauteng” leaves the buyer to work out whether you cover their area, and many will simply move on to a firm that says so.
 """),
         ("R999 or R1,799 for a Sandton firm?", """
 It depends on how many different things you sell, and to whom.
@@ -86,11 +86,11 @@ A firm with several services or several partners usually needs the 10 page site.
 If you need more than 10 pages, I’ll quote a fixed price first.
 """),
         ("Working with me from Sandton", """
-I’m based in Cape Town and work with businesses across South Africa. We talk on WhatsApp, a call or email. Same time zone, and you skip the Rivonia Road traffic. So do I.
+I’m based in Cape Town and work with businesses across South Africa. We talk on WhatsApp, a call or email, whichever suits you. We’re in the same time zone, so it’s easy to fit around your day.
 
 You don’t need to write anything. Tell me what you do, who you do it for and which areas you cover. Send a logo, photos of your team and any case studies you already have. I write the words, build the pages and send you a link to check.
 
-If partners or directors need to sign off, send them the same link. A preview they can click through is quicker than another meeting about the website. Once it’s approved, it goes live.
+If partners or directors need to sign off, send them the same link. They can click through the preview when it suits them and send their comments, which is usually quicker than finding a time for everyone to meet. Once it’s approved, it goes live.
 """),
     ],
     "faqs": [

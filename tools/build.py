@@ -121,13 +121,44 @@ def person_chip(note: str = "runs Renovo Studio, Cape Town") -> str:
 
 
 def search_sketch(query: str, title: str, url: str = "yourbusiness.co.za") -> str:
+    """Hero animation: a customer searches, finds you first, checks your site and calls.
+    Pure CSS, one 14s loop, with a pause button. Reduced motion shows a still frame."""
+    head = title.split(" · ")[0]
+    extra = title.split(" · ")[1] if " · " in title else "Call today"
     n = len(query)
-    return f'''<div class="sketch" role="img" aria-label="Example Google search for “{esc(query)}”, with your business circled as the top result">
-  <div class="sk-bar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sk-q" style="--n:{n}">{esc(query)}</span></div>
-  <div class="sk-hit"><span class="sk-url">{esc(url)}</span><span class="sk-title">{esc(title)}</span><span class="sk-meta">Open now · <b>Call</b> · <b>WhatsApp</b></span>
-    <svg class="sk-ring" aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M34 9C130 3 300 4 370 10c22 3 27 28 26 52-1 30-7 50-34 52-100 6-240 5-328 0C10 111 4 92 4 62 4 30 9 11 34 9C60 7 84 6 104 6" pathLength="1"/></svg></div>
-  <div class="sk-ghost"><i></i><i></i></div><div class="sk-ghost"><i></i><i></i></div>
-  <p class="sk-cap">Example search. The top result is the one you want to own.</p>
+    search_icon = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+    phone_icon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
+    ghost = '<div class="jr-ghost"><i></i><i></i><i></i></div>'
+    steps = [("They search", f"“{query}”"), ("They find you first", "Top of the results"), ("They check your site", "Clear, fast, one tap to call"), ("They call you", "A new customer")]
+    steps_html = "".join(f'<li style="--i:{i}"><span class="jr-n">{i + 1}</span><span><b>{esc(a)}</b><small>{esc(c)}</small></span></li>' for i, (a, c) in enumerate(steps))
+    return f'''<div class="journey" data-journey>
+<div class="jr-stage" role="img" aria-label="Animation: a customer searches Google for “{esc(query)}”, finds your business at the top, opens your website and taps Call.">
+ <div class="jr-phone"><div class="jr-notch"></div><div class="jr-screen">
+  <div class="jr-scene" style="--i:0"><div class="jr-bar">{search_icon}<span class="jr-q" style="--n:{n}">{esc(query)}</span></div>{ghost}{ghost}{ghost}</div>
+  <div class="jr-scene" style="--i:1"><div class="jr-bar">{search_icon}<span>{esc(query)}</span></div>
+   <div class="jr-hit"><span class="jr-url">{esc(url)}</span><span class="jr-title">{esc(head)}</span><span class="jr-meta">Open now · Call · WhatsApp</span><i class="jr-tap jr-tap1"></i></div>{ghost}{ghost}</div>
+  <div class="jr-scene jr-site" style="--i:2"><div class="jr-addr">{esc(url)}</div><div class="jr-hero"><b>{esc(head)}</b><span>{esc(extra)}</span></div>
+   <div class="jr-btns"><span class="jr-call">{phone_icon}Call now<i class="jr-tap jr-tap2"></i></span><span class="jr-wa">WhatsApp</span></div><div class="jr-ghost"><i></i><i></i></div><div class="jr-tiles"><i></i><i></i><i></i></div></div>
+  <div class="jr-scene jr-calling" style="--i:3"><span class="jr-av">{phone_icon}</span><b>Calling…</b><span>Your business</span></div>
+ </div></div>
+ <div class="jr-toast"><span class="jr-av sm">{phone_icon}</span><span><b>New call</b><small>Found you on Google</small></span></div>
+</div>
+<div class="jr-side"><ol class="jr-steps">{steps_html}</ol>
+<button class="jr-pause" type="button" aria-pressed="false" onclick="var j=this.closest('[data-journey]'),p=j.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play':'Pause'">Pause</button></div>
+</div>'''
+
+
+def where_you_show(query: str = "geyser repairs bryanston", url: str = "yourbusiness.co.za", slug: str = "geyser-repairs-bryanston", head: str = "Geyser repairs in Bryanston") -> str:
+    """Illustration: the places your business can show up on a Google results page."""
+    return f'''<div class="serp" role="img" aria-label="Example Google results page for “{esc(query)}”, showing your business in the map results and in the normal results, linking to a page about that service.">
+ <div class="jr-bar serp-bar"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>{esc(query)}</span></div>
+ <div class="serp-block"><span class="serp-label">Google Business Profile</span>
+  <div class="serp-map"><i class="pin"></i><i class="pin you"></i><i class="pin"></i></div>
+  <div class="serp-row"><b>Your Business</b><span class="stars">★★★★★</span><span class="chip">Call</span></div></div>
+ <div class="serp-block"><span class="serp-label">A page for the search (SEO)</span>
+  <span class="jr-url">{esc(url)} › {esc(slug)}</span><span class="jr-title">{esc(head)}</span><div class="jr-ghost"><i></i><i></i></div></div>
+ <div class="serp-block"><span class="serp-label">Your website</span>
+  <div class="serp-site"><b>{esc(head)}</b><div class="jr-btns"><span class="jr-call">Call now</span><span class="jr-wa">WhatsApp</span></div></div></div>
 </div>'''
 
 
@@ -136,27 +167,56 @@ def at_a_glance(rows: list[tuple[str, str]], caption: str) -> str:
     return f'<div class="table-wrap glance"><table><caption>{esc(caption)}</caption><tbody>{body}</tbody></table></div>'
 
 
-def work_cards(limit: int | None = None, heading_level: int = 3) -> str:
-    cards = []
-    for w in O.WORK[:limit]:
-        link = f'<a href="{esc(w["url"])}" target="_blank" rel="noopener">See the live site <span aria-hidden="true">↗</span></a>' if w.get("url") else ""
-        cards.append(
-            f'<article class="work-card"><img src="{w["img"]}" srcset="{w["img"][:-5]}-600.webp 600w, {w["img"]} 1200w" sizes="(min-width: 900px) 520px, 92vw" width="1200" height="{w.get("h", 900)}" alt="{esc(w["alt"])}" loading="lazy" decoding="async">'
-            f'<h{heading_level}>{esc(w["name"])}</h{heading_level}><p class="tag">{esc(w["what"])}</p><p>{inline(w["note"])}</p>{link}</article>'
-        )
-    return '<div class="work-grid">' + "".join(cards) + "</div>"
+def _proj(slug: str) -> dict:
+    return next(x for x in O.PROJECTS if x["slug"] == slug)
 
 
-def proof_block(h2: str = "Websites I’ve built, and what Google shows for them", intro: str | None = None, work: bool = True) -> str:
+def _visit(w: dict, label: str = "Visit the site") -> str:
+    if not w.get("url"):
+        return ""
+    return f'<a class="visit" href="{esc(w["url"])}" target="_blank" rel="noopener">{label} <span aria-hidden="true">↗</span><span class="sr"> ({esc(w["name"])}, opens in a new tab)</span></a>'
+
+
+def work_tiles(slugs: list[str] | None = None, heading_level: int = 3) -> str:
+    """Logo tiles, like matthewrissik.com/projects."""
+    items = [_proj(x) for x in slugs] if slugs else O.PROJECTS
+    h = f"h{heading_level}"
+    out = []
+    for w in items:
+        img = f"/assets/img/work/{w['slug']}-card"
+        out.append(
+            f'<li class="tile"><img src="{img}.webp" srcset="{img}-480.webp 480w, {img}.webp 800w" sizes="(min-width: 900px) 340px, 92vw" '
+            f'width="800" height="600" alt="{esc(w["name"])} logo" loading="lazy" decoding="async">'
+            f'<div class="tile-head"><{h}>{esc(w["name"])}</{h}><span class="pill">{esc(w.get("kind", "Website"))}</span></div>'
+            f'<p>{esc(w["note"])}</p>{_visit(w)}</li>')
+    return '<ul class="tiles">' + "".join(out) + "</ul>"
+
+
+def featured_work(limit: int | None = None, heading_level: int = 3) -> str:
+    """Big live-site previews, alternating sides, like the matthewrissik.com home page."""
+    h = f"h{heading_level}"
+    out = []
+    for w in [x for x in O.PROJECTS if x.get("preview")][:limit]:
+        img = f"/assets/img/work/{w['slug']}-preview"
+        pic = (f'<img src="{img}.webp" srcset="{img}-600.webp 600w, {img}.webp 960w" sizes="(min-width: 900px) 600px, 92vw" '
+               f'width="960" height="600" alt="{esc(w["name"])} website home page" loading="lazy" decoding="async">')
+        out.append(f'<article class="feature"><div class="feature-media">{pic}</div><div class="feature-text">'
+                   f'<p class="tag">{esc(w.get("kind", "Website"))} · {esc(w["sector"])}</p><{h}>{esc(w["name"])}</{h}>'
+                   f'<p>{esc(w["note"])}</p>{_visit(w)}</div></article>')
+    return '<div class="features">' + "".join(out) + "</div>"
+
+
+def proof_block(h2: str = "Websites I’ve built, and how one did on Google", intro: str | None = None, work: bool = True) -> str:
     s = O.SILVER
-    intro = intro or "Straight from Google Search Console. Impressions are how often Google showed the site in its results. Clicks are people who came through. They’re not sales figures, but they’re where every enquiry from Google starts."
+    intro = intro or "Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months."
     stats = "".join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in s["stats"])
+    img = s["img"][:-5]
     out = f'''<section class="band" id="proof"><div class="wrap">
 <h2>{esc(h2)}</h2><p class="lead">{inline(intro)}</p>
 <div class="proof"><div class="proof-stat"><p class="tag">{esc(s["what"])}</p><h3>{esc(s["name"])}</h3><p>{inline(s["note"])}</p><dl>{stats}</dl><p class="small">{esc(s["limit"])}</p></div>
-<img src="{s["img"]}" srcset="{s["img"][:-5]}-600.webp 600w, {s["img"]} 1200w" sizes="(min-width: 900px) 520px, 92vw" width="1200" height="900" alt="{esc(s["alt"])}" loading="lazy" decoding="async"></div>'''
+<img class="proof-img" src="{s["img"]}" srcset="{img}-480.webp 480w, {s["img"]} 800w" sizes="(min-width: 900px) 520px, 92vw" width="800" height="600" alt="{esc(s["alt"])}" loading="lazy" decoding="async"></div>'''
     if work:
-        out += work_cards()
+        out += work_tiles(O.LOCAL_TILES)
     return out + "</div></section>"
 
 
@@ -199,7 +259,7 @@ def section(h2: str, body: str, band: bool = False, id_: str | None = None, narr
 
 # --------------------------------------------------------------------------- layout
 
-NAV = [("/websites", "Websites"), ("/seo", "SEO"), ("/work", "Work"), ("/websites#prices", "Prices"), ("/about", "About"), ("/blog", "Guides")]
+NAV = [("/websites", "Websites"), ("/seo", "SEO"), ("/work", "Work"), ("/about", "About"), ("/blog", "Guides")]
 LANDING_NAMES: dict[str, str] = {}
 CSS = (ROOT / "assets/css/site.css").read_text()
 
@@ -223,7 +283,7 @@ def footer(updated: str = TODAY) -> str:
     wa_li = f'<li><a href="{esc(wa)}" target="_blank" rel="noopener">WhatsApp</a></li>' if wa else ""
     return f'''<footer class="site-foot"><div class="wrap foot-grid">
 <div><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio" loading="lazy">
-<p>Websites and SEO for South African businesses. Run by Matthew Rissik from Cape Town, for clients anywhere in South Africa.</p>
+<p>Websites and SEO for small businesses. Run by Matthew Rissik from Cape Town, for clients in South Africa and abroad.</p>
 <ul class="plain"><li><a href="mailto:{O.EMAIL}">{O.EMAIL}</a></li>{wa_li}</ul></div>
 <div><p class="foot-h">Websites</p><ul class="plain">{web}</ul></div>
 <div><p class="foot-h">SEO</p><ul class="plain">{seo}</ul></div>
@@ -249,12 +309,11 @@ def schema_graph(page: dict) -> list[dict]:
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Renovo Studio", "url": SITE + "/",
            "logo": SITE + "/assets/img/renovo-logo.png", "email": O.EMAIL,
            "description": O.ORG_DESCRIPTION, "founder": {"@id": SITE + "/#matthew"},
-           "areaServed": {"@type": "Country", "name": "South Africa"},
            "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}
     if O.ORG_SAME_AS:
         org["sameAs"] = O.ORG_SAME_AS
     if O.WHATSAPP:
-        org["contactPoint"] = {"@type": "ContactPoint", "contactType": "sales", "telephone": "+" + O.WHATSAPP, "email": O.EMAIL, "areaServed": "ZA", "availableLanguage": "en"}
+        org["contactPoint"] = {"@type": "ContactPoint", "contactType": "sales", "telephone": "+" + O.WHATSAPP, "email": O.EMAIL, "availableLanguage": "en"}
     person = {"@type": "Person", "@id": SITE + "/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder",
               "url": SITE + "/about", "image": SITE + "/assets/img/site/matthew-rissik.webp",
               "worksFor": {"@id": SITE + "/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"},
@@ -277,9 +336,10 @@ def schema_graph(page: dict) -> list[dict]:
     if page.get("service"):
         sv = page["service"]
         s = {"@type": "Service", "@id": url + "#service", "name": sv["name"], "serviceType": sv["type"],
-             "provider": {"@id": SITE + "/#org"}, "url": url,
-             "areaServed": [{"@type": sv.get("area_type", "City"), "name": a} for a in sv["areas"]]}
-        if page.get("market", "za") != "za":
+             "provider": {"@id": SITE + "/#org"}, "url": url}
+        if sv.get("areas"):
+            s["areaServed"] = [{"@type": sv.get("area_type", "City"), "name": a} for a in sv["areas"]]
+        if page.get("market", "intl") != "za":   # rand offers only on SA landing pages, which set market="za"
             pass
         elif sv["type"] == "Website design":
             s["offers"] = [{"@type": "Offer", "name": p["name"], "price": str(p["amount"]), "priceCurrency": "ZAR"} for p in O.PACKAGES if p.get("amount")]
@@ -451,7 +511,7 @@ def main() -> None:
     used: dict[str, str] = {}
     for p in pages:
         slug = p["path"].strip("/").replace("/", "-") or "home"
-        p["og"] = og_image(slug, p.get("og_title", p["h1"]), O.OG_SUB if not p.get("post") else "A guide by Matthew Rissik · Renovo Studio")
+        p["og"] = og_image(slug, p.get("og_title", p["h1"]), "A guide by Matthew Rissik · Renovo Studio" if p.get("post") else (O.OG_SUB_ZA if p.get("market") == "za" and "seo" not in slug else O.OG_SUB))
         kw = p.get("keyword")
         if kw:
             if kw in used:
@@ -476,8 +536,8 @@ def main() -> None:
 
     # llms.txt
     L = [f"# Renovo Studio", "", f"> {O.ORG_DESCRIPTION}", "",
-         "Renovo Studio is run by Matthew Rissik from Cape Town and works with businesses anywhere in South Africa, remotely.", "",
-         "## Prices", ""] + [f"- {p['name']}: {p['price']} ({p['time']})" for p in O.PACKAGES] + [f"- {O.TERMS}", "",
+         "Renovo Studio is run by Matthew Rissik from Cape Town and works remotely with businesses in South Africa and abroad.", "",
+         "## Prices for South African businesses", "", "Rand prices for South African clients only. Businesses elsewhere get a fixed quote before any work starts.", ""] + [f"- {p['name']}: {p['price']} ({p['time']})" for p in O.PACKAGES] + [f"- {O.TERMS}", "",
          "## Pages", ""]
     for p in urls:
         L.append(f"- [{p['h1']}]({url_for(p['path'])}): {p['description']}")
