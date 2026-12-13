@@ -163,13 +163,9 @@ def pages(b, posts: list[dict]) -> list[dict]:
 </div></section>
 {b.proof_block(h2="How one site did on Google", work=False)}
 <section><div class="wrap">
-<h2>All projects</h2>
-<p class="lead">Click through to see the ones that are live.</p>
-{b.work_tiles()}
-</div></section>
-<section><div class="wrap narrow">
-<h2>More of my work</h2>
-<p>You’ll find more projects, including case studies, on my personal site, <a href="https://matthewrissik.com/projects" target="_blank" rel="noopener">matthewrissik.com</a>.</p>
+<h2>More projects</h2>
+<p class="lead">Click through to see the ones that are live. You’ll find case studies on my personal site, <a href="https://matthewrissik.com/projects" target="_blank" rel="noopener">matthewrissik.com</a>.</p>
+{b.work_tiles(exclude=3)}
 </div></section>
 {b.cta_band("Want your business here next?", "Tell me what you do and where you work, and I’ll send you a quote.")}'''
     out.append({"path": "/work", "file": "work.html", "title": "Website Design Portfolio | Renovo Studio",
@@ -178,19 +174,26 @@ def pages(b, posts: list[dict]) -> list[dict]:
                 "body": work, "keyword": "website design portfolio", "priority": "0.8"})
 
     # ------------------------------------------------------------------ about
-    about = f'''<section class="hero"><div class="wrap split">
+    about = f'''<section class="hero"><div class="wrap split about-hero">
 <img src="/assets/img/site/matthew-rissik.webp" width="480" height="640" alt="Matthew Rissik, smiling with arms crossed, in front of vineyards and mountains" fetchpriority="high">
 <div><h1>Matthew Rissik, founder of Renovo Studio</h1>
 <p class="lede">I’m Matthew Rissik, and I run Renovo Studio from Cape Town. I design websites and do SEO for small businesses in South Africa and abroad.</p>
+{b.cta_buttons()}
+</div></div></section>
+<section><div class="wrap narrow">
 <h2>How I work</h2>
 <p>You’ll deal with me from the first message until your site goes live, and I bring in specialists when a project needs them. You’ll know the price before any work starts, and you’ll see the site before it goes live.</p>
 <p>I work with clients across South Africa and in the US, mostly over WhatsApp, email and video calls.</p>
+</div></section>
+<section><div class="wrap narrow">
 <h2>What you can expect</h2>
-<ul><li>A fixed price before anything starts.</li><li>Honest advice, even if it means doing less.</li><li>No made-up reviews or numbers on your site.</li><li>No promises about rankings, because Google decides those.</li></ul>
+<ul class="expect"><li>A fixed price before anything starts.</li><li>Honest advice, even if it means doing less.</li><li>No made-up reviews or numbers on your site.</li><li>No promises about rankings, because Google decides those.</li></ul>
+</div></section>
+<section><div class="wrap narrow">
 <h2>Before Renovo</h2>
 <p>I’ve built websites and done SEO for businesses in South Africa and the US. Some of them are on <a href="/work">the work page</a>. The full list, with case studies, is on <a href="https://matthewrissik.com" target="_blank" rel="noopener">matthewrissik.com</a>, and you can also find me on <a href="https://www.linkedin.com/in/matthew-rissik/" target="_blank" rel="noopener">LinkedIn</a>.</p>
-{b.cta_buttons()}
-</div></div></section>'''
+</div></section>
+{b.cta_band("Want to talk about your site?", "Tell me what you do and where you work, and I’ll get back to you.")}'''
     out.append({"path": "/about", "file": "about.html", "title": "About Matthew Rissik · Renovo Studio, Cape Town",
                 "description": "Matthew Rissik runs Renovo Studio from Cape Town, designing websites and doing SEO for small businesses in South Africa and abroad.",
                 "h1": "Matthew Rissik, founder of Renovo Studio", "trail": [("Home", "/"), ("About", "/about")], "nav": "/about",
