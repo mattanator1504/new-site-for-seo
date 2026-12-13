@@ -18,10 +18,11 @@
 
 ## Work
 - Projects come from matthewrissik.com/projects and live in `O.PROJECTS`: logo tiles (`assets/img/work/<slug>-card.webp`) and, for `"preview": True`, a screenshot of the live site (`<slug>-preview.webp`). Never link Silver Solutions.
+- Projects with `"video": True` have `assets/video/<slug>.mp4` (the live site scrolling, from matthewrissik.com/videos/<slug>/video.mp4) and a poster `<slug>-preview.webp` (first frame). Featured previews autoplay when in view; tiles play on hover, or in view on touch screens. Nothing plays with reduced motion.
 
 ## Building
 - Pages are generated. Edit `content/` (core pages in `content/core.py`, landing pages in `content/landing/*.py`, guides in `content/blog/*.py`), never the HTML.
 - `python3 tools/build.py` writes every page, `sitemap.xml`, `robots.txt`, `llms.txt`, `feed.xml` and OG images (`assets/img/og/`).
 - `python3 tools/check.py` must report **0 problems** (titles, descriptions, H1, canonical, schema, images, links, banned phrases, em dashes, hidden characters).
-- Design: `assets/css/site.css` (inlined into every page). Calm, one accent colour (green), Instrument Serif headings, deep-green hero and CTA band, numbered sections. Website pages show the build story in the hero; SEO pages show the results-page illustration instead. Motion tells a story: the hero journey (search, find, check, call) with a pause button and a still frame for reduced motion, plus the map pin in the "where you show up" illustration. No decorative motion beyond that.
+- Design: `assets/css/site.css` (inlined into every page). Calm, one accent colour (green), Schibsted Grotesk throughout, deep-green hero and closing band, ruled content. Hero visuals must be in view on arrival (beside the headline on desktop, right under the buttons on mobile): website pages show the renovation (an old site swept into a new one, `reno_sketch`), SEO pages show the growth line (`growth_sketch`, labelled as an illustration, no numbers). Each has a pause button and a still frame for reduced motion. No other decorative motion. Keep it clearly different from deangouldingwebsites.co.za: no phone mock-ups, no results-page or map-pin illustrations, no Manrope.
 - Hosting: Vercel with `cleanUrls`. Old URLs are redirected in `vercel.json`.

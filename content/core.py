@@ -38,8 +38,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <p class="lede">Tell me about your business on day one, and your new site can be live by day three. I write the words, set up free hosting and make it easy for customers to call or message you. When you want more people finding you on Google, I do SEO too.</p>
 {facts(O.INTL_WEB_FACTS)}
 {b.cta_buttons()}
-{b.person_chip()}
-</div>{b.search_sketch("roofer st louis", "Roofing contractor in St. Louis · Free estimate", "yourbusiness.com")}</div></section>
+</div>{b.reno_sketch("roofer st louis", "Roofing contractor in St. Louis · Free estimate", "yourbusiness.com")}</div></section>
 {b.names_strip()}
 <section><div class="wrap">
 <h2>Recent websites</h2>
@@ -98,8 +97,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <p class="lede">Your website should tell people what you do, show them your work and make it easy to call you. I build sites that do that, write all the words for you, and have most of them live within 1–3 days.</p>
 {facts(O.INTL_WEB_FACTS)}
 {b.cta_buttons()}
-{b.person_chip()}
-</div>{b.search_sketch("kitchen remodel needham", "Kitchen remodelling in Needham · Free quote", "yourbusiness.com")}</div></section>
+</div>{b.reno_sketch("kitchen remodel needham", "Kitchen remodelling in Needham · Free quote", "yourbusiness.com")}</div></section>
 <section><div class="wrap">
 <h2>Websites I’ve built</h2>
 {b.featured_work(2)}
@@ -151,8 +149,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <p class="lede">SEO helps more of the right people find you on Google. Each month I add pages for the services and areas you want to be found for, fix anything holding the site back and keep your Google Business Profile up to date. Then I send you a report showing what was done.</p>
 {facts(O.INTL_SEO_FACTS)}
 {b.cta_buttons("Ask me about SEO")}
-{b.person_chip()}
-</div>{b.seo_hero_visual("physio rondebosch", "Physiotherapist in Rondebosch")}</div></section>
+</div>{b.growth_sketch("physio rondebosch", "Physiotherapist in Rondebosch")}</div></section>
 {b.proof_block(h2="How one site did on Google", work=False)}
 <section><div class="wrap narrow">
 <h2>What I do each month</h2>
@@ -231,7 +228,6 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <p class="lede">Tell me what your business does, where you work and how customers should reach you. I’ll get back to you with a quote and a date.</p>
 {wa_line}
 <p>Or email me at <a href="mailto:{O.EMAIL}">{O.EMAIL}</a>.</p>
-{b.person_chip()}
 <h2 class="h3" style="margin-top:1.6em">What happens next</h2>
 <ol>{"".join(f"<li><strong>{esc(a)}.</strong> {esc(c)}</li>" for a, c in O.STEPS)}</ol>
 </div>
