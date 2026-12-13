@@ -3,7 +3,7 @@
 **`RENOVO-BRIEF.md` is the authority** (13 Dec 2026). Renovo sells websites to South African small businesses, with SEO alongside. It no longer sells outbound or US B2B work; those case studies 301 to matthewrissik.com/projects.
 
 ## Writing
-- First person **"I"** for Matthew Rissik (overrides older "we" rules). Never present it as a one-man band (see brief §2).
+- **"We", never "I".** Renovo Studio is an agency (owner's instruction, 13 Dec 2026; this overrides the brief's "I" rule). Matthew Rissik is named as founder in the third person (About page, note signature, author byline). Search phrases customers type, like "near me", stay as they are. Never present it as a one-man band.
 - **SA/UK spelling**: colour, optimise, enquiry.
 - Rules: brief §6 (page anatomy) and §7 (how to write). `content-guide/humour.md` and `voice.md` still apply for tone, **except** where they conflict with the brief: brief wins (voice, spelling, CTAs, length, schema).
 - **Facts only from `content/offer.py`.** Unconfirmed facts are `None` there and listed by the build as GO-LIVE BLOCKERS. Never invent clients, reviews, numbers or years in business.
