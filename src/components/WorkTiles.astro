@@ -3,14 +3,11 @@
  * view on touch screens); the rest show their logo. */
 import { PROJECTS } from '../data/offer';
 import External from './icons/External.astro';
-interface Props { slugs?: string[]; headingLevel?: number; exclude?: number }
-const { slugs, headingLevel = 3, exclude = 0 } = Astro.props;
+interface Props { slugs?: string[]; headingLevel?: number; exclude?: string[] }
+const { slugs, headingLevel = 3, exclude } = Astro.props;
 let items = slugs ? slugs.map((s) => PROJECTS.find((p) => p.slug === s)!) : PROJECTS;
-if (exclude) {
-  // leave out the ones already shown big in the showcase above
-  const shown = PROJECTS.filter((p) => p.video && p.url).slice(0, exclude).map((p) => p.slug);
-  items = items.filter((p) => !shown.includes(p.slug));
-}
+// leave out the ones already shown big in the showcase above
+if (exclude) items = items.filter((p) => !exclude.includes(p.slug));
 const H = `h${headingLevel}`;
 ---
 <ul class="tiles">{items.map((w) => {
