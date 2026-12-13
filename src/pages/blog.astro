@@ -5,7 +5,7 @@ import { posts } from '../lib/pages';
 import { fmtDate } from '../lib/site';
 const list = await posts();
 ---
-<Base page={CORE.blog}>
+<Base page={{ ...CORE.blog, list: list.map((e) => ({ name: e.data.h1, url: `/blog/${e.id}`, description: e.data.summary, date: e.data.updated })) }}>
 <section class="hero"><div class="wrap narrow">
 <h1>The Renovo Studio blog</h1>
 <p class="lede">Plain answers to the questions people ask before they pay for a website: what it costs, how long it takes and why it isn’t showing on Google.</p>

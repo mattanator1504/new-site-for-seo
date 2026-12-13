@@ -49,7 +49,7 @@ export const CORE: Record<string, PageMeta> = {
     description: 'SEO for small businesses: new pages for your services and areas, fixes to your site, your Google Business Profile and a clear report every month.',
     h1: 'SEO for small businesses', faqs: seoFaqs, nav: '/seo', keyword: 'seo for small businesses', priority: '0.9',
     service: { name: 'SEO for small businesses', type: 'Search engine optimisation' } },
-  work: { ...base, path: '/work', title: 'Website Design Portfolio | Renovo Studio',
+  work: { ...base, pageType: 'CollectionPage', path: '/work', title: 'Website Design Portfolio | Renovo Studio',
     description: 'Website design portfolio from Renovo Studio: sites for builders, roofers, a dental practice, an artwork installer and more, in South Africa and the US.',
     h1: 'Websites we’ve built', nav: '/work', keyword: 'website design portfolio', priority: '0.8' },
   about: { ...base, path: '/about', title: 'About Renovo Studio · Web Design and SEO, Cape Town',

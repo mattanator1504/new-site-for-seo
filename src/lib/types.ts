@@ -20,5 +20,7 @@ export interface PageMeta {
   market?: 'za' | 'intl';
   post?: { published: string; updated: string };
   summary?: string;
+  /** Items a collection page lists (blog posts), for its ItemList schema. */
+  list?: { name: string; url: string; description?: string; date?: string }[];
   ogSub: string;
 }
