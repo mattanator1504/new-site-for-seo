@@ -180,6 +180,13 @@ def where_you_show(query: str = "geyser repairs bryanston", url: str = "yourbusi
 </div>'''
 
 
+def seo_hero_visual(query: str, title: str, url: str = "yourbusiness.co.za") -> str:
+    """SEO pages get their own hero: the results page for one search, not the build story."""
+    head = title.split(" · ")[0]
+    slug = re.sub(r"[^a-z0-9]+", "-", head.lower()).strip("-")
+    return f'<div class="seo-visual">{where_you_show(query, url, slug, head)}</div>'
+
+
 def at_a_glance(rows: list[tuple[str, str]], caption: str) -> str:
     body = "".join(f'<tr><th scope="row">{esc(a)}</th><td>{inline(b)}</td></tr>' for a, b in rows)
     return f'<div class="table-wrap glance"><table><caption>{esc(caption)}</caption><tbody>{body}</tbody></table></div>'
@@ -397,6 +404,7 @@ def render(page: dict) -> str:
 <meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Renovo Studio guides" href="/feed.xml">
 <style>{CSS}</style>
 <script type="application/ld+json">{graph}</script>
@@ -430,7 +438,7 @@ def landing_body(p: dict) -> str:
 <ul class="facts">{"".join(f"<li>{inline(f)}</li>" for f in facts)}</ul>
 {cta_buttons(label)}
 {person_chip()}
-</div>{search_sketch(*p["search"])}</div></section>'''
+</div>{seo_hero_visual(*p["search"]) if seo else search_sketch(*p["search"])}</div></section>'''
     glance = f'<section class="tight"><div class="wrap narrow">{md(p["answer"])}{at_a_glance(glance_rows, p["glance_caption"])}</div></section>'
     proof = proof_block(intro=p.get("proof_intro")) + f'<div class="wrap after-proof">{cta_buttons(label)}</div>'
     problem = section(p["problem"][0], p["problem"][1])

@@ -34,7 +34,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
     ]
     home = f'''<section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">Websites and SEO for small businesses</p>
-<h1>A new website by the end of the week</h1>
+<h1>A new website by <em>the end of the week</em></h1>
 <p class="lede">Tell me about your business on day one, and your new site can be live by day three. I write the words, set up free hosting and make it easy for customers to call or message you. When you want more people finding you on Google, I do SEO too.</p>
 {facts(O.INTL_WEB_FACTS)}
 {b.cta_buttons()}
@@ -152,10 +152,10 @@ def pages(b, posts: list[dict]) -> list[dict]:
 {facts(O.INTL_SEO_FACTS)}
 {b.cta_buttons("Ask me about SEO")}
 {b.person_chip()}
-</div>{b.search_sketch("physio rondebosch", "Physiotherapist in Rondebosch · Book online")}</div></section>
+</div>{b.seo_hero_visual("physio rondebosch", "Physiotherapist in Rondebosch")}</div></section>
 {b.proof_block(h2="How one site did on Google", work=False)}
-<section><div class="wrap split-serp">
-<div><h2>What I do each month</h2>
+<section><div class="wrap narrow">
+<h2>What I do each month</h2>
 <h3>Pages for the searches you’re missing</h3>
 <p>Most small business sites have a single services page. But people search for one thing in one place, like “geyser repairs Bryanston” or “deck repair Pelham”. A page written for that search stands a much better chance of showing up.</p>
 <h3>Fixes to the site</h3>
@@ -164,8 +164,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <p>That’s the listing that appears in the map results. I keep it complete, consistent with your website and regularly updated.</p>
 <h3>A report you can actually read</h3>
 <p>Each month you get a short summary of what I did, which pages went live and what Google Search Console is showing. Plain English, no jargon.</p>
-</div>
-{b.where_you_show()}</div></section>
+</div></section>
 {b.steps_block("How it works", O.SEO_STEPS)}
 {b.faq_block(seo_faqs, "Common questions about SEO")}
 <section><div class="wrap"><h2 class="h3">SEO in South Africa</h2>{chips(O.FOOTER_SEO)}</div></section>

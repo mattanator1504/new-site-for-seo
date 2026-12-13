@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Renovo Studio guides" href="/feed.xml">
 <style>@font-face{font-family:"Manrope";src:url(/assets/fonts/manrope-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--bg:#f6f5f1;--band:#ecebe6;--card:#fff;--ink:#0b0b0b;--ink2:#2b2b28;--muted:#55554f;--line:rgba(11,11,11,.13);--accent:#17603f;--accent-d:#0f4a30;--accent-soft:#e2eee6;--r:14px;--max:1120px;--g:clamp(18px,4vw,40px)}
@@ -301,6 +302,99 @@ tbody th{font-weight:700;width:34%}
 .plain a{color:var(--ink2)}
 .foot-base{color:var(--muted);font-size:.85rem;margin-top:24px}
 @media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* ===================================================================
+   Renovo design system: editorial serif headings, deep-green hero and
+   CTA, numbered rail sections, ruled (not boxed) content, timeline steps.
+   Overrides the base rules above.
+   =================================================================== */
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif-italic-latin.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{--deep:#0f2e21;--cream:#f3efe4;--mint:#a8dcbc;--bg:#f7f5ef}
+h1,h2{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.012em;line-height:1.04}
+h1{font-size:clamp(2.7rem,6.6vw,5.4rem)}
+h2{font-size:clamp(2rem,3.4vw,2.9rem)}
+h2.h3{font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;line-height:1.3}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+.btn,.btn-2{border-radius:999px}
+.band{background:none}
+
+/* hero: deep green, centred headline, the story below it */
+.crumbs{background:var(--deep)}
+.crumbs ol{color:#93ad9f;padding-bottom:0}
+.crumbs a{color:#c9dccf}
+.hero{background:var(--deep);color:var(--cream);padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(44px,6vw,80px)}
+.hero h1,.hero h2,.hero h3{color:var(--cream)}
+.hero h1 em{color:var(--mint)}
+.hero .eyebrow{color:var(--mint)}
+.hero .lede,.hero p:not(.jr-msg){color:#d3e2d8}
+.hero a:not(.btn):not(.btn-2){color:var(--mint)}
+.hero .btn{background:var(--cream);border-color:var(--cream);color:var(--deep)}
+.hero .btn:hover{background:#fff;border-color:#fff;color:var(--deep)}
+.hero .btn-2{border-color:rgba(243,239,228,.55);color:var(--cream)}
+.hero .btn-2:hover{background:var(--cream);color:var(--deep)}
+.hero .facts li::before{border-color:var(--mint)}
+.hero .person span{color:#a9c2b4}
+.hero .form{color:var(--ink)}
+.hero .form p{color:var(--muted)}
+.hero-grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(36px,5vw,56px)}
+.hero-grid>div:first-child{max-width:860px;display:flex;flex-direction:column;align-items:center}
+.hero-grid .lede{margin-left:auto;margin-right:auto}
+.hero-grid .facts,.hero-grid .btns{justify-content:center}
+.hero .journey{grid-template-columns:1fr;justify-items:center;width:100%;max-width:900px;gap:28px;text-align:left}
+.hero .jr-stage{padding:0 0 22px}
+.hero .jr-phone{border-color:#06140e;box-shadow:0 0 0 1px rgba(243,239,228,.14),0 40px 80px -30px rgba(0,0,0,.6)}
+.hero .jr-side{width:100%;align-items:center}
+.hero .jr-steps{--muted:#93ad9f;--accent:var(--mint);width:100%;grid-template-columns:repeat(4,1fr);gap:0;position:relative;padding-top:20px;border-top:1px solid rgba(243,239,228,.22)}
+.hero .jr-steps li{flex-direction:column;gap:6px;padding-right:12px}
+.hero .jr-n{border:0;width:auto;height:auto;font:400 1.9rem/1 "Instrument Serif",Georgia,serif}
+.hero .jr-steps b{font-size:1rem}
+.hero .jr-pause{color:var(--cream);border-color:rgba(243,239,228,.35)}
+@media (max-width:640px){.hero .jr-steps{grid-template-columns:1fr 1fr;row-gap:16px}}
+
+/* sections: hairline rules, numbered headings, rail layout for prose */
+main{counter-reset:sec}
+main>section:not(.hero):not(.cta-band)+section:not(.cta-band){border-top:1px solid var(--line)}
+main section:not(.hero):not(.cta-band) .wrap>h2:first-child:not(.h3)::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);display:block;font:700 .78rem/1 "Manrope",system-ui,sans-serif;letter-spacing:.14em;color:var(--accent);margin-bottom:16px}
+@media (min-width:900px){
+ main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow{max-width:var(--max);display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);column-gap:clamp(32px,6vw,88px)}
+ main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>*{grid-column:2;min-width:0}
+ main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>h2:first-child{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:96px}
+ main section:not(.hero):not(.cta-band):not(.tight) .wrap.narrow>p{max-width:68ch}
+}
+
+/* ruled content instead of boxes */
+.card,.price,.steps li{background:none;border:0;border-radius:0}
+.card{border-top:2px solid var(--ink);padding:18px 0 0}
+.price{border-top:2px solid var(--ink);padding:18px 0 0}
+.price.featured{border:0;border-top:5px solid var(--accent)}
+.price .amount{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.proof-stat{background:none;border:0;border-left:3px solid var(--accent);border-radius:0;padding:4px 0 4px 24px}
+.proof-stat dd{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.4rem,4vw,3.4rem);letter-spacing:-.01em}
+.table-wrap{border-radius:0;border-left:0;border-right:0;background:none}
+.chips{gap:6px 22px}
+.chips a{border:0;border-bottom:1px solid currentColor;border-radius:0;background:none;padding:2px 0}
+.faq summary{font-weight:600}
+
+/* steps as a timeline */
+.steps{gap:0 24px;border-top:2px solid var(--ink);margin-top:2em}
+.steps li{position:relative;padding:22px 0 0}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;width:auto;height:auto;background:none;border-radius:0;color:var(--accent);font:400 2.6rem/1 "Instrument Serif",Georgia,serif;margin:0 0 10px}
+.steps li::after{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+
+/* closing band */
+.cta-band{background:var(--deep);color:var(--cream)}
+.cta-band h2{color:var(--cream);font-size:clamp(2.4rem,5vw,4rem)}
+.cta-band p{color:#d3e2d8}
+.cta-band .btn{background:var(--cream);border-color:var(--cream);color:var(--deep)}
+.cta-band .btn:hover{background:#fff;color:var(--deep)}
+.crumbs{box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}
+.hero .form .btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero .form .btn:hover{background:var(--deep);border-color:var(--deep);color:#fff}
+.hero+section{padding-top:clamp(40px,5vw,64px)}
+.jr-stage{color:var(--ink)}
+.seo-visual{max-width:520px;margin:clamp(28px,4vw,44px) auto 0;color:var(--ink);text-align:left}
+.seo-visual .serp{box-shadow:0 30px 60px rgba(0,0,0,.35);border:0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "WebPage", "@id": "https://renovostudio.co/wordpress-website-design-south-africa#page", "url": "https://renovostudio.co/wordpress-website-design-south-africa", "name": "WordPress Website Design South Africa · What You Need", "description": "WordPress website design in South Africa, explained plainly: what WordPress is good for, what a small business site needs, and a fixed price from R999.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/wordpress-website-design-south-africa#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/wordpress-website-design-south-africa#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://renovostudio.co/websites"}, {"@type": "ListItem", "position": 3, "name": "WordPress website design", "item": "https://renovostudio.co/wordpress-website-design-south-africa"}]}, {"@type": "FAQPage", "@id": "https://renovostudio.co/wordpress-website-design-south-africa#faq", "mainEntity": [{"@type": "Question", "name": "How much does a website cost in South Africa?", "acceptedAnswer": {"@type": "Answer", "text": "My websites cost R999 for 3–5 pages and R1,799 for up to 10 pages. Bigger than that, I quote a fixed price before I start. Hosting is free for as long as your site is with me. The price is the same wherever you are in South Africa."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Your site is live in 1–3 days once I know what you do, where you work and how people should reach you. Bigger sites get a timeline with the quote. A short brief at the start saves a lot of emails going back and forth."}}, {"@type": "Question", "name": "Do you build on WordPress?", "acceptedAnswer": {"@type": "Answer", "text": "No. I choose what the site runs on, and I choose it for speed, so you don’t need to pick a platform. You get a fast site with a page per service, your areas named, a call or WhatsApp button on every screen and words written for the searches your customers make."}}, {"@type": "Question", "name": "Will my website show up on Google?", "acceptedAnswer": {"@type": "Answer", "text": "I can’t promise a ranking, because Google decides those. Speed, structure and what the pages say count for far more than the software behind the site, and I build every site so Google can read it clearly. If you want to push further after launch, have a look at SEO in South Africa."}}, {"@type": "Question", "name": "Can I update it myself?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on what you want to change and how often, so tell me that before we start. I’ll explain exactly how changes work for your site before any work begins, so there are no surprises later."}}, {"@type": "Question", "name": "Do we meet in person?", "acceptedAnswer": {"@type": "Answer", "text": "No. I’m in Cape Town and work with businesses all over the country on WhatsApp, on a call or by email. It doesn’t slow anything down, and you see the site on a link before it goes live."}}]}, {"@type": "Service", "@id": "https://renovostudio.co/wordpress-website-design-south-africa#service", "name": "Small business website design", "serviceType": "Website design", "provider": {"@id": "https://renovostudio.co/#org"}, "url": "https://renovostudio.co/wordpress-website-design-south-africa", "areaServed": [{"@type": "Country", "name": "South Africa"}], "offers": [{"@type": "Offer", "name": "3–5 pages", "price": "999", "priceCurrency": "ZAR"}, {"@type": "Offer", "name": "Up to 10 pages", "price": "1799", "priceCurrency": "ZAR"}]}]}</script>
 </head>
