@@ -6,9 +6,8 @@ import { FOOTER_SEO, FOOTER_WEB, OG_SUB } from './offer';
 import { TODAY } from '../lib/site';
 import type { Faq, PageMeta } from '../lib/types';
 
-const webCities = FOOTER_WEB.filter(([s]) => !s.includes('wordpress'));
-const zaWeb = webCities.map(([s, n]) => `[${n.split(' ').at(-1)}](/${s})`).join(', ');
-const zaSeo = FOOTER_SEO.map(([s, n]) => `[${n.replace('SEO ', '')}](/${s})`).join(', ');
+const zaWeb = FOOTER_WEB.map(([s, n]) => `[${n}](/${s})`).join(', ');
+const zaSeo = FOOTER_SEO.filter(([s]) => s !== 'seo-south-africa').map(([s, n]) => `[${n}](/${s})`).join(', ');
 
 export const homeFaqs: Faq[] = [
   { q: 'How much does a website cost?', a: 'It depends on how many pages you need. We’ll give you a fixed price before any work starts, so you know exactly what you’re paying. If you’re in South Africa, you’ll find rand pricing on the city pages: ' + zaWeb + '.' },
