@@ -108,27 +108,13 @@ thead th{font-size:.85rem;color:var(--muted);font-weight:700}
 tbody th{font-weight:700;width:34%}
 
 /* proof + work */
-.proof{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:1.6em 0}
-.proof-img{border-radius:var(--r)}
-.proof-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.proof-stat dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1em 0}
-.proof-stat dt{font-size:.8rem;color:var(--muted);font-weight:600}
-.proof-stat dd{margin:0;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tiles{list-style:none;padding:0;margin:1.6em 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px 24px}
 .tile{margin:0}
 .tile img{border-radius:6px}
-.tile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:.9em 0 .25em}
-.tile-head h2,.tile-head h3{font-size:1.02rem;letter-spacing:-.01em;margin:0}
-.pill{flex:none;font-size:.74rem;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
+.pill{flex:none;font-size:.8rem;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
 .tile p{font-size:.93rem;color:var(--muted);margin:0 0 .4em}
 .visit{font-weight:700;font-size:.92rem;color:var(--ink)}
-.features{display:grid;gap:clamp(40px,7vw,80px);margin-top:1.6em}
-.feature{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
-.feature:nth-child(even) .feature-media{order:2}
-.feature-media img{border-radius:12px;box-shadow:0 18px 40px rgba(11,11,11,.12)}
-.feature-text p{color:var(--ink2)}
-@media (max-width:760px){.feature{grid-template-columns:1fr}.feature:nth-child(even) .feature-media{order:0}}
 .after-proof{margin-top:-24px;padding-bottom:8px}
 .band + .wrap.after-proof{background:none}
 @media (max-width:760px){.proof{grid-template-columns:1fr}.proof-stat dl{grid-template-columns:1fr 1fr 1fr}}
@@ -208,7 +194,6 @@ h2{font-size:clamp(1.85rem,3.2vw,2.6rem)}
 h1 em,h2 em{font-style:italic;font-weight:700;color:var(--accent)}
 .btn,.btn-2{border-radius:999px}
 .band{background:none}
-.eyebrow{letter-spacing:.12em}
 
 /* hero */
 .crumbs{background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}
@@ -243,7 +228,7 @@ h1 em,h2 em{font-style:italic;font-weight:700;color:var(--accent)}
 .rv{display:grid;gap:22px;min-width:0}
 .rv-stage{position:relative;color:var(--ink)}
 .rv-toast{position:absolute;left:-14px;bottom:-16px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 16px 10px 10px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);opacity:0;z-index:2}
-.rv-toast b{display:block;font-size:.9rem;line-height:1.2}.rv-toast small{display:block;font-size:.74rem;color:var(--muted)}
+.rv-toast b{display:block;font-size:.9rem;line-height:1.2}.rv-toast small{display:block;font-size:.8rem;color:var(--muted)}
 .rv-av{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
 .rv-foot{display:flex;align-items:flex-start;gap:18px}
 .rv-steps{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -275,7 +260,7 @@ h1 em,h2 em{font-style:italic;font-weight:700;color:var(--accent)}
 .rv-nav i{width:3em;height:.4em;border-radius:4px;background:#e6e4dd}
 .rv-pill{margin-left:auto;background:var(--accent);color:#fff;font-size:.72em;font-weight:700;border-radius:999px;padding:.4em 1em}
 .rv-hero{background:#123d2b;color:#fff;padding:1.6em 1.2em 1.4em}
-.rv-hero b{display:block;font-size:1.45em;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.rv-hero b{display:block;font-size:1.45em;font-weight:800;line-height:1.3;letter-spacing:-.02em}
 .rv-hero>span{display:block;font-size:.8em;opacity:.85;margin:.4em 0 1em}
 .rv-btns{display:flex;gap:.5em}
 .rv-btns span{display:inline-flex;align-items:center;gap:.35em;font-size:.76em;font-weight:700;border-radius:999px;padding:.6em 1.1em}
@@ -362,8 +347,6 @@ main>section:not(.hero):not(.closer)+section:not(.closer){border-top:1px solid v
 .price{border-top:2px solid var(--ink);padding:18px 0 0}
 .price.featured{border:0;border-top:5px solid var(--accent)}
 .price .amount{font-weight:800;letter-spacing:-.03em}
-.proof-stat{background:none;border:0;border-left:3px solid var(--accent);border-radius:0;padding:4px 0 4px 24px}
-.proof-stat dd{font-weight:800;font-size:clamp(2.2rem,3.8vw,3.2rem);letter-spacing:-.04em}
 .table-wrap{border-radius:0;border-left:0;border-right:0;background:none}
 .chips{gap:6px 22px}
 .chips a{border:0;border-bottom:1px solid currentColor;border-radius:0;background:none;padding:2px 0}
@@ -388,7 +371,6 @@ main>section:not(.hero):not(.closer)+section:not(.closer){border-top:1px solid v
 .frame-bar i{width:9px;height:9px;border-radius:50%;background:#c9c6bd}
 .frame-bar span{margin:0 auto;width:min(60%,260px);background:#fff;border-radius:999px;font-size:.7rem;color:var(--muted);text-align:center;padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frame video,.frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:0;box-shadow:none;background:#f0eee8}
-.feature-media img{box-shadow:none}
 .tile-media{position:relative;border-radius:6px;overflow:hidden}
 .tile-media img{border-radius:0}
 .tile-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
@@ -402,23 +384,12 @@ main>section:not(.hero):not(.closer)+section:not(.closer){border-top:1px solid v
 .panel:hover{transform:translateY(-3px);color:var(--ink)}
 .panel.dark{background:var(--deep);color:var(--cream)}
 .panel.dark:hover{color:var(--cream)}
-.panel-k{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.panel.dark .panel-k{color:var(--mint)}
-.panel b{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.panel b{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.25}
 .panel>span:not(.panel-k):not(.panel-go){opacity:.85}
 .panel-go{margin-top:auto;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:760px){.panels{grid-template-columns:1fr}.panel{min-height:0}}
 
 /* proof: the numbers, large, in a row */
-.ledger-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end}
-.ledger-head .lead{margin:0}
-.ledger{display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(28px,4vw,48px) 0 0;border-top:2px solid var(--ink)}
-.ledger div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:18px 18px 0 0}
-.ledger div+div{padding-left:18px;border-left:1px solid var(--line)}
-.ledger dd{margin:0;font-size:clamp(3rem,8vw,6.2rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--accent)}
-.ledger dt{font-size:.92rem;color:var(--muted);margin-top:8px}
-.ledger-note{margin-top:22px;font-size:.92rem;color:var(--muted);max-width:80ch}
-@media (max-width:760px){.ledger-head{grid-template-columns:1fr}.ledger{grid-template-columns:1fr}.ledger div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.ledger div{padding:14px 0}}
 
 /* the process as a planner */
 .planner{list-style:none;padding:0;margin:1.6em 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
@@ -455,6 +426,70 @@ main>section:not(.hero):not(.closer)+section:not(.closer){border-top:1px solid v
 .quick .small{margin:0}
 @media (max-width:760px){.closer-grid{grid-template-columns:1fr}}
 .planner:has(li:nth-child(4)){grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));column-gap:48px}
+
+/* ---- polish pass (impeccable + taste-skill) ---- */
+:root{--bg:#f4f7f4;--band:#e8efe9;--line:rgba(16,20,15,.12)}
+p,li,figcaption{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+main p{max-width:64ch}
+::selection{background:var(--mint);color:var(--deep)}
+.ic{flex:none;vertical-align:-.15em;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+a:hover>.ic,button:hover>.ic{transform:translateX(3px)}
+.visit:hover>.ic{transform:translate(2px,-2px)}
+.btn:active,.btn-2:active{transform:translateY(1px)}
+.frame-bar span,.rv-chrome span{font-size:max(11px,.72em)}
+.rv-old-bar{letter-spacing:.02em}
+
+/* the showcase: real sites, big */
+.shows{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(32px,4vw,56px) clamp(20px,2.4vw,32px);margin-top:clamp(24px,3vw,40px)}
+.show{grid-column:span 6;min-width:0}
+.shows.n3 .show:not(.big){grid-column:span 4}
+.shows.n1 .show:not(.big){grid-column:span 12}
+.show.big{grid-column:1/-1}
+.show-link{display:block;border-radius:12px;color:inherit;text-decoration:none}
+.show-link .frame{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.show-link:hover .frame{transform:translateY(-4px);box-shadow:0 34px 60px -22px rgba(11,11,11,.38),0 0 0 1px var(--line)}
+.show-link:focus-visible{outline-offset:6px}
+.show-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:16px}
+.show-meta h3,.show-meta h2{margin:0;font-size:1.08rem}
+.show-meta p{margin:0;color:var(--muted);font-size:.95rem}
+.show.big .show-meta h3{font-size:1.3rem}
+.show.big .frame video,.show.big .frame img{aspect-ratio:16/9}
+@media (max-width:760px){.show,.shows.n3 .show:not(.big){grid-column:1/-1}.show.big .frame video,.show.big .frame img{aspect-ratio:16/10}}
+
+/* result: Silver Solutions, as Search Console shows it */
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.result h3{font-size:1.3rem}
+.result p{color:var(--ink2)}
+.gsc{margin:0;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(60,64,67,.25),0 2px 6px 2px rgba(60,64,67,.1);overflow:hidden}
+.gsc-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:16px 20px;border-bottom:1px solid #e0e3e7}
+.gsc-top b{font-size:1rem;font-weight:500;color:#202124}
+.gsc-top span{font-size:.82rem;color:#5f6368}
+.gsc-row{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
+.gsc-m{padding:16px 20px 20px;color:#fff;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}
+.gsc-m.clicks{background:#1967d2}.gsc-m.impr{background:#5e35b1}.gsc-m.pos{background:#b35009}
+.gsc-m dt{font-size:.82rem}
+.gsc-m dd{margin:0;font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.gsc figcaption{padding:10px 20px;font-size:.8rem;color:#5f6368}
+@media (max-width:860px){.result{grid-template-columns:1fr}}
+@media (max-width:420px){.gsc-m{padding:12px 12px 16px}.gsc-m dt{font-size:.8rem}}
+
+/* tiles: the site itself where we have it */
+.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 28px}
+.tile h3,.tile h2{font-size:1.05rem;margin:16px 0 2px}
+.tile p{margin:0 0 .5em;color:var(--muted);font-size:.92rem}
+.tile-media{border-radius:10px;box-shadow:0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .tile-media{transform:translateY(-3px)}
+.tile-media img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .tile-media img{transform:scale(1.025)}
+
+/* panels: a real heading, not a label */
+.panel h3{margin:0;font-size:.95rem;font-weight:700;color:var(--accent)}
+.panel.dark h3{color:var(--mint)}
+.panel{background:var(--band)}
+.note{background:var(--band)}
+.split h2{margin-top:1.8em;margin-bottom:.5em}
+h2+.result{margin-top:clamp(20px,3vw,32px);padding-top:0;border-top:0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://renovostudio.co/#org", "name": "Renovo Studio", "url": "https://renovostudio.co/", "logo": "https://renovostudio.co/assets/img/renovo-logo.png", "email": "matt@renovostudio.co", "description": "Website design and SEO for small businesses, run by Matthew Rissik from Cape Town for clients in South Africa and abroad. Websites built in 1–3 days at a fixed price agreed before any work starts.", "founder": {"@id": "https://renovostudio.co/#matthew"}, "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile"]}, {"@type": "Person", "@id": "https://renovostudio.co/#matthew", "name": "Matthew Rissik", "jobTitle": "Founder", "url": "https://renovostudio.co/about", "image": "https://renovostudio.co/assets/img/site/matthew-rissik.webp", "worksFor": {"@id": "https://renovostudio.co/#org"}, "homeLocation": {"@type": "Place", "name": "Cape Town, South Africa"}, "sameAs": ["https://matthewrissik.com", "https://www.linkedin.com/in/matthew-rissik/", "https://x.com/matthewrissik", "https://www.youtube.com/@MatthewRissik", "https://www.instagram.com/matthewrissik"]}, {"@type": "WebSite", "@id": "https://renovostudio.co/#website", "name": "Renovo Studio", "url": "https://renovostudio.co/", "publisher": {"@id": "https://renovostudio.co/#org"}, "inLanguage": "en-ZA"}, {"@type": "WebPage", "@id": "https://renovostudio.co/seo-durban#page", "url": "https://renovostudio.co/seo-durban", "name": "SEO Durban · From R600 a Month", "description": "SEO in Durban: monthly area and service pages, technical fixes, your Google Business Profile and a report you can read. Price agreed before work starts.", "isPartOf": {"@id": "https://renovostudio.co/#website"}, "inLanguage": "en-ZA", "about": {"@id": "https://renovostudio.co/#org"}, "dateModified": "2026-12-13", "breadcrumb": {"@id": "https://renovostudio.co/seo-durban#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://renovostudio.co/seo-durban#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://renovostudio.co"}, {"@type": "ListItem", "position": 2, "name": "SEO", "item": "https://renovostudio.co/seo"}, {"@type": "ListItem", "position": 3, "name": "SEO Durban", "item": "https://renovostudio.co/seo-durban"}]}, {"@type": "FAQPage", "@id": "https://renovostudio.co/seo-durban#faq", "mainEntity": [{"@type": "Question", "name": "How long does SEO take in Durban?", "acceptedAnswer": {"@type": "Answer", "text": "Plan on several months before the searches other businesses want start to move. A new area page can be picked up by Google within days, but climbing up the results takes steady monthly work. Your Google Business Profile can move sooner if it’s been neglected. The monthly report shows what’s changing, page by page."}}, {"@type": "Question", "name": "How much does SEO cost in Durban?", "acceptedAnswer": {"@type": "Answer", "text": "SEO starts from R600 a month. The exact price depends on how many services and areas you want to cover and how much the site needs fixing. A plumber covering Westville and Pinetown needs less than a firm covering the whole coast. I look at your site and tell you the monthly price before anything starts."}}, {"@type": "Question", "name": "Do you guarantee rankings?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google decides who ranks, and nobody outside Google controls it, so nobody can honestly promise you a spot. What I can promise is the work: the pages, the fixes, the profile and a report every month."}}, {"@type": "Question", "name": "Should I do SEO or Google Ads in Durban?", "acceptedAnswer": {"@type": "Answer", "text": "Ads can put you at the top of a search in Umhlanga tomorrow, and they stop the day you stop paying. SEO takes months, and the pages keep working after they’re built. If you need calls this month, start with ads and build the SEO alongside them."}}, {"@type": "Question", "name": "Can you do SEO on my existing website?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. I look at the site first and tell you what I’d fix. If the site is too slow or too hard to change, I’ll say so, because a new website can cost less than months of patching."}}, {"@type": "Question", "name": "Do I need separate pages for the North Coast and the South Coast?", "acceptedAnswer": {"@type": "Answer", "text": "If you work on both, yes. Someone in Ballito and someone in Amanzimtoti search differently and see different businesses. One page each, with real jobs and the suburbs you cover, gives you a fair chance in both places."}}]}, {"@type": "Service", "@id": "https://renovostudio.co/seo-durban#service", "name": "SEO in Durban", "serviceType": "Search engine optimisation", "provider": {"@id": "https://renovostudio.co/#org"}, "url": "https://renovostudio.co/seo-durban", "areaServed": [{"@type": "City", "name": "Durban"}, {"@type": "City", "name": "Umhlanga"}, {"@type": "City", "name": "Ballito"}, {"@type": "City", "name": "Westville"}, {"@type": "City", "name": "Pinetown"}, {"@type": "City", "name": "Amanzimtoti"}], "offers": {"@type": "Offer", "priceCurrency": "ZAR", "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": 600, "priceCurrency": "ZAR", "unitText": "MONTH"}}}]}</script>
 </head>
@@ -468,11 +503,10 @@ main>section:not(.hero):not(.closer)+section:not(.closer){border-top:1px solid v
 <main id="main">
 <nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/seo">SEO</a></li><li>SEO Durban</li></ol></nav>
 <section class="hero"><div class="wrap hero-grid"><div>
-<p class="eyebrow">SEO for Durban and North and South Coast businesses</p>
 <h1>SEO in Durban, from Ballito to Amanzimtoti</h1>
 <p class="lede">When someone in Umhlanga, Westville or Amanzimtoti searches for what you do, you want your business in the results. I do monthly SEO for Durban businesses, with pages for the services you sell and the areas you drive to, technical fixes, your Google Business Profile and a report each month. We agree the price before anything starts.</p>
 <ul class="facts"><li>From <strong>R600</strong> a month</li><li>Exact price agreed <strong>before</strong> anything starts</li><li>A report every month</li></ul>
-<div class="btns"><a class="btn" href="/contact">Ask me about SEO <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
+<div class="btns"><a class="btn" href="/contact">Ask me about SEO <svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div>
 </div><div class="rv rv-grow" data-rv>
 <div class="rv-stage" role="img" aria-label="Illustration: visits from Google rising month by month as new pages, fixes and Google Business Profile updates are added. Not real data.">
  <div class="gr-card"><div class="gr-head"><b>Visits from Google</b><span>plumber ballito</span><em>Illustration</em></div>
@@ -483,9 +517,9 @@ main>section:not(.hero):not(.closer)+section:not(.closer){border-top:1px solid v
 </div>
 <div class="rv-foot"><ol class="rv-steps"><li style="--i:0"><b>Month 1</b><span>Fixes and a plan</span></li><li style="--i:1"><b>Every month</b><span>New pages and profile updates</span></li><li style="--i:2"><b>Over time</b><span>More people find you</span></li></ol><button class="rv-pause" type="button" aria-pressed="false" onclick="var j=this.closest('[data-rv]'),p=j.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play':'Pause'">Pause</button></div>
 </div></div></section><section class="tight"><div class="wrap narrow"><p>SEO in Durban is monthly work: I build pages for your services and for the areas you cover, fix what stops Google reading the site, and keep your Google Business Profile up to date. You get a report every month with your Google Search Console numbers. We agree the monthly price before any work starts, though nobody can honestly promise rankings.</p><div class="table-wrap glance"><table><caption>SEO in Durban at a glance</caption><tbody><tr><th scope="row">Each month</th><td>New service and area pages, technical fixes, Google Business Profile updates</td></tr><tr><th scope="row">Report</th><td>Monthly: what was done, plus clicks and impressions from Search Console</td></tr><tr><th scope="row">Price</th><td>From R600 a month, exact price agreed before anything starts</td></tr><tr><th scope="row">Areas</th><td>North Coast, central Durban and the Berea, Westville to Hillcrest, the Bluff to the South Coast</td></tr><tr><th scope="row">Meetings</th><td>WhatsApp, a call or email. I’m in Cape Town, same time zone.</td></tr></tbody></table></div></div></section><section id="proof"><div class="wrap">
-<div class="ledger-head"><h2>Websites I’ve built, and how one did on Google</h2><p class="lead">Silver Solutions Logistics, a South African logistics company, had a website redesign with SEO built in. Here’s what its Google Search Console shows over 16 months.</p></div>
-<dl class="ledger"><div><dt>Clicks from Google</dt><dd>2.11K</dd></div><div><dt>Times shown on Google</dt><dd>60.4K</dd></div><div><dt>Average position</dt><dd>7.2</dd></div></dl>
-<p class="ledger-note"><strong>Silver Solutions Logistics</strong> · Website redesign with SEO built in. Google Search Console, 16 months from December 2024.</p><ul class="tiles"><li class="tile"><div class="tile-media"><img src="/assets/img/work/browns-picture-hanging-card.webp" srcset="/assets/img/work/browns-picture-hanging-card-480.webp 480w, /assets/img/work/browns-picture-hanging-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Browns Picture Hanging logo" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/assets/video/browns-picture-hanging.mp4" data-hover aria-hidden="true" tabindex="-1"></video></div><div class="tile-head"><h3>Browns Picture Hanging</h3><span class="pill">Website</span></div><p>Website for a Cape Town picture hanging and artwork installation service.</p><a class="visit" href="https://www.brownspicturehanging.co.za/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (Browns Picture Hanging, opens in a new tab)</span></a></li><li class="tile"><div class="tile-media"><img src="/assets/img/work/cape-town-dentist-card.webp" srcset="/assets/img/work/cape-town-dentist-card-480.webp 480w, /assets/img/work/cape-town-dentist-card.webp 800w" sizes="(min-width: 900px) 340px, 92vw" width="800" height="600" alt="Cape Town Dentist logo" loading="lazy" decoding="async"></div><div class="tile-head"><h3>Cape Town Dentist</h3><span class="pill">Website</span></div><p>Website for an emergency dental practice in Cape Town.</p></li></ul></div></section><div class="wrap after-proof"><div class="btns"><a class="btn" href="/contact">Ask me about SEO <span aria-hidden="true">→</span></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div></div><section><div class="wrap narrow"><h2>Why Durban businesses show up in one area and vanish in the next</h2><p>Durban is long and thin. It runs up the coast past Umhlanga to Ballito, down past the Bluff to Amanzimtoti, and inland through Westville and Pinetown to Hillcrest. Google shows people businesses near them, so a search in Umhlanga and the same search in Pinetown get different results.</p>
+<h2>Websites I’ve built, and how one did on Google</h2><div class="shows n2"><article class="show big"><a class="show-link" href="https://www.brownspicturehanging.co.za/" target="_blank" rel="noopener"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>brownspicturehanging.co.za</span></div><video muted loop playsinline preload="none" poster="/assets/img/work/browns-picture-hanging-preview.webp" data-src="/assets/video/browns-picture-hanging.mp4" data-auto width="960" height="600" aria-label="Browns Picture Hanging website, scrolling down the home page"></video></div><span class="sr">Visit the Browns Picture Hanging website (opens in a new tab)</span></a><div class="show-meta"><h3>Browns Picture Hanging</h3><p>Website for a Cape Town picture hanging and artwork installation service.</p></div></article><article class="show"><a class="show-link" href="https://www.mahnconstruction.com/" target="_blank" rel="noopener"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>mahnconstruction.com</span></div><video muted loop playsinline preload="none" poster="/assets/img/work/mahn-group-preview.webp" data-src="/assets/video/mahn-group.mp4" data-auto width="960" height="600" aria-label="The M.A.H.N Group website, scrolling down the home page"></video></div><span class="sr">Visit the The M.A.H.N Group website (opens in a new tab)</span></a><div class="show-meta"><h3>The M.A.H.N Group</h3><p>Website for a San Antonio builder of custom homes, rentals and commercial projects.</p></div></article><article class="show"><a class="show-link" href="https://www.jbcustomdesign.com/" target="_blank" rel="noopener"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>jbcustomdesign.com</span></div><video muted loop playsinline preload="none" poster="/assets/img/work/jb-custom-design-preview.webp" data-src="/assets/video/jb-custom-design.mp4" data-auto width="960" height="600" aria-label="JB Custom Design website, scrolling down the home page"></video></div><span class="sr">Visit the JB Custom Design website (opens in a new tab)</span></a><div class="show-meta"><h3>JB Custom Design</h3><p>Website for a Las Vegas custom cabinetry and interior design studio.</p></div></article></div>
+<div class="result"><div><h3>Silver Solutions Logistics</h3><p>Silver Solutions Logistics, a South African logistics company, had a website redesign with SEO built in. Here’s what its Google Search Console shows over 16 months.</p></div><figure class="gsc"><div class="gsc-top"><b>Performance on Search results</b><span>Silver Solutions Logistics · 16 months from December 2024</span></div><dl class="gsc-row"><div class="gsc-m clicks"><dt>Clicks from Google</dt><dd>2.11K</dd></div><div class="gsc-m impr"><dt>Times shown on Google</dt><dd>60.4K</dd></div><div class="gsc-m pos"><dt>Average position</dt><dd>7.2</dd></div></dl><figcaption>Source: Google Search Console.</figcaption></figure></div>
+</div></section><div class="wrap after-proof"><div class="btns"><a class="btn" href="/contact">Ask me about SEO <svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-2" href="mailto:matt@renovostudio.co">Email me</a></div></div><section><div class="wrap narrow"><h2>Why Durban businesses show up in one area and vanish in the next</h2><p>Durban is long and thin. It runs up the coast past Umhlanga to Ballito, down past the Bluff to Amanzimtoti, and inland through Westville and Pinetown to Hillcrest. Google shows people businesses near them, so a search in Umhlanga and the same search in Pinetown get different results.</p>
 <p>Many Durban websites answer that with one line in the footer: “Serving Greater Durban and surrounds.” People don’t usually search like that. They type “electrician Hillcrest” or “dentist Umhlanga”, and the business with a page about Hillcrest or Umhlanga has the better chance.</p>
 <p>Your Google Business Profile also sits at one address. It helps most near that address. If you’re in Westville and half your work is on the North Coast, the map box in Ballito will mostly show businesses in Ballito. Your website has to carry the areas the map can’t reach.</p>
 <p>So the first job is usually to work out where your customers actually are, then make sure Google has a reason to show you in each of those areas.</p></div></section><section class="band" id="prices"><div class="wrap narrow"><h2>What I do each month for a Durban business</h2><p>The monthly price depends on how many services and areas you want covered and how much the site needs fixing. I look at your site first and tell you the price before anything starts.</p>
@@ -512,7 +546,7 @@ main>section:not(.hero):not(.closer)+section:not(.closer){border-top:1px solid v
 <form class="quick" data-quick action="mailto:matt@renovostudio.co" method="post" enctype="text/plain">
 <label>What you do and where<input name="about" required placeholder="e.g. Electrician in Durbanville"></label>
 <label>Your phone or email<input name="reply" required autocomplete="email"></label>
-<button class="btn" type="submit">Ask me about SEO <span aria-hidden="true">→</span></button>
+<button class="btn" type="submit">Ask me about SEO <svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <p class="small">This opens your email app with your message filled in. Nothing is stored on this website.</p>
 </form></div></section>
 </main>

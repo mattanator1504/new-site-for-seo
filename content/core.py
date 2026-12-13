@@ -33,9 +33,8 @@ def pages(b, posts: list[dict]) -> list[dict]:
          "Yes. I’m based in Cape Town and work with clients in South Africa and the US. Everything happens over WhatsApp, email or video calls, so being in a different city or country isn’t a problem."),
     ]
     home = f'''<section class="hero"><div class="wrap hero-grid"><div>
-<p class="eyebrow">Websites and SEO for small businesses</p>
 <h1>A new website by <em>the end of the week</em></h1>
-<p class="lede">Tell me about your business on day one, and your new site can be live by day three. I write the words, set up free hosting and make it easy for customers to call or message you. When you want more people finding you on Google, I do SEO too.</p>
+<p class="lede">I do websites and SEO for small businesses. Tell me about your business on day one, and your new site can be live by day three, with the words written for you, free hosting and an easy way for customers to call or message you.</p>
 {facts(O.INTL_WEB_FACTS)}
 {b.cta_buttons()}
 </div>{b.reno_sketch("roofer st louis", "Roofing contractor in St. Louis · Free estimate", "yourbusiness.com")}</div></section>
@@ -43,7 +42,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <h2>Recent websites</h2>
 <p class="lead">A few sites I’ve built for a builder, a cabinetry studio and an artwork installer. Click through to see them live, or see <a href="/work">all my work</a>.</p>
 {b.featured_work(3)}
-<p style="margin-top:2.4em"><a class="btn btn-2" href="/work">See all work <span aria-hidden="true">→</span></a></p>
+<p style="margin-top:2.4em"><a class="btn btn-2" href="/work">See all work {b.ICON_ARROW}</a></p>
 </div></section>
 {b.panels_block()}
 {b.compare_block()}
@@ -74,7 +73,6 @@ def pages(b, posts: list[dict]) -> list[dict]:
          "No. We can do everything over WhatsApp, email or a video call, and you’ll see the site before it goes live."),
     ]
     websites = f'''<section class="hero"><div class="wrap hero-grid"><div>
-<p class="eyebrow">Websites</p>
 <h1>Small business websites, live in 1–3 days</h1>
 <p class="lede">Your website should tell people what you do, show them your work and make it easy to call you. I build sites that do that, write all the words for you, and have most of them live within 1–3 days.</p>
 {facts(O.INTL_WEB_FACTS)}
@@ -82,8 +80,8 @@ def pages(b, posts: list[dict]) -> list[dict]:
 </div>{b.reno_sketch("kitchen remodel needham", "Kitchen remodelling in Needham · Free quote", "yourbusiness.com")}</div></section>
 <section><div class="wrap">
 <h2>Websites I’ve built</h2>
-{b.featured_work(2)}
-<p style="margin-top:2.4em"><a class="btn btn-2" href="/work">See all work <span aria-hidden="true">→</span></a></p>
+{b.featured_work(3)}
+<p style="margin-top:2.4em"><a class="btn btn-2" href="/work">See all work {b.ICON_ARROW}</a></p>
 </div></section>
 <section class="band"><div class="wrap narrow">
 <h2>How many pages do you need?</h2>
@@ -126,7 +124,6 @@ def pages(b, posts: list[dict]) -> list[dict]:
          "Usually, yes. I’ll take a look first and tell you what I’d fix. If the site itself is holding you back, I’ll tell you that too, since sometimes a rebuild costs less than patching an old site."),
     ]
     seo_body = f'''<section class="hero"><div class="wrap hero-grid"><div>
-<p class="eyebrow">SEO</p>
 <h1>SEO for small businesses</h1>
 <p class="lede">SEO helps more of the right people find you on Google. Each month I add pages for the services and areas you want to be found for, fix anything holding the site back and keep your Google Business Profile up to date. Then I send you a report showing what was done.</p>
 {facts(O.INTL_SEO_FACTS)}
@@ -156,14 +153,13 @@ def pages(b, posts: list[dict]) -> list[dict]:
 
     # ------------------------------------------------------------------ work
     work = f'''<section class="hero"><div class="wrap narrow">
-<p class="eyebrow">Work</p>
 <h1>Websites I’ve built</h1>
 <p class="lede">Builders, roofers, a dental practice, an artwork installer, logistics companies and more, in South Africa and the US. Here are some recent projects.</p>
 {b.cta_buttons()}
 </div></section>
 <section><div class="wrap">
 <h2>Recent projects</h2>
-{b.featured_work()}
+{b.featured_work(3)}
 </div></section>
 {b.proof_block(h2="How one site did on Google", work=False)}
 <section><div class="wrap">
@@ -184,8 +180,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
     # ------------------------------------------------------------------ about
     about = f'''<section class="hero"><div class="wrap split">
 <img src="/assets/img/site/matthew-rissik.webp" width="480" height="640" alt="Matthew Rissik, smiling with arms crossed, in front of vineyards and mountains" fetchpriority="high">
-<div><p class="eyebrow">About</p>
-<h1>Matthew Rissik, founder of Renovo Studio</h1>
+<div><h1>Matthew Rissik, founder of Renovo Studio</h1>
 <p class="lede">I’m Matthew Rissik, and I run Renovo Studio from Cape Town. I design websites and do SEO for small businesses in South Africa and abroad.</p>
 <h2>How I work</h2>
 <p>You’ll deal with me from the first message until your site goes live, and I bring in specialists when a project needs them. You’ll know the price before any work starts, and you’ll see the site before it goes live.</p>
@@ -205,8 +200,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
     wa = b.wa_link()
     wa_line = f'<p><a class="btn btn-wa" href="{esc(wa)}" target="_blank" rel="noopener">{b.ICON_WA}WhatsApp me</a></p>' if wa else ""
     contact = f'''<section class="hero"><div class="wrap split">
-<div><p class="eyebrow">Get started</p>
-<h1>Get your website started</h1>
+<div><h1>Get your website started</h1>
 <p class="lede">Tell me what your business does, where you work and how customers should reach you. I’ll get back to you with a quote and a date.</p>
 {wa_line}
 <p>Or email me at <a href="mailto:{O.EMAIL}">{O.EMAIL}</a>.</p>
@@ -219,7 +213,7 @@ def pages(b, posts: list[dict]) -> list[dict]:
 <label>What you do and where<textarea name="about" required placeholder="e.g. Plumber in Pretoria East and Centurion"></textarea></label>
 <label>What you need<select name="size"><option>A website (3–5 pages)</option><option>A website (up to 10 pages)</option><option>A bigger website</option><option>SEO for my existing website</option><option>Not sure yet</option></select></label>
 <label>Your phone or email<input name="reply" required autocomplete="email"></label>
-<button class="btn" type="submit">{esc(O.CTA)} <span aria-hidden="true">→</span></button>
+<button class="btn" type="submit">{esc(O.CTA)} {b.ICON_ARROW}</button>
 <p class="small">This opens your email app with your message filled in. Nothing is stored on this website.</p>
 </form>
 </div></section>'''
@@ -253,7 +247,6 @@ def pages(b, posts: list[dict]) -> list[dict]:
         f'<li class="card"><h2 class="h3"><a href="{p["path"]}">{esc(p["h1"])}</a></h2><p>{esc(p["summary"])}</p><p class="small">Updated {b.fmt_date(p["post"]["updated"])}</p></li>'
         for p in posts)
     guides = f'''<section class="hero"><div class="wrap narrow">
-<p class="eyebrow">Blog</p>
 <h1>The Renovo Studio blog</h1>
 <p class="lede">Plain answers to the questions people ask before they pay for a website: what it costs, how long it takes and why it isn’t showing on Google.</p>
 <ul class="post-list">{items}</ul>

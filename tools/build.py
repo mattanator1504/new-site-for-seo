@@ -102,11 +102,13 @@ def cta_buttons(primary_label: str = O.CTA, wa_text: str | None = None, dark: bo
         first = f'<a class="btn btn-wa" href="{esc(wa)}" target="_blank" rel="noopener">{ICON_WA}WhatsApp me</a>'
         second = f'<a class="{b2}" href="/contact">{esc(primary_label)}</a>'
     else:
-        first = f'<a class="btn" href="/contact">{esc(primary_label)} <span aria-hidden="true">→</span></a>'
+        first = f'<a class="btn" href="/contact">{esc(primary_label)} {ICON_ARROW}</a>'
         second = f'<a class="{b2}" href="mailto:{O.EMAIL}">Email me</a>'
     return f'<div class="btns">{first}{second}</div>'
 
 
+ICON_ARROW = '<svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+ICON_EXT = '<svg class="ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 ICON_WA = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>'
 
 
@@ -194,48 +196,74 @@ def _proj(slug: str) -> dict:
 def _visit(w: dict, label: str = "Visit the site") -> str:
     if not w.get("url"):
         return ""
-    return f'<a class="visit" href="{esc(w["url"])}" target="_blank" rel="noopener">{label} <span aria-hidden="true">↗</span><span class="sr"> ({esc(w["name"])}, opens in a new tab)</span></a>'
+    return f'<a class="visit" href="{esc(w["url"])}" target="_blank" rel="noopener">{label} {ICON_EXT}<span class="sr"> ({esc(w["name"])}, opens in a new tab)</span></a>'
 
 
 def _domain(w: dict) -> str:
     return re.sub(r"^https?://(www\.)?", "", w.get("url") or "").rstrip("/") or w["name"]
 
 
+def _frame(w: dict, eager: bool = False) -> str:
+    """A browser frame holding the real site: its scrolling video, or its screenshot."""
+    img = f"/assets/img/work/{w['slug']}-preview"
+    if w.get("video"):
+        media = (f'<video muted loop playsinline preload="none" poster="{img}.webp" data-src="/assets/video/{w["slug"]}.mp4" data-auto '
+                 f'width="960" height="600" aria-label="{esc(w["name"])} website, scrolling down the home page"></video>')
+    else:
+        media = (f'<img src="{img}.webp" srcset="{img}-600.webp 600w, {img}.webp 960w" sizes="(min-width: 900px) 700px, 92vw" '
+                 f'width="960" height="600" alt="{esc(w["name"])} website home page" loading="{"eager" if eager else "lazy"}" decoding="async">')
+    return f'<div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>{esc(_domain(w))}</span></div>{media}</div>'
+
+
+def showcase(slugs: list[str] | None = None, limit: int = 3, heading_level: int = 3) -> str:
+    """The work, shown big: the first site full width, the rest beside each other.
+    Each frame plays the real site scrolling and links to it."""
+    items = [_proj(x) for x in slugs] if slugs else [x for x in O.PROJECTS if x.get("video") and x.get("url")][:limit]
+    h = f"h{heading_level}"
+    out = []
+    for i, w in enumerate(items):
+        frame = _frame(w)
+        if w.get("url"):
+            frame = (f'<a class="show-link" href="{esc(w["url"])}" target="_blank" rel="noopener">{frame}'
+                     f'<span class="sr">Visit the {esc(w["name"])} website (opens in a new tab)</span></a>')
+        out.append(f'<article class="show{" big" if i == 0 else ""}">{frame}<div class="show-meta"><{h}>{esc(w["name"])}</{h}>'
+                   f'<p>{esc(w["note"])}</p></div></article>')
+    return f'<div class="shows n{len(items) - 1}">' + "".join(out) + "</div>"
+
+
+def featured_work(limit: int | None = None, heading_level: int = 3) -> str:
+    return showcase(limit=limit or 3, heading_level=heading_level)
+
+
 def work_tiles(slugs: list[str] | None = None, heading_level: int = 3) -> str:
-    """Logo tiles, like matthewrissik.com/projects. Tiles with a video play the
-    site scrolling on hover (in view on touch screens)."""
+    """Every project. A site we have footage of shows the site itself (and plays on
+    hover, or in view on touch screens); the rest show their logo."""
     items = [_proj(x) for x in slugs] if slugs else O.PROJECTS
     h = f"h{heading_level}"
     out = []
     for w in items:
-        img = f"/assets/img/work/{w['slug']}-card"
-        vid = (f'<video muted loop playsinline preload="none" data-src="/assets/video/{w["slug"]}.mp4" data-hover aria-hidden="true" tabindex="-1"></video>'
-               if w.get("video") else "")
-        out.append(
-            f'<li class="tile"><div class="tile-media"><img src="{img}.webp" srcset="{img}-480.webp 480w, {img}.webp 800w" sizes="(min-width: 900px) 340px, 92vw" '
-            f'width="800" height="600" alt="{esc(w["name"])} logo" loading="lazy" decoding="async">{vid}</div>'
-            f'<div class="tile-head"><{h}>{esc(w["name"])}</{h}><span class="pill">{esc(w.get("kind", "Website"))}</span></div>'
-            f'<p>{esc(w["note"])}</p>{_visit(w)}</li>')
+        if w.get("video"):
+            img = f"/assets/img/work/{w['slug']}-preview"
+            pic = (f'<img src="{img}-600.webp" srcset="{img}-600.webp 600w, {img}.webp 960w" sizes="(min-width: 900px) 360px, 92vw" '
+                   f'width="960" height="600" alt="{esc(w["name"])} website home page" loading="lazy" decoding="async">'
+                   f'<video muted loop playsinline preload="none" data-src="/assets/video/{w["slug"]}.mp4" data-hover aria-hidden="true" tabindex="-1"></video>')
+        else:
+            img = f"/assets/img/work/{w['slug']}-card"
+            pic = (f'<img src="{img}.webp" srcset="{img}-480.webp 480w, {img}.webp 800w" sizes="(min-width: 900px) 360px, 92vw" '
+                   f'width="800" height="600" alt="{esc(w["name"])} logo" loading="lazy" decoding="async">')
+        out.append(f'<li class="tile"><div class="tile-media">{pic}</div>'
+                   f'<{h}>{esc(w["name"])}</{h}><p>{esc(w.get("kind", "Website"))} · {esc(w["sector"])}</p>{_visit(w)}</li>')
     return '<ul class="tiles">' + "".join(out) + "</ul>"
 
 
-def featured_work(limit: int | None = None, heading_level: int = 3) -> str:
-    """Big previews, alternating sides, like the matthewrissik.com home page: the
-    real site scrolling, played when it comes into view."""
-    h = f"h{heading_level}"
-    out = []
-    for w in [x for x in O.PROJECTS if x.get("preview")][:limit]:
-        img = f"/assets/img/work/{w['slug']}-preview"
-        if w.get("video"):
-            media = (f'<video muted loop playsinline preload="none" poster="{img}.webp" data-src="/assets/video/{w["slug"]}.mp4" data-auto '
-                     f'width="960" height="600" aria-label="{esc(w["name"])} website, scrolling from the top of the home page down"></video>')
-        else:
-            media = (f'<img src="{img}.webp" srcset="{img}-600.webp 600w, {img}.webp 960w" sizes="(min-width: 900px) 600px, 92vw" '
-                     f'width="960" height="600" alt="{esc(w["name"])} website home page" loading="lazy" decoding="async">')
-        out.append(f'<article class="feature"><div class="feature-media"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>{esc(_domain(w))}</span></div>{media}</div></div><div class="feature-text">'
-                   f'<p class="tag">{esc(w.get("kind", "Website"))} · {esc(w["sector"])}</p><{h}>{esc(w["name"])}</{h}>'
-                   f'<p>{esc(w["note"])}</p>{_visit(w)}</div></article>')
-    return '<div class="features">' + "".join(out) + "</div>"
+def gsc_panel() -> str:
+    """Silver Solutions' numbers as Search Console shows them: its three totals in
+    Google's own colours. No chart line, because we only hold the totals."""
+    s = O.SILVER
+    tone = {"Clicks from Google": "clicks", "Times shown on Google": "impr", "Average position": "pos"}
+    tiles = "".join(f'<div class="gsc-m {tone.get(k, "")}"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in s["stats"])
+    return (f'<figure class="gsc"><div class="gsc-top"><b>Performance on Search results</b><span>{esc(s["name"])} · 16 months from December 2024</span></div>'
+            f'<dl class="gsc-row">{tiles}</dl><figcaption>{esc(s["limit"])}</figcaption></figure>')
 
 
 VIDEO_JS = ("(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,hov=matchMedia('(hover: hover)').matches;"
@@ -247,17 +275,13 @@ VIDEO_JS = ("(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').m
 
 
 def proof_block(h2: str = "Websites I’ve built, and how one did on Google", intro: str | None = None, work: bool = True) -> str:
-    """Real numbers from one client, set large in a row. No card, no logo box."""
     s = O.SILVER
     intro = intro or "Silver Solutions, a logistics company, came to me for a website redesign with SEO built in. This is what Google Search Console showed over the next 16 months."
-    stats = "".join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in s["stats"])
-    out = f'''<section id="proof"><div class="wrap">
-<div class="ledger-head"><h2>{esc(h2)}</h2><p class="lead">{inline(intro)}</p></div>
-<dl class="ledger">{stats}</dl>
-<p class="ledger-note"><strong>{esc(s["name"])}</strong> · {inline(s["note"])}</p>'''
-    if work:
-        out += work_tiles(O.LOCAL_TILES)
-    return out + "</div></section>"
+    show = showcase() if work else ""
+    return f'''<section id="proof"><div class="wrap">
+<h2>{esc(h2)}</h2>{show}
+<div class="result"><div><h3>{esc(s["name"])}</h3><p>{inline(intro)}</p></div>{gsc_panel()}</div>
+</div></section>'''
 
 
 def prices_block(h2: str = "Website prices", note: str | None = None) -> str:
@@ -299,8 +323,8 @@ def note_block() -> str:
 
 def panels_block(h2: str = "What I can help with") -> str:
     return f'''<section><div class="wrap"><h2>{esc(h2)}</h2><div class="panels">
-<a class="panel dark" href="/websites"><span class="panel-k">Websites</span><b>A site that says what you do and makes it easy to get in touch</b><span>Live in 1–3 days. I write the words, and hosting is free while your site is with me.</span><span class="panel-go">Small business websites <span aria-hidden="true">→</span></span></a>
-<a class="panel" href="/seo"><span class="panel-k">SEO</span><b>More people finding you on Google, month by month</b><span>New pages for each service and area, fixes to the site and your Google Business Profile, and a report every month.</span><span class="panel-go">SEO for small businesses <span aria-hidden="true">→</span></span></a>
+<a class="panel dark" href="/websites"><h3>Websites</h3><b>A site that says what you do and makes it easy to get in touch</b><span>Live in 1–3 days. I write the words, and hosting is free while your site is with me.</span><span class="panel-go">Small business websites {ICON_ARROW}</span></a>
+<a class="panel" href="/seo"><h3>SEO</h3><b>More people finding you on Google, month by month</b><span>New pages for each service and area, fixes to the site and your Google Business Profile, and a report every month.</span><span class="panel-go">SEO for small businesses {ICON_ARROW}</span></a>
 </div></div></section>'''
 
 
@@ -318,7 +342,7 @@ def cta_band(h2: str, text: str, label: str = O.CTA) -> str:
 <form class="quick" data-quick action="mailto:{O.EMAIL}" method="post" enctype="text/plain">
 <label>What you do and where<input name="about" required placeholder="e.g. Electrician in Durbanville"></label>
 <label>Your phone or email<input name="reply" required autocomplete="email"></label>
-<button class="btn" type="submit">{esc(label)} <span aria-hidden="true">→</span></button>
+<button class="btn" type="submit">{esc(label)} {ICON_ARROW}</button>
 <p class="small">This opens your email app with your message filled in. Nothing is stored on this website.</p>
 </form></div></section>'''
 
@@ -492,7 +516,6 @@ def landing_body(p: dict) -> str:
     facts = (O.SEO_FACTS if seo else O.WEB_FACTS) if za else p.get("facts", [])
     glance_rows = list(p["glance"]) + ([("Hosting", O.HOSTING)] if za and not seo and not any(r[0] == "Hosting" for r in p["glance"]) else [])
     hero = f'''<section class="hero"><div class="wrap hero-grid"><div>
-<p class="eyebrow">{esc(p["eyebrow"])}</p>
 <h1>{esc(p["h1"])}</h1>
 <p class="lede">{inline(p["lede"])}</p>
 <ul class="facts">{"".join(f"<li>{inline(f)}</li>" for f in facts)}</ul>
@@ -529,7 +552,7 @@ def landing_page(mod) -> dict:
 def post_page(mod) -> dict:
     p = mod.POST
     meta = f'<p class="byline">{person_chip("Renovo Studio, Cape Town")}<span>Published <time datetime="{p["published"]}">{fmt_date(p["published"])}</time> · Updated <time datetime="{p["updated"]}">{fmt_date(p["updated"])}</time></span></p>'
-    body = f'''<article class="post"><header class="wrap narrow post-head"><p class="eyebrow">Blog</p><h1>{esc(p["h1"])}</h1>{meta}</header>
+    body = f'''<article class="post"><header class="wrap narrow post-head"><h1>{esc(p["h1"])}</h1>{meta}</header>
 <div class="wrap narrow prose">{md(p["answer"])}{md(p["body"])}</div>
 {faq_block(p["faqs"], p.get("faq_h2", "Questions people ask"))}
 {cta_band(p["cta"][0], p["cta"][1])}</article>'''
