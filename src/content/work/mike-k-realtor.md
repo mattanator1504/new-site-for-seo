@@ -38,4 +38,4 @@ We no longer run outreach campaigns. We build the website and, if you want it, d
 
 ## Who this kind of site suits
 
-Any professional whose customers are buying trust before they buy a service: agents, advisers, lawyers, consultants. If you don’t have a long track record yet, your story and a useful guide can do the same job.
+Any professional whose customers are buying trust before they buy a service: agents, advisers, lawyers, consultants. If you don’t have a long track record yet, your background and a useful guide give people something to judge you on.

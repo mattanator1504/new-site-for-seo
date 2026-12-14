@@ -23,7 +23,7 @@ That works until you want work from people who don’t. A property manager who h
 
 ## What the website had to do
 
-A builder’s visitor wants three answers fast: do you do my kind of job, are you legitimate, and how do I get a price. We built every page around those three.
+People checking out a builder online have three questions: do you do my kind of job, are you legitimate, and how do I get a price. We built every page around them.
 
 - **Do you do my kind of job?** The home page splits the work into Residential, Commercial and Remodelling. Each group has its own page, and each service under it has a page of its own: 4 residential, 7 commercial and 10 remodelling. Someone looking for an ADU builder lands on the ADU page, written about ADUs.
 - **Are you legitimate?** The licence number and phone number sit at the top of every page. The site says the company is licensed, insured and bonded, with proof on request. CJ’s Google reviews appear on the home page and on a Reviews page, and a gallery shows finished jobs.
@@ -39,4 +39,4 @@ To be straight about it: the leads came from the outreach, and the website is wh
 
 ## What a builder can take from this
 
-If you get most of your work from referrals, your website’s job is to back up what the referrer said. A page per service, your licence, real reviews and one clear way to get a price will do more than a long story about your values.
+If you get most of your work from referrals, your website’s job is to back up what the referrer said. On CJ’s site, that meant a page for each service, the licence number on every page, real Google reviews and one estimate offer.
