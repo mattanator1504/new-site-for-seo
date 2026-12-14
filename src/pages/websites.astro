@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Chips from '../components/Chips.astro';
 import CompareBlock from '../components/CompareBlock.astro';
 import CtaBand from '../components/CtaBand.astro';
 import CtaButtons from '../components/CtaButtons.astro';
@@ -11,7 +10,7 @@ import Showcase from '../components/Showcase.astro';
 import StepsBlock from '../components/StepsBlock.astro';
 import Arrow from '../components/icons/Arrow.astro';
 import { CORE, webFaqs } from '../data/core';
-import { FOOTER_WEB, INTL_WEB_FACTS } from '../data/offer';
+import { INTL_WEB_FACTS } from '../data/offer';
 ---
 <Base page={CORE.websites}>
 <section class="hero"><div class="wrap hero-grid"><div>
@@ -44,6 +43,5 @@ import { FOOTER_WEB, INTL_WEB_FACTS } from '../data/offer';
 <CompareBlock />
 <StepsBlock />
 <FaqBlock faqs={webFaqs} h2="Common questions about websites" />
-<section><div class="wrap"><h2 class="h3">Where we work in South Africa</h2><Chips items={FOOTER_WEB} /></div></section>
 <CtaBand h2="Let’s get your website started" text="Tell us a bit about your business and we’ll send you a quote and a date." />
 </Base>

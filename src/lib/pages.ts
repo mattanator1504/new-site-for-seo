@@ -25,7 +25,7 @@ export function postMeta(e: Post): PageMeta {
   return {
     path: '/blog/' + e.id, title: p.title, description: p.description, h1: p.h1, keyword: p.keyword,
     priority: '0.7', updated: p.updated, faqs: p.faqs, nav: '/blog', pageType: 'WebPage',
-    post: { published: p.published, updated: p.updated }, summary: p.summary, ogSub: OG_SUB_BLOG,
+    post: { published: p.published, updated: p.updated }, summary: p.summary, ogSub: OG_SUB_BLOG, market: p.market,
   };
 }
 

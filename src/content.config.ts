@@ -63,6 +63,8 @@ const blog = defineCollection({
     published: z.string(),
     updated: z.string(),
     answer: z.string(),
+    /** za: a South African post (en-ZA). */
+    market: z.enum(['za', 'intl']).default('intl'),
     faqH2: z.string().default('Questions people ask'),
     faqs: z.array(faq),
     cta: z.object({ h2: z.string(), text: z.string() }),

@@ -19,7 +19,7 @@ const wa = waLink();
 <form class="form" id="start" action={`mailto:${EMAIL}`} method="post" enctype="text/plain">
 <label>Your name<input name="name" autocomplete="name" required></label>
 <label>Business name<input name="business" autocomplete="organization"></label>
-<label>What you do and where<textarea name="about" required placeholder="e.g. Plumber in Pretoria East and Centurion"></textarea></label>
+<label>What you do and where<textarea name="about" required placeholder="e.g. Plumber, and the towns you cover"></textarea></label>
 <label>What you need<select name="size"><option>A website (3–5 pages)</option><option>A website (up to 10 pages)</option><option>A bigger website</option><option>SEO for our existing website</option><option>Not sure yet</option></select></label>
 <label>Your phone or email<input name="reply" required autocomplete="email"></label>
 <button class="btn" type="submit">{CTA} <Arrow /></button>

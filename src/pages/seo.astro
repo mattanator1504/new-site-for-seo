@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Chips from '../components/Chips.astro';
 import CtaBand from '../components/CtaBand.astro';
 import CtaButtons from '../components/CtaButtons.astro';
 import Facts from '../components/Facts.astro';
@@ -9,7 +8,7 @@ import ProofBlock from '../components/ProofBlock.astro';
 import SeoVisual from '../components/SeoVisual.astro';
 import StepsBlock from '../components/StepsBlock.astro';
 import { CORE, seoFaqs } from '../data/core';
-import { FOOTER_SEO, INTL_SEO_FACTS } from '../data/offer';
+import { INTL_SEO_FACTS } from '../data/offer';
 ---
 <Base page={CORE.seo}>
 <section class="hero"><div class="wrap hero-grid"><div>
@@ -17,7 +16,7 @@ import { FOOTER_SEO, INTL_SEO_FACTS } from '../data/offer';
 <p class="lede">Each month we add pages for the services and areas you want to be found for, fix anything holding the site back and keep your Google Business Profile up to date. At the end of the month you get a short report on what we did.</p>
 <Facts items={INTL_SEO_FACTS} />
 <CtaButtons label="Ask us about SEO" />
-</div><SeoVisual query="physio rondebosch" title="Physiotherapist in Rondebosch" /></div></section>
+</div><SeoVisual query="physio brighton" title="Physiotherapist in Brighton" url="yourbusiness.com" /></div></section>
 <ProofBlock h2="How one site did on Google" work={false} />
 <section><div class="wrap narrow">
 <h2>What we do each month</h2>
@@ -32,6 +31,5 @@ import { FOOTER_SEO, INTL_SEO_FACTS } from '../data/offer';
 </div></section>
 <StepsBlock seo />
 <FaqBlock faqs={seoFaqs} h2="Common questions about SEO" />
-<section><div class="wrap"><h2 class="h3">Where we work in South Africa</h2><Chips items={FOOTER_SEO} /></div></section>
 <CtaBand h2="Not sure where to start?" text="Send us your website and we’ll tell you what we’d work on first and what it would cost each month." label="Ask us about SEO" />
 </Base>

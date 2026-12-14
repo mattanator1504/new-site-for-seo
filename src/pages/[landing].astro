@@ -44,5 +44,5 @@ const glance = [...p.glance, ...(za && !seo && !p.glance.some((r) => r.label ===
 {p.sections.map((s, i) => <Section h2={s.h2} body={s.body} figure={s.figure} figId={`s${i}`} band={i % 2 === 1} />)}
 <FaqBlock faqs={p.faqs} h2={p.faqH2} />
 <RelatedBlock slugs={p.related} />
-<CtaBand h2={p.cta.h2} text={p.cta.text} label={label} />
+<CtaBand h2={p.cta.h2} text={p.cta.text} label={label} example={p.market === 'za' ? 'e.g. Electrician in Durbanville' : undefined} />
 </Base>
