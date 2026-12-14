@@ -18,9 +18,9 @@ export const US_CHARTS_OK = false; // ⚠ Extreme Makeover / JB Custom Design / 
 export const CTA = 'Get your website started';
 
 export const ORG_DESCRIPTION =
-  'A web design and SEO agency for small businesses, founded by Matthew Rissik and based in Cape Town. ' +
+  'A web design and SEO agency for B2B and B2C businesses, founded by Matthew Rissik and based in Cape Town. ' +
   'Websites built in 1–3 days at a fixed price agreed before any work starts.';
-export const OG_SUB = 'Renovo Studio · websites and SEO for small businesses';
+export const OG_SUB = 'Renovo Studio · web design and SEO for B2B and B2C';
 export const OG_SUB_ZA = 'Renovo Studio · websites from R999, live in 1–3 days'; // SA landing pages
 export const OG_SUB_BLOG = 'Renovo Studio blog · by Matthew Rissik';
 export const ORG_SAME_AS: string[] = []; // add Google Business Profile, Clutch, GoodFirms etc. as they go live

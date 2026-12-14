@@ -1,6 +1,6 @@
 # Renovo Studio (renovostudio.co)
 
-**`RENOVO-BRIEF.md` is the authority** (13 Dec 2026). Renovo sells websites to South African small businesses, with SEO alongside. It no longer sells outbound or US B2B work; those case studies 301 to matthewrissik.com/projects.
+**`RENOVO-BRIEF.md` is the authority** (13 Dec 2026), except where the owner has since overruled it. Renovo sells websites and SEO to **B2B and B2C businesses anywhere** (owner, 14 Dec 2026: not "small businesses" on the core pages). The South African landing pages still speak to SA small businesses (R999 sites). It no longer sells outbound; those case studies 301 to matthewrissik.com/projects.
 
 ## Writing
 - **"We", never "I".** Renovo Studio is an agency (owner's instruction, 13 Dec 2026; this overrides the brief's "I" rule). Matthew Rissik is named as founder in the third person (About page, note signature, author byline). Search phrases customers type, like "near me", stay as they are. Never present it as a one-man band.

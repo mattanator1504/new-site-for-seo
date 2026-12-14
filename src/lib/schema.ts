@@ -15,7 +15,7 @@ export function schemaGraph(page: PageMeta): Node[] {
     // Based in Cape Town (no street address published); works with businesses in South Africa and abroad.
     address: { '@type': 'PostalAddress', addressLocality: 'Cape Town', addressRegion: 'Western Cape', addressCountry: 'ZA' },
     areaServed: ['Worldwide', { '@type': 'Country', name: 'South Africa' }],
-    knowsAbout: ['Website design', 'Search engine optimisation', 'Local SEO', 'Google Business Profile', 'Small business websites'],
+    knowsAbout: ['Website design', 'Search engine optimisation', 'Local SEO', 'Google Business Profile', 'Business website design', 'B2B websites'],
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: EMAIL, availableLanguage: 'en' },
   };
   if (ORG_SAME_AS.length) org.sameAs = ORG_SAME_AS;
@@ -49,7 +49,7 @@ export function schemaGraph(page: PageMeta): Node[] {
     const s: Node = {
       '@type': 'Service', '@id': url + '#service', name: sv.name, serviceType: sv.type, description: page.description,
       provider: { '@id': SITE + '/#org' }, url, mainEntityOfPage: { '@id': url + '#page' },
-      audience: { '@type': 'BusinessAudience', name: 'Small businesses' },
+      audience: { '@type': 'BusinessAudience', name: page.market === 'za' ? 'Small businesses' : 'B2B and B2C businesses' },
     };
     if (sv.type !== 'Website design' && SEO_MIN_TERM) s.termsOfService = SEO_MIN_TERM;
     if (sv.areas?.length) s.areaServed = sv.areas.map((a) => ({ '@type': sv.areaType ?? 'City', name: a }));
