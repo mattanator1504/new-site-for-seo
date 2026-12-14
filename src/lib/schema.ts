@@ -69,7 +69,7 @@ export function schemaGraph(page: PageMeta): Node[] {
       '@type': 'ItemList', '@id': url + '#projects', name: 'Websites built by Renovo Studio', numberOfItems: PROJECTS.length,
       itemListElement: PROJECTS.map((p, i) => ({
         '@type': 'ListItem', position: i + 1,
-        item: { '@type': p.url ? 'WebSite' : 'CreativeWork', name: p.name, description: p.note, genre: p.sector, creator: { '@id': SITE + '/#org' }, ...(p.url ? { url: p.url } : {}) },
+        item: { '@type': p.url ? 'WebSite' : 'CreativeWork', name: p.name, description: p.note, genre: p.sector, creator: { '@id': SITE + '/#org' }, ...(p.url ? { url: p.url } : {}), ...(p.study ? { subjectOf: { '@id': urlFor('/work/' + p.slug) + '#study' } } : {}) },
       })),
     });
   }
@@ -78,6 +78,17 @@ export function schemaGraph(page: PageMeta): Node[] {
     graph.push({
       '@type': 'ItemList', '@id': url + '#list', numberOfItems: page.list.length,
       itemListElement: page.list.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: urlFor(it.url), name: it.name })),
+    });
+  }
+  // A case study: an Article about one site we built.
+  if (page.study) {
+    const p = PROJECTS.find((x) => x.slug === page.study!.slug)!;
+    graph.push({
+      '@type': 'Article', '@id': url + '#study', headline: page.h1, description: page.description,
+      author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' },
+      datePublished: page.study.published, dateModified: page.updated, mainEntityOfPage: { '@id': url + '#page' },
+      image: SITE + ogPath(page), inLanguage: 'en-ZA', isPartOf: { '@id': SITE + '/work#page' },
+      about: { '@type': p.url ? 'WebSite' : 'CreativeWork', name: p.name, genre: p.sector, creator: { '@id': SITE + '/#org' }, ...(p.url ? { url: p.url } : {}) },
     });
   }
   if (page.post) {

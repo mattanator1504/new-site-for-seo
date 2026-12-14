@@ -20,6 +20,8 @@ export interface PageMeta {
   market?: 'za' | 'intl';
   post?: { published: string; updated: string };
   summary?: string;
+  /** A case study: the project slug in PROJECTS, for its Article schema. */
+  study?: { slug: string; published: string };
   /** Items a collection page lists (blog posts), for its ItemList schema. */
   list?: { name: string; url: string; description?: string; date?: string }[];
   ogSub: string;

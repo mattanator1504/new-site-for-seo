@@ -1,0 +1,43 @@
+---
+/** Case studies, from src/content/work/<slug>.md. The slug is a project in PROJECTS. */
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Frame from '../../components/Frame.astro';
+import GscPanel from '../../components/GscPanel.astro';
+import WorkTiles from '../../components/WorkTiles.astro';
+import External from '../../components/icons/External.astro';
+import { PROJECTS } from '../../data/offer';
+import { inline } from '../../lib/markup';
+import { studies, studyMeta, type Study } from '../../lib/pages';
+import { domainOf } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await studies();
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, others: all.filter((o) => o.id !== entry.id).map((o) => o.id) } }));
+}
+const { entry, others } = Astro.props as { entry: Study; others: string[] };
+const p = entry.data;
+const w = PROJECTS.find((x) => x.slug === entry.id)!;
+const { Content } = await render(entry);
+---
+<Base page={studyMeta(entry)}>
+<article class="study">
+<header class="hero"><div class="wrap">
+<div class="study-head"><h1>{p.h1}</h1><p class="lede" set:html={inline(p.lede)} /></div>
+<dl class="study-facts">{p.facts.map(([k, v]) => <div><dt>{k}</dt><dd set:html={inline(v)} /></div>)}{w.url && <div><dt>Live site</dt><dd><a href={w.url} target="_blank" rel="noopener">{domainOf(w.url, w.name)} <External /><span class="sr"> (opens in a new tab)</span></a></dd></div>}</dl>
+</div></header>
+<section class="study-media"><div class="wrap">{w.page
+  ? <div class="frame study-scroll"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>{w.name}</span></div><img src={`/assets/img/work/${w.slug}-full.webp`} width="1000" height="4495" alt={`The ${w.name} website, the whole home page from top to bottom`} decoding="async" data-scroll="auto"></div>
+  : <Frame w={w} eager />}
+</div></section>
+<section class="study-body"><div class="wrap narrow prose"><Content /></div>
+{p.gsc && <div class="wrap narrow study-gsc"><GscPanel /></div>}
+</section>
+<section><div class="wrap">
+<h2>More of our work</h2>
+<WorkTiles slugs={others} />
+</div></section>
+<CtaBand h2={p.cta.h2} text={p.cta.text} />
+</article>
+</Base>

@@ -9,7 +9,7 @@ serviceName: Small business website design
 areas:
 - South Africa
 areaType: Country
-lede: If you searched for WordPress website design in South Africa, you’re probably after an affordable site that loads quickly on a phone and helps customers find you on Google. That’s what we build, though not on WordPress, and below we explain why that won’t matter to your customers. R999 for 3–5 pages, live in 1–3 days.
+lede: If you searched for WordPress website design in South Africa, you probably want a site that’s fairly priced, opens quickly on a phone and can be found on Google. That’s what we build. We don’t use WordPress, and your customers won’t be able to tell what the site runs on. R999 for 3–5 pages, live in 1–3 days.
 search:
   query: wordpress website design south africa
   title: A fast small business website · From R999
@@ -31,7 +31,7 @@ glance:
 problem:
   h2: What people usually mean when they search for WordPress
   body: |
-    Most business owners who search for WordPress are really looking for a website that works. WordPress is often the name they’ve heard, maybe because a friend has a WordPress site or their last designer used it.
+    Plenty of business owners search for WordPress because it’s the name they’ve heard. A friend has a WordPress site, or their last designer used it.
 
     When we talk it through, the wish list is usually much the same. You want a site that doesn’t cost a fortune and shows up when someone nearby searches for what you do. You want it to open quickly on a phone, and you don’t want to keep paying someone every month just to keep it running.
 
@@ -45,11 +45,9 @@ sections:
     WordPress is popular for good reasons. It’s free software with a huge community behind it, and it has a dashboard where you can write posts and edit pages without a developer. There’s a plugin for almost anything, from online shops to booking calendars. If you run a busy blog or a magazine, or you have a team publishing something every day, it’s a sensible choice.
 
     Those strengths come with upkeep. WordPress, its theme and each plugin get regular updates, and someone has to apply them. The more plugins a site has, the more updates there are and the more chance two of them clash. A well-looked-after WordPress site handles that fine, while one that’s left alone for a year or two tends to slow down and become easier to hack.
-
-    So it’s worth asking whether your business actually needs the things WordPress does well.
 - h2: What a small business website actually needs
   body: |
-    If you run a plumbing business, a dental practice, a guesthouse or a law firm, you want people who search for what you do to find you, trust you and get in touch. These are the things that make that happen:
+    For a plumbing business, a dental practice, a guesthouse or a law firm, the list is short:
 
     - **Speed on a phone.** Many of your visitors will be on a phone, often on prepaid data. If a page takes ages to load, they may leave before they see your number.
     - **A page per service.** Someone searching “geyser replacement” should land on a page about geyser replacement, where the answer to their question is right in front of them.
@@ -59,7 +57,7 @@ sections:
 
     All of that comes down to how the site is planned and written, whatever software it runs on, so that’s where we spend the time.
 
-    The page per service matters more than most people expect. Google matches each search to one page. On a site with one Services page, a search for “geyser replacement bellville” and a search for “blocked drain bellville” land on the same list. With a page each, the person lands on the answer. Use the switch on the example to compare.
+    Google sends each search to one page of your site. On a site with one Services page, a search for “geyser replacement bellville” and a search for “blocked drain bellville” land on the same list. With a page each, the person lands on the answer. Try the switch on the example.
   figure:
     type: pages
     searches:
@@ -97,7 +95,7 @@ sections:
     You judge the site itself. You see it on a link before it goes live, on your own phone, and if something reads wrong or looks off, we change it. You can see this in the two Cape Town sites shown above. Browns puts its quote button and WhatsApp a tap away, and Cape Town Dentist has its phone number and booking form on the first screen.
 - h2: What R999 and R1,799 get you
   body: |
-    The price depends on how many pages you need, and that depends on how many things you sell and in how many places. The chart beside this shows the usual fit.
+    The price depends on how many pages you need, and that depends on how many things you sell and in how many places. The grid with this section shows the usual fit.
 
     | Size | Price | Pages |
     |---|---|---|
@@ -117,14 +115,14 @@ sections:
     - A plumber with six services across Gqeberha
 - h2: Already have a WordPress site?
   body: |
-    You don’t have to replace it. If it loads quickly and brings in enquiries, keep it, because a site that does its job is worth more than a new one that just looks nicer.
+    You don’t have to replace it. If it loads quickly and brings in enquiries, keep it.
 
     If it’s slow, hard to find on Google or missing pages for the services you actually sell, send us the link. We’ll open it on a phone, the way your customers do, and tell you honestly whether a new site is likely to help. If it is, you get a fixed price before anything starts, and if it isn’t, we’ll tell you that too.
 - h2: Working with us from anywhere in South Africa
   body: |
     We’re based in Cape Town and build websites for businesses across the country, from Johannesburg and Pretoria to Durban, Gqeberha and Bloemfontein. We talk on WhatsApp, on a call or by email, and your site is live in 1–3 days.
 
-    You don’t need to write anything or know anything about platforms. Just tell us what you do, where you work and how people should reach you. We write the words, build the pages and send you a link to check. We lead the work and bring in specialists when a job needs them.
+    Tell us what you do, where you work and how people should reach you, and leave the platform and the writing to us. We build the pages and send you a link to check. We lead the work and bring in specialists when a job needs them.
 faqH2: Questions about WordPress and small business websites
 faqs:
 - q: How much does a website cost in South Africa?
@@ -138,7 +136,7 @@ faqs:
 - q: Can we update it ourselves?
   a: It depends on what you want to change and how often, so tell us that before we start. We’ll explain exactly how changes work for your site before any work begins, so there are no surprises later.
 - q: Do we meet in person?
-  a: No. We’re in Cape Town and work with businesses all over the country on WhatsApp, on a call or by email. It doesn’t slow anything down, and you see the site on a link before it goes live.
+  a: No. We work from Cape Town with businesses all over the country, on WhatsApp, calls and email. You check the whole site on a link before it goes live.
 related:
 - website-design-cape-town
 - web-design-pretoria

@@ -7,7 +7,7 @@ summary: What a small business website costs in South Africa by route, the once-
 published: '2026-12-13'
 updated: '2026-12-13'
 answer: |
-  If you’ve asked a few web designers what a website costs, you’ve probably had very different answers, and some without a price at all. Here’s a plain breakdown. How much a website costs in South Africa depends on the route: a DIY builder charges a monthly fee for as long as the site is up, while a freelancer or agency charges a once-off build fee. On top of that you pay running costs, like a .co.za domain at R110 a year at [one registrar](https://xneelo.co.za/domains/) and hosting from R84 a month at [another](https://www.afrihost.com/hosting). With Renovo Studio, a 3–5 page site is R999 and up to 10 pages is R1,799, built in 1–3 days.
+  How much a website costs in South Africa depends on the route: a DIY builder charges a monthly fee for as long as the site is up, while a freelancer or agency charges a once-off build fee. On top of that you pay running costs, like a .co.za domain at R110 a year at [one registrar](https://xneelo.co.za/domains/) and hosting from R84 a month at [another](https://www.afrihost.com/hosting). With Renovo Studio, a 3–5 page site is R999 and up to 10 pages is R1,799, built in 1–3 days.
 
   | Route | What you pay upfront | What you keep paying | Your time |
   |---|---|---|---|
@@ -31,7 +31,7 @@ faqs:
   a: With Renovo Studio, 1–3 days once we know what you do, where you work and how people should reach you. Bigger sites get a timeline with the quote. Elsewhere it depends mostly on how long the words take to write and approve.
 cta:
   h2: Get a fixed price for your website
-  text: Tell us what your business does and where you work. We’ll come back with the size that fits and the price, before anything starts.
+  text: Tell us what your business does and where you work, and we’ll send back the size of site that fits and a fixed price before anything starts.
 ---
 
 ## The three ways to get a website in South Africa
@@ -80,7 +80,7 @@ A good habit is to ask for the first year’s total: the build fee plus twelve m
 
 ## What makes a website quote go up
 
-These five things affect the price more than anything else.
+These are the usual reasons a quote goes up.
 
 1. **Pages.** A 3 page site and a 20 page site are different jobs. More pages means more writing, more design and more checking.
 2. **A shop or bookings.** Selling online or taking bookings adds products, payments, calendars and testing. It’s a bigger build.
@@ -88,7 +88,7 @@ These five things affect the price more than anything else.
 4. **Photos.** Photos of your own work show customers what they’ll actually get. A photographer costs extra, and stock photos are cheaper but look less personal.
 5. **Custom features.** Quote calculators, client logins and anything that connects to other software all add time.
 
-Copywriting deserves a closer look. Lots of owners plan to write the words themselves, then get busy with the business, and a few weeks later the About page is still empty. Writing about yourself is hard for most people, and it’s one of the most common reasons a website launch drags on.
+Lots of owners plan to write the words themselves, then get busy with the business, and a few weeks later the About page is still empty. Writing about yourself is hard, and an unwritten About page is a common reason a launch drags on.
 
 ## Why two quotes for the same website look nothing alike
 
@@ -96,7 +96,7 @@ Usually the two quotes cover different work. One might include the copywriting a
 
 Ask each designer to list what’s included, line by line: pages, words, photos, forms, hosting, domain and changes after launch. Once the lists match, the quotes are easy to compare, and if they don’t match, you’ll usually see why one quote is double the other.
 
-If a quote arrives without a price on it, ask for one. A five page website is a common job, and you should be able to get a clear number for it.
+Some designers answer “how much?” with a discovery call, a mood board and a promise to circle back. If a quote arrives without a price on it, ask for one. A five page website is a common job, and you should be able to get a clear number for it.
 
 ## What a website costs with Renovo Studio
 

@@ -21,15 +21,15 @@ answer: 'SEO services for a Johannesburg business are monthly work: area and ser
 glanceCaption: SEO services in Johannesburg at a glance
 glance:
 - label: Each month
-  value: Area and service pages, technical fixes, Google Business Profile updates
+  value: Suburb and service pages, technical fixes, Business Profile upkeep
 - label: Areas
   value: Sandton, Randburg, Fourways, Rosebank, Midrand, Roodepoort, Bedfordview, Soweto and the rest of Joburg
 - label: Price
   value: From R600 a month, exact price agreed before anything starts
 - label: Report
-  value: Monthly, with Google Search Console numbers
+  value: Monthly, with clicks and searches from Search Console
 - label: Where we are
-  value: Cape Town, same time zone. WhatsApp, a call or email.
+  value: Cape Town. WhatsApp, a call or email, and meetings online.
 problem:
   h2: Why one Johannesburg page doesn’t bring the calls
   body: |
@@ -58,9 +58,9 @@ monthly:
 
     The monthly price is agreed before anything starts. It depends on how many areas and services you want covered and how much the site needs fixing first. A business covering Randburg and Northcliff needs less than one covering the whole of the north and the West Rand.
 
-    We can’t promise rankings, because Google decides those. What we can show you is the work, and every report lists what was done.
+    Rankings are up to Google, so we don’t promise them. Every report lists the work that was done.
 
-    There’s no minimum term. We do recommend giving it at least 3 months, because that’s usually how long it takes before you start to see improvements in Search Console.
+    There’s no minimum term. We recommend at least 3 months, because that’s usually how long a Joburg site takes to show improvements in Search Console.
   figure:
     type: months
 sections:
@@ -79,18 +79,16 @@ sections:
     | Bedfordview | Edenvale | vet bedfordview |
     | Soweto | Orlando, Diepkloof, Pimville, Protea Glen | driving school soweto |
 
-    There are a few things worth knowing. Bedfordview and Edenvale fall under Ekurhuleni rather than the City of Johannesburg, but plenty of Joburg businesses work there, so they belong on your pages if you cover them. Midrand sits between Joburg and Pretoria, so a Midrand business often needs to say which way it travels. Soweto is big enough that people search by the area within it, like Protea Glen or Diepkloof.
-
-    Before we build anything for you, we check what your own customers type in the areas you serve.
-- h2: Which searches we start with
+    Bedfordview and Edenvale fall under Ekurhuleni rather than the City of Johannesburg, but plenty of Joburg businesses work there, so they belong on your pages if you cover them. Midrand sits between Joburg and Pretoria, so a Midrand business often needs to say which way it travels. Soweto is big enough that people search by the area within it, like Protea Glen or Diepkloof.
+- h2: Starting with suburb searches in Joburg
   body: |
-    The biggest search in most trades is the city name, like “dentist johannesburg”. It’s also the hardest to win. Every practice in the city wants it, and so do the booking sites and directories.
+    “Dentist johannesburg” gets the most searches, and every practice in the city wants it, along with the booking sites and directories. That makes it the hardest to win.
 
-    So that’s not where we start. A dental practice in Fourways does better going after the searches its own patients make: “dentist fourways”, “emergency dentist lonehill” or “teeth whitening dainfern”. Fewer people type each one, but the people who do live or work nearby, and many want an appointment this week.
+    A dental practice in Fourways does better going after the searches its own patients make: “dentist fourways”, “emergency dentist lonehill” or “teeth whitening dainfern”. Fewer people type each one, but the people who do live or work nearby, and many want an appointment this week.
 
-    A few pages like that, each doing well, usually bring in more patients than one page stuck on page three for the city search. Once they’re working, we look at the bigger searches, if they’re worth it for you.
+    Three or four of those pages doing well will usually bring in more patients than a Johannesburg page stuck on page three. The bigger searches can come later, if they’re worth chasing at all.
 
-    The chart shows how we sort them. Before any work starts, we check what your own customers type in the suburbs you serve, and the first month’s plan comes from that.
+    The chart sorts the searches by how often they’re typed and how hard they are to win. For your business we do the same with what your customers type in the suburbs you serve, and plan the first month from that.
   figure:
     type: matrix
     searches:
@@ -118,7 +116,7 @@ sections:
 
     Area pages pay off when you go to the customer across several parts of Joburg. A plumber covering Randburg, Fourways and Roodepoort is three searches, and Google wants a reason to show that business in each one.
 
-    A good question to ask is whether you can say something about the area that isn’t true of the others. Here’s what the difference looks like, using an example rather than a real client:
+    The test is whether you can say something about the area that isn’t true of the others. The table compares the two, using an example rather than a real client:
 
     | A copy-paste area page | An area page worth building |
     |---|---|
@@ -138,27 +136,27 @@ sections:
     far: Bedfordview
 - h2: SEO services in Johannesburg, run from Cape Town
   body: |
-    We’re based in Cape Town and work with Joburg businesses remotely. We’re in the same time zone, so nothing waits overnight. We lead the work and bring in specialist writers or developers when a job needs them.
+    We’re based in Cape Town and work with Joburg businesses remotely. The work happens on your website and in your Google accounts, so working from Cape Town changes nothing about it. When a month needs a specialist writer or developer, we bring one in.
 
-    To start, we need access to your website, Google Search Console and your Google Business Profile. We send a plan for the first month and the monthly price, and nothing starts until you’ve agreed to both.
+    Getting going takes logins to your website, Google Search Console and your Business Profile. You then get a first-month plan and the monthly price, and we only begin once you’ve said yes to both.
 
     Meetings are online, so you don’t lose an hour in traffic on William Nicol to get to one.
 faqH2: Questions from Johannesburg businesses
 faqs:
 - q: How long do SEO services take in Johannesburg?
-  a: Usually several months. A new area page can be picked up within days, but climbing for a search other Joburg businesses want takes steady work over several months. A search lots of businesses want takes longer than a quiet one. The monthly report shows what moved and what didn’t.
+  a: Usually several months. Google can index a new suburb page within days, but far more practices chase “dentist sandton” than “dentist lonehill”, and the busier the search, the longer the climb. The monthly report shows which pages moved.
 - q: How much do SEO services in Johannesburg cost?
-  a: SEO starts from R600 a month. The exact price depends on how many areas and services you want covered and how much the site needs fixing first. You get the monthly price before any work starts. A business covering one suburb needs less than one covering half of Gauteng.
+  a: From R600 a month. A business covering one suburb needs less work than one covering half of Gauteng. The price follows the number of areas and services, and the state of the site. You get the exact figure before any work starts.
 - q: Do you guarantee rankings?
-  a: 'No. Google decides who ranks, so nobody can honestly promise you a position. What we can promise is the work: the pages, the fixes and the report, every month.'
+  a: 'No. Google decides who ranks. Anyone who guarantees you first place for “plumber johannesburg” is guessing, or planning to rank you for a search nobody makes. We commit to the pages, the fixes and a report every month.'
 - q: Is there a minimum term?
-  a: No. You can stop at the end of any month. We recommend at least 3 months, because that’s usually how long before Joburg businesses start to see improvements. Google needs time to find the new pages, show them and work out where they belong, and the first month mostly goes on fixes.
+  a: No, you can stop after any month. We recommend at least 3 months, because that’s usually how long it takes before improvements show. The first month is mostly fixes, and Google takes a while to find new suburb pages and work out where they belong.
 - q: SEO or Google Ads for a Johannesburg business?
-  a: Ads show you at the top from day one and vanish when the budget runs out. SEO takes months, and the pages keep working after they’re built. If you need calls this week, ads are the faster route. Many businesses run both while SEO catches up.
+  a: Ads show you at the top from day one and vanish when the budget runs out. SEO takes months to build up, but a suburb page that ranks keeps bringing in calls without a cost per click. If you need calls this week, use ads and let the SEO catch up behind them.
 - q: Can you work on our existing website, or take over from another SEO provider?
-  a: Usually, yes. We start by looking at what’s already been done, keep what works and tell you plainly what doesn’t. If the site itself is the problem, we’ll say so. A [new website](/websites) from R999 can cost less than months of fixes.
+  a: Usually, yes. We start by looking at what’s already been done, keep what works and tell you plainly what doesn’t. If the site itself is the problem, we’ll say so. A [new website](/websites) from R999 sometimes works out cheaper than a year of fixes.
 - q: Do we need an office in Sandton to rank there?
-  a: For the map box, Google uses your real address or the areas you travel to, and it doesn’t allow virtual offices on a Business Profile. For the normal results, a good Sandton page can rank without an address there, as long as you really work in Sandton. So you don’t need an office there, as long as your pages are honest about where you work.
+  a: For the map box, Google uses your real address or the areas you travel to, and it doesn’t allow virtual offices on a Business Profile. For the normal results, a good Sandton page can rank without an address there, as long as you really work in Sandton. So you don’t need the office. You do need real jobs in Sandton to back the page up.
 - q: Should our Google Business Profile say Johannesburg or our suburb?
   a: Use your real business name and your real address or service area. The suburbs you cover belong in the profile’s service areas and on your website pages, not in the business name. Google’s guidelines don’t allow keywords in the name, and a profile that breaks them can be suspended.
 related:
@@ -169,4 +167,4 @@ related:
 - seo-south-africa
 cta:
   h2: Tell us about your Joburg business
-  text: Send your website and the suburbs you cover. We’ll tell you what we’d fix first and the monthly price, before anything starts.
+  text: Send your website and the suburbs you work in. You’ll hear what we’d fix first and what it costs a month, before you commit to anything.

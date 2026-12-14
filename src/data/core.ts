@@ -10,7 +10,7 @@ const zaWeb = FOOTER_WEB.map(([s, n]) => `[${n}](/${s})`).join(', ');
 const zaSeo = FOOTER_SEO.filter(([s]) => s !== 'seo-south-africa').map(([s, n]) => `[${n}](/${s})`).join(', ');
 
 export const homeFaqs: Faq[] = [
-  { q: 'How much does a website cost?', a: 'It depends on how many pages you need. We’ll give you a fixed price before any work starts, so you know exactly what you’re paying. If you’re in South Africa, you’ll find rand pricing on the city pages: ' + zaWeb + '.' },
+  { q: 'How much does a website cost?', a: 'It depends on how many pages you need, and you get a fixed price before any work starts. If you’re in South Africa, rand prices are on the city pages: ' + zaWeb + '.' },
   { q: 'How long does it take?', a: 'Most sites are ready in 1–3 days once we know what you do, where you work and how customers should get hold of you. Photos and a logo help, but you can send those later.' },
   { q: 'Will our site show up on Google?', a: 'We build every site so Google can understand it, with a page for each service and the areas you work in. We can’t promise a ranking, and nobody honest can. If you want to show up for more searches over time, that’s what [SEO](/seo) is for.' },
   { q: 'Is hosting included?', a: 'Yes. Hosting is free for as long as your site is with us. We set it up as part of the build, so your site goes live the day it’s finished.' },
@@ -19,17 +19,17 @@ export const homeFaqs: Faq[] = [
 
 export const webFaqs: Faq[] = [
   { q: 'How much does a website cost?', a: 'It depends on how many pages you need. Tell us what you offer and where, and we’ll come back with a fixed price before any work starts. If you’re in South Africa, rand pricing is on the city pages: ' + zaWeb + '.' },
-  { q: 'How can it be done in 1–3 days?', a: 'A small business site doesn’t need months. Once you’ve told us what you do and where, we can get on with it. Bigger projects usually drag because of back-and-forth, not the build itself.' },
+  { q: 'How can it be done in 1–3 days?', a: 'Websites usually take weeks because the owner has to write the text and find photos first. We write the words, and photos can come later, so once we know what you do and where, we can start building.' },
   { q: 'What do we need to send you?', a: 'Just the basics: what you do, where you work, how customers should contact you, and any photos or a logo you have. We’ll write the text. No photos yet? That’s fine, we can work around it.' },
-  { q: 'Will our site show up on Google?', a: 'We build every site so Google can understand it, with a page for each service and the areas you cover. We can’t promise a ranking, but your site will be set up properly from day one. If you want to show up for more searches later, have a look at [SEO](/seo).' },
+  { q: 'Will our site show up on Google?', a: 'We build every site so Google can understand it, with a page for each service and the areas you cover. We can’t promise a ranking. If you want to show up for more searches later, have a look at [SEO](/seo).' },
   { q: 'Is hosting included?', a: 'Yes. Hosting is free for as long as your site is with us. We set it up as part of the build, so your site goes live the day it’s finished.' },
   { q: 'Do we need to meet?', a: 'No. We can do everything over WhatsApp, email or a video call, and you’ll see the site before it goes live.' },
 ];
 
 export const seoFaqs: Faq[] = [
-  { q: 'How long does SEO take?', a: 'Usually a few months. Google can find a new page within days, but moving up for searches other businesses want takes steady work. Your monthly report shows what’s been done in the meantime.' },
+  { q: 'How long does SEO take?', a: 'Usually a few months. Google can find a new page within days, but moving up for searches other businesses want takes steady work. Your monthly report shows what’s been done in the meantime. There’s no minimum term. We recommend at least 3 months before you judge the results.' },
   { q: 'How much does SEO cost?', a: 'It depends on how many services and areas you want to cover. You’ll get a monthly price before we start. South African businesses can see rand pricing on the city pages: ' + zaSeo + '.' },
-  { q: 'Can you guarantee we’ll rank first?', a: 'No. Google decides rankings, so anyone promising a specific position is guessing. What we can promise is the work itself: new pages, fixes and a report every month.' },
+  { q: 'Can you guarantee we’ll rank first?', a: 'No. Google decides rankings, so anyone promising a specific position is guessing. We promise the work: new pages, fixes and a report every month.' },
   { q: 'Should we do SEO or Google Ads?', a: 'Ads put you at the top straight away, but they stop as soon as you stop paying. SEO takes longer, and the pages keep working for you afterwards. Some businesses run ads while their SEO builds up.' },
   { q: 'Can you work on our existing website?', a: 'Usually, yes. We’ll take a look first and tell you what we’d fix. If the site itself is holding you back, we’ll tell you that too, since sometimes a rebuild costs less than patching an old site.' },
 ];
@@ -42,7 +42,7 @@ export const CORE: Record<string, PageMeta> = {
     h1: 'A new website by the end of the week', ogTitle: 'A new website by the end of the week', faqs: homeFaqs,
     keyword: 'websites and seo for small businesses', priority: '1.0', service: { name: 'Website design', type: 'Website design' } },
   websites: { ...base, path: '/websites', title: 'Small Business Websites · Live in 1–3 Days | Renovo Studio',
-    description: 'Small business websites that tell people what you do and make it easy to call you. Words written for you, a fixed price upfront, live in 1–3 days.',
+    description: 'Small business websites that say what you do and make it easy to call you. We write the words, fix the price upfront and most sites go live in 1–3 days.',
     h1: 'Small business websites, live in 1–3 days', faqs: webFaqs, nav: '/websites', keyword: 'small business websites', priority: '0.9',
     service: { name: 'Small business website design', type: 'Website design' } },
   seo: { ...base, path: '/seo', title: 'SEO for Small Businesses · Monthly SEO | Renovo Studio',

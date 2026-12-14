@@ -36,9 +36,9 @@ problem:
   body: |
     Right now someone in Claremont needs a dentist this afternoon. They search, open a few sites and look for two answers: are you close by, and how do they book? The site that answers both in the first screen usually gets the call. A slow site that opens with “Welcome to our practice” usually loses them to the next result.
 
-    Plenty of sites in Cape Town look good and still don’t name an area. “Serving the greater Cape Town region” covers everything from Atlantis to Gordon’s Bay, so a customer in Durbanville can’t tell whether you’ll come out to them or whether you’re based in Fish Hoek and will charge for the drive.
+    Plenty of sites in Cape Town look good and still don’t name an area. “Serving the greater Cape Town region” covers everything from Atlantis to Gordon’s Bay. A customer in Durbanville can’t tell whether you’ll come out to them, or whether you’re in Fish Hoek and will charge for the drive.
 
-    When we build a website for a Cape Town business, we start with what you do and where you do it, in the first line. There’s a call or WhatsApp button on every screen, and the work you’ve already done is easy to find, so your next customer can see you’ve done this before they pick up the phone.
+    On the sites we build, the first line says what you do and where you do it. A call or WhatsApp button sits on every screen. Photos of jobs you’ve finished are easy to find, so your next customer sees you’ve done this before they pick up the phone.
   figure:
     type: firstscreen
     name: Your Business
@@ -67,27 +67,25 @@ sections:
   body: |
     Most Cape Town trades and practices don’t cover the whole city, and your customers know that. Someone in Bellville will usually look for a business in the Northern Suburbs, and someone in Constantia will look for one close to home. A call-out from Somerset West to Sea Point at 5pm costs the customer more and costs you an hour in traffic.
 
-    It helps to be clear on the site about where you go. If you cover the Northern Suburbs and the West Coast, say so and list the suburbs. If you only work in the Southern Suburbs, say that too. You’ll get fewer calls you have to turn down, and the people who do call already know you can get to them.
+    Say on the site where you go. If you cover the Northern Suburbs and the West Coast, say so and list the suburbs. If you only work in the Southern Suburbs, say that too. You’ll get fewer calls you have to turn down, and the people who do call already know you can get to them.
 
     If customers come to your practice or shop, put the suburb next to the address and phone number. For someone standing in Claremont, “Dentist in Claremont” is a lot more useful than “Dentist in Cape Town”.
 - h2: Two Cape Town sites we’ve built
   body: |
     Browns Picture Hanging, the first site shown above, is a Cape Town business, and so is Cape Town Dentist. The Search Console panel below the sites is for Silver Solutions Logistics, a South African logistics company, with 16 months of its Google data.
 
-    **Cape Town Dentist** is an emergency dental practice. The page is headed “Emergency Dentist in Cape Town”, and the phone number and a booking form are in the first screen, so someone with toothache can book without scrolling.
+    **Cape Town Dentist** is an emergency dental practice. The page is headed “Emergency Dentist in Cape Town”. The phone number and a booking form are in the first screen, so someone with toothache can book without scrolling.
 
     **Browns Picture Hanging** installs artwork in Cape Town. The quote button and WhatsApp are a tap away, because most people want a price before they decide anything.
-
-    Both sites make it clear what the business does, where it works and how to get in touch, and that’s where we start with every Cape Town website.
 - h2: One Services page, or a page for each search?
   body: |
     Google matches each search to one page on your site. That page has to be about what the person typed, or Google will usually show someone else.
 
-    Take a plumber in the Northern Suburbs. Their customers don’t search “plumbing services”. They type “geyser replacement durbanville” or “blocked drain bellville”, often with the suburb in it. On a 3–5 page site, all of those searches land on one Services page that lists everything. It can show up, but it’s competing with businesses that have a page about exactly that job.
+    Take a plumber in the Northern Suburbs. Their customers type “geyser replacement durbanville” or “blocked drain bellville”, often with the suburb in it. On a 3–5 page site, all of those searches land on one Services page that lists everything. It can show up, but it’s competing with businesses that have a page about exactly that job.
 
-    On the 10 page site, the searches that bring you the most work get a page each. The geyser page talks about geysers: the sizes you fit, whether you handle the insurance paperwork, and which suburbs you can reach the same day. Someone with a burst geyser in Brackenfell lands on that page, not on a list.
+    On the 10 page site, the searches that bring you the most work get a page each. The geyser page talks about geysers: the sizes you fit, whether you handle the insurance paperwork, and which suburbs you can reach the same day. Someone with a burst geyser in Brackenfell lands on that page instead of the full list.
 
-    Use the switch on the example to see the difference. The searches are examples. Before we build, we ask which jobs pay your bills and which areas you want more of, and the pages follow that.
+    The switch on the example flips between the two. Those searches are illustrations. Before we build, we ask which jobs pay your bills and which areas you want more of, and plan the pages around that.
   figure:
     type: pages
     searches:
@@ -144,4 +142,4 @@ related:
 - web-design-sandton
 cta:
   h2: Tell us about your Cape Town business
-  text: What you do and which suburbs you cover. We’ll come back with the size that fits and the price, before anything starts.
+  text: Tell us your trade and which side of the mountain you work. You’ll hear back with the site size that suits you and a fixed price before any work begins.
