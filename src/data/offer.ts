@@ -34,7 +34,7 @@ export const PERSON_SAME_AS = [
 
 export interface Package { name: string; price: string; amount: number | null; what: string; time: string; featured?: boolean }
 export const PACKAGES: Package[] = [
-  { name: '3–5 pages', price: 'R999', amount: 999, what: 'Home, about, services and contact. Most small businesses start here.', time: 'Built in 1–3 days · free hosting' },
+  { name: '3–5 pages', price: 'R999', amount: 999, what: 'Home, about, services and contact. Enough for a business with one or two services.', time: 'Built in 1–3 days · free hosting' },
   { name: 'Up to 10 pages', price: 'R1,799', amount: 1799, what: 'Room for a page per service, so each one can show up for its own search.', time: 'Built in 1–3 days · free hosting', featured: true },
   { name: 'Bigger than 10 pages', price: 'Custom quote', amount: null, what: 'Tell us what you need. You get a fixed price before anything starts.', time: 'Timeline agreed with the quote' },
 ];
@@ -42,12 +42,12 @@ export const TERMS = 'Fixed price, agreed before any work starts. Hosting is fre
 
 export type Step = [title: string, text: string];
 export const STEPS: Step[] = [
-  ['We talk, and you get a price', 'A WhatsApp, a call or an email about what you do, where you work and what you want people to do on the site. You get a fixed price and a date before anything starts.'],
+  ['We talk, and you get a price', 'Tell us by WhatsApp, email or a call what you do, where you work and what you want people to do on the site. You get a fixed price and a date before anything starts.'],
   ['We design it and write every word', 'Send photos and your logo if you have them. We build the pages and write the words, with a way to call or message you on every page.'],
   ['You check it, and it goes live', 'You look it over on your phone and tell us what to change. Once you’re happy, it goes live on free hosting.'],
 ];
 export const STEP_TILES: [string, string][] = [['Day', '1'], ['Day', '2'], ['Day', '3']];
-export const STEP_AFTER = 'After that, if you want more people finding you on Google, that’s what [SEO](/seo) is for.';
+export const STEP_AFTER = 'Once the site is live, our [SEO](/seo) work adds pages and fixes each month so it shows up for more searches.';
 
 export const SEO_STEPS: Step[] = [
   ['We look at where you stand', 'Which searches you show up for now, what’s holding the site back and which pages are missing. Then a plan and a monthly price, agreed before anything starts.'],
