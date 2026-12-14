@@ -27,17 +27,17 @@ glance:
 - label: Areas
   value: Sandton, Rivonia, Bryanston, Morningside, Sunninghill, Fourways, plus Rosebank, Randburg and Midrand
 - label: Meetings
-  value: WhatsApp, a call or email. We’re in Cape Town, same time zone.
+  value: WhatsApp, a call or email, between your meetings. Same time zone.
 problem:
-  h2: Why Sandton buyers pick the other firm
+  h2: How a Sandton buyer chooses a firm
   body: |
-    Your next client may well be comparing you with two or three other firms right now. A buyer in Sandton will often open a few websites, read them between meetings, and email the one that makes the most sense. Sometimes they forward the links to a partner first.
+    Your next client is probably comparing you with two or three other firms. A buyer in Sandton will often open a few websites, read them between meetings, and email the one that makes the most sense. Sometimes they forward the links to a partner first.
 
-    The firm that gets the email is usually the one whose site quickly answers what the buyer wants to know: what exactly you do, who you’ve done it for and who they’ll be speaking to.
+    The email usually goes to the firm whose site answers three things fast: what exactly you do, who you’ve done it for and who the buyer will be speaking to.
 
-    Many professional services sites leave those answers further down the page. The first screen shows a photo of an office building and a general line about “partnering for success”, and the buyer has to dig for the detail they came for.
+    Many professional services sites leave those answers further down the page. The first screen shows a photo of an office building and a line about “partnering for success”. The buyer has to dig for the detail they came for.
 
-    When we build a Sandton website, those answers go at the top, and your name, your people and a way to get in touch are on every page.
+    On a Sandton site we build, those answers sit at the top. Your firm’s name, your people and a way to get in touch appear on every page.
   figure:
     type: firstscreen
     name: Your Firm
@@ -51,7 +51,7 @@ sections:
 
     Sandton also covers a lot of ground. Bryanston, Rivonia, Morningside, Sunninghill and Fourways all sit inside it, and people often search for those names on their own. Rosebank and Illovo are right next door and get searched separately too.
 
-    These are the groups most Sandton businesses work in:
+    Most firms here work across one or two of these groups:
 
     | Area | Suburbs | An example search |
     |---|---|---|
@@ -61,16 +61,16 @@ sections:
     | East | Morningside, Wendywood | physiotherapist morningside |
     | Next door | Rosebank, Illovo, Parktown North | architect rosebank |
 
-    You don’t need a page for every suburb. Name the areas you actually serve on your home and services pages. If one area brings in most of your clients, the 10 page site has room to give it a page of its own.
-- h2: One Services page, or a page for each search?
+    Name the areas you serve on your home and services pages. A page per suburb only makes sense for the one that sends you most of your clients, and the 10 page site has room for it.
+- h2: A page for each service your firm sells
   body: |
-    Google matches each search to one page on your site, and it picks the page that’s most clearly about what the person typed.
+    For each search, Google picks the one page on your site that’s most clearly about what was typed.
 
-    Take a small accounting firm in Bryanston. Its clients don’t search “financial services”. A business owner who’s just had a SARS letter types “tax practitioner sandton”. Someone starting a company types “company registration sandton”. An office manager in Sunninghill looks for a bookkeeper close by. On a 3–5 page site, all of those land on one Services page that lists everything, next to firms that have a page about exactly that service.
+    Take a small accounting firm in Bryanston. A business owner who’s just had a SARS letter types “tax practitioner sandton”. Someone starting a company types “company registration sandton”. An office manager in Sunninghill looks for a bookkeeper close by. On a 3–5 page site, all of those land on the same Services page, up against firms with a page for exactly that service.
 
     On the 10 page site, each service the firm sells gets a page, and so does the area that sends it the most clients. The payroll page explains what the firm handles each month, the kind of business it suits and who the client will speak to. That’s the page a buyer forwards to their partner.
 
-    Use the switch on the example to see the difference. The searches are examples. Before we build, we ask which services bring in the work you want more of, and the pages follow that.
+    The switch on the example shows both layouts, using sample searches. For your site, we start by asking which services bring in the work you want more of.
   figure:
     type: pages
     searches:
@@ -109,16 +109,16 @@ sections:
 
     Randburg has lots of owner-run service businesses. Their customers want to see the areas covered, real photos of the work and a quick way to call. Midrand sits between Sandton and Centurion, so a Midrand business often serves Pretoria clients too. If you do, name both. For Pretoria-side businesses, we’ve written a page on [web design in Pretoria](/web-design-pretoria).
 
-    A site that only says “Gauteng” leaves the buyer to work out whether you cover their area, and many will simply move on to a firm that says so.
+    “Serving Gauteng” makes a buyer in Fourways guess whether you’ll come to them. Plenty won’t bother guessing and will pick a firm that names their suburb.
 - h2: R999 or R1,799 for a Sandton firm?
   body: |
     It depends on how many different things you sell, and to whom.
 
     A consultant or a small practice with one main service usually fits the 3–5 page site. Home, about, services and contact cover it. The about page carries your name, your background and the kind of clients you work with.
 
-    A firm with several services or several partners usually needs the 10 page site. Each practice area gets its own page, so a buyer looking for one service lands on the page about it. You can also give each partner a short page with a photo and what they handle. Buyers like knowing who they’ll be speaking to before they email.
+    A firm with several services or several partners usually needs the 10 page site. Each practice area gets its own page, so a buyer looking for one service lands on the page about it. You can also give each partner a short page with a photo and what they handle.
 
-    If you need more than 10 pages, we’ll quote a fixed price first.
+    A firm that needs more than 10 pages gets a fixed quote before we start.
   figure:
     type: fit
     examples:
@@ -128,9 +128,9 @@ sections:
     - A law firm with several practice areas across the north of Johannesburg
 - h2: Working with us from Sandton
   body: |
-    We’re based in Cape Town and work with businesses across South Africa. We talk on WhatsApp, a call or email, whichever suits you. We’re in the same time zone, so it’s easy to fit around your day.
+    We work from Cape Town and fit around your diary: a WhatsApp between meetings, a call when you have ten minutes, or email.
 
-    You don’t need to write anything. Tell us what you do, who you do it for and which areas you cover. Send a logo, photos of your team and any case studies you already have. We write the words, build the pages and send you a link to check.
+    We write the copy ourselves. Tell us what you do, who you do it for and which areas you cover. Send a logo, team photos and any case studies you have. You’ll get a preview link to check.
 
     If partners or directors need to sign off, send them the same link. They can click through the preview when it suits them and send their comments, which is usually quicker than finding a time for everyone to meet. Once it’s approved, it goes live.
 faqH2: Questions from Sandton businesses
@@ -140,13 +140,13 @@ faqs:
 - q: How long does it take?
   a: '1–3 days once we have what we need: what you do, who for and how people should reach you. On a firm’s website, sign-off is usually the slowest step. A shared preview link helps the partners agree faster.'
 - q: What do we need to send you?
-  a: What you do, the kind of clients you work for, the areas you cover and your contact details. Add your logo, team photos and any case studies you have. You don’t need to write the words. If you don’t have team photos yet, we’ll work around it.
+  a: What you do, the kind of clients you work for, the areas you cover and your contact details. Add your logo, team photos and any case studies you have. You don’t need to write the words. If the team photos aren’t ready, we can launch without them.
 - q: Will our website show up on Google in Sandton?
-  a: Nobody can promise a ranking, and we’d be wary of anyone who does. We build the site the way Google reads it, with your services and suburbs written out, so it has a fair chance for the searches that matter. If you want to push further after launch, that’s what [SEO in Johannesburg](/seo-johannesburg) is for.
+  a: Anyone promising a first-page ranking is selling something they don’t control. We write your services, sectors and areas into the site in a form Google reads well. That gives it a fair chance for the searches that bring you clients. After launch, [SEO in Johannesburg](/seo-johannesburg) is how you push further.
 - q: Do we meet in person?
-  a: No. We’re in Cape Town, so we talk on WhatsApp, a call or email. It doesn’t slow anything down, and you see the whole site before it goes live.
+  a: There’s no need. Everything happens on WhatsApp, calls and email, and your partners can review the whole site on the preview link before it goes live.
 - q: Do you build websites for firms in Rosebank, Bryanston and Fourways too?
-  a: Yes. We write every area you serve into the pages, so someone searching for Bryanston or Rosebank sees that you work there. If most of your clients come from one area, the 10 page site can give it its own page.
+  a: Yes, anywhere in the north of Johannesburg. The suburbs you serve are named on your pages, so a buyer in Rosebank or Fourways can see straight away that you work there.
 related:
 - seo-johannesburg
 - web-design-pretoria
@@ -155,4 +155,4 @@ related:
 - wordpress-website-design-south-africa
 cta:
   h2: Tell us about your Sandton business
-  text: What you do, who you do it for and which areas you cover. We’ll come back with the size that fits and the price, before anything starts.
+  text: Tell us what the firm does and who it works for. We’ll reply with the site size that fits and a fixed price, before any work starts.
