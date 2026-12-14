@@ -13,15 +13,15 @@ areas:
 - Westville
 - Pinetown
 - Amanzimtoti
-lede: When someone in Umhlanga, Westville or Amanzimtoti searches for what you do, you want your business in the results. We do monthly SEO for Durban businesses, with pages for the services you sell and the areas you drive to, technical fixes, your Google Business Profile and a report each month. We agree the price before anything starts.
+lede: When someone in Umhlanga, Westville or Amanzimtoti searches for what you do, you want your business in the results. We do monthly SEO for Durban businesses, with pages for the services you sell and the areas you drive to, technical fixes, your Google Business Profile and a report each month. You’ll know the price before anything starts.
 search:
   query: plumber ballito
   title: Plumber in Ballito and Salt Rock · Call now
-answer: 'SEO in Durban is monthly work: we build pages for your services and for the areas you cover, fix what stops Google reading the site, and keep your Google Business Profile up to date. You get a report every month with your Google Search Console numbers. We agree the monthly price before any work starts, though nobody can honestly promise rankings.'
+answer: 'SEO in Durban is monthly work. We build pages for your services and the areas you cover, fix what stops Google reading the site, and keep your Google Business Profile up to date. You get a report every month with your Google Search Console numbers. The monthly price is agreed before work starts. Rankings aren’t promised, because Google decides them.'
 glanceCaption: SEO in Durban at a glance
 glance:
 - label: Each month
-  value: New service and area pages, technical fixes, Google Business Profile updates
+  value: New pages for your services and coast areas, fixes, Business Profile updates
 - label: Report
   value: 'Monthly: what was done, plus clicks and impressions from Search Console'
 - label: Price
@@ -29,7 +29,7 @@ glance:
 - label: Areas
   value: North Coast, central Durban and the Berea, Westville to Hillcrest, the Bluff to the South Coast
 - label: Meetings
-  value: WhatsApp, a call or email. We’re in Cape Town, same time zone.
+  value: WhatsApp, a call or email. We’re in Cape Town, so meetings are online.
 problem:
   h2: Why Durban businesses show up in one area and vanish in the next
   body: |
@@ -44,11 +44,11 @@ problem:
     type: serp
     query: plumber ballito
     page: Plumber in Ballito
-proofIntro: Silver Solutions Logistics, a South African logistics company, had a website redesign with SEO built in. Here’s what its Google Search Console shows over 16 months.
+proofIntro: Silver Solutions Logistics, a South African logistics company, had its website redesigned with SEO built in. Its Google Search Console shows these numbers over 16 months.
 monthly:
   h2: What we do each month for a Durban business
   body: |
-    The monthly price depends on how many services and areas you want covered and how much the site needs fixing. We look at your site first and tell you the price before anything starts.
+    SEO in Durban starts from R600 a month. The exact figure depends on how many services and areas you want covered and what the site needs fixed first, and you’ll have it before anything starts.
 
     ### Pages for your services and areas
 
@@ -66,7 +66,7 @@ monthly:
 
     What we did, which pages went live, and what Search Console shows: clicks, impressions and the searches people used to find you. It’s split by page, so you can see whether the new Ballito page is being shown.
 
-    There’s no minimum term. We do recommend giving it at least 3 months, because that’s usually how long it takes before you start to see improvements in Search Console.
+    You’re not tied to a minimum term. We recommend staying at least 3 months, which is usually how long before the new pages start to show improvements in Search Console.
   figure:
     type: months
 sections:
@@ -84,15 +84,15 @@ sections:
     Ballito is worth a note. It sits about 40 km north of Durban in the KwaDukuza municipality, outside the eThekwini metro. People there often search for Ballito by name without adding “Durban”. A North Coast business that only says “Durban” on its site gives the businesses that mention Ballito a head start there.
 
     It works the other way too. Someone in Amanzimtoti looking for a physio is unlikely to want one in Umhlanga, so a South Coast business needs pages that name the South Coast.
-- h2: Which searches we start with
+- h2: Which Durban searches come first
   body: |
-    The biggest search for most trades in Durban is the city name, like “plumber durban”. It’s the hardest one to win, because every plumber in the metro wants it, along with the directories and the big franchises.
+    “Plumber durban” is the search every plumber in the metro would like to own. The directories and franchises want it too, which makes it the hardest one to win.
 
     We start lower down. A plumber on the North Coast does better going after the searches people make where they live: “plumber ballito”, “geyser replacement ballito” or “burst pipe salt rock”. Fewer people type each one, but they’re close by and most want someone today.
 
-    A handful of those pages, each doing well, usually brings in more work than one page on page three for the city search. Once they’re working, we look at the bigger searches, if they make sense for you at all.
+    Someone typing “burst pipe salt rock” is probably standing in a wet kitchen. A page that answers that search is worth more than a “plumber durban” page nobody scrolls down to. We look at the bigger searches once the smaller ones are working.
 
-    The chart shows how we sort them. Before any work starts, we check what your own customers type in the areas you cover, and the first month’s plan comes from that.
+    The chart puts those searches side by side. Before the first month, we check what people actually type in the parts of Durban you cover and plan from that.
   figure:
     type: matrix
     searches:
@@ -116,7 +116,7 @@ sections:
       competition: 1.0
 - h2: When a Durban area gets its own page
   body: |
-    Not every suburb needs a page. Twenty pages with the suburb name swapped is what Google calls a doorway page, and it can make the whole site look thin. We build an area page when two things are true:
+    Not every suburb needs a page. A stack of near-identical pages with only the suburb changed is what Google calls doorway pages, and they can make the whole site look thin. We build an area page when two things are true:
 
     1. You work there often, or want to.
     2. There’s something true and specific to say about your work there.
@@ -132,7 +132,7 @@ sections:
     | Proof | Reviews from customers in those suburbs, once you have them |
     | Contact | Phone and WhatsApp, at the top and the bottom |
 
-    A page like that helps the person reading it decide to call you, and that kind of usefulness is what Google looks for too.
+    A page like that gives someone in Umhlanga a reason to call, and Google’s own guidance asks for pages written for people first.
 
     If an electrician in Westville just says “all areas” on the site, it may be true, but it gives someone in Umhlanga little reason to choose them over a business closer by.
 - h2: The map box and the Durban coast
@@ -150,23 +150,23 @@ sections:
     far: Ballito
 - h2: Working with us from Durban
   body: |
-    We’re based in Cape Town and work with businesses across South Africa. We talk on WhatsApp, a call or email, in the same time zone. We lead the work, and bring in a specialist writer or developer when a month needs more hands.
+    We’re based in Cape Town and work with businesses across South Africa, over WhatsApp, calls and email. A Ballito area page gets written from what you tell us about your jobs there, plus a look at who already shows up for those searches. When a month needs more hands, a specialist writer or developer joins the work.
 
     You don’t need to know anything about SEO. Tell us what you sell, the areas you cover and which jobs you want more of. We’ll tell you what we’d fix first.
 faqH2: Questions from Durban businesses
 faqs:
 - q: How long does SEO take in Durban?
-  a: Plan on several months before the searches other businesses want start to move. A new area page can be picked up by Google within days, but climbing up the results takes steady monthly work. Your Google Business Profile can move sooner if it’s been neglected. The monthly report shows what’s changing, page by page.
+  a: Plan on several months before the busier searches start to move. Quiet ones, like a service plus a small suburb, can move sooner, and so can a neglected Google Business Profile once it’s filled in. The monthly report shows what’s changing, page by page.
 - q: How much does SEO cost in Durban?
-  a: SEO starts from R600 a month. The exact price depends on how many services and areas you want to cover and how much the site needs fixing. A plumber covering Westville and Pinetown needs less than a firm covering the whole coast. We look at your site and tell you the monthly price before anything starts.
+  a: R600 a month is the starting point. A plumber covering Westville and Pinetown needs fewer pages than a firm working the whole coast from Ballito to Scottburgh. A site with a lot to fix also needs more time up front. We look at yours and give you the monthly price before anything starts.
 - q: Do you guarantee rankings?
-  a: 'No. Google decides who ranks, and nobody outside Google controls it, so nobody can honestly promise you a spot. What we can promise is the work: the pages, the fixes, the profile and a report every month.'
+  a: 'No. Google changes how it ranks pages without asking anyone, so a guaranteed spot isn’t something we can honestly sell. You get the work instead, written up every month: new pages, fixes and profile updates.'
 - q: Is there a minimum term?
-  a: No. You can stop at the end of any month. We recommend at least 3 months, because that’s usually how long before Durban businesses start to see improvements. Google needs time to find the new pages, show them and work out where they belong, and the first month mostly goes on fixes.
+  a: No. Stop whenever you like, at the end of a month. We recommend at least 3 months, which is usually how long before you start to see improvements. A new Umhlanga or Ballito page has to be found and shown for a while before it settles in the results.
 - q: Should we do SEO or Google Ads in Durban?
-  a: Ads can put you at the top of a search in Umhlanga tomorrow, and they stop the day you stop paying. SEO takes months, and the pages keep working after they’re built. If you need calls this month, start with ads and build the SEO alongside them.
-- q: Can you do SEO on our existing website?
-  a: Usually, yes. We look at the site first and tell you what we’d fix. If the site is too slow or too hard to change, we’ll say so, because a new [website](/websites) can cost less than months of patching.
+  a: Ads can put you at the top of a search in Umhlanga tomorrow, and they stop the day you stop paying. SEO is slower, and what it builds stays on your site. If you need calls this month, start with ads and build the SEO alongside them.
+- q: Can you work on the website we already have?
+  a: In most cases. We start with a look at the site and a list of what we’d fix. If it’s too slow, or built in a way that makes changes painful, we’ll say so, since a new [website](/websites) can cost less than months of patching.
 - q: Do we need separate pages for the North Coast and the South Coast?
   a: If you work on both, yes. Someone in Ballito and someone in Amanzimtoti search differently and see different businesses. One page each, with real jobs and the suburbs you cover, gives you a fair chance in both places.
 related:
@@ -176,4 +176,4 @@ related:
 - seo-johannesburg
 cta:
   h2: Tell us about your Durban business
-  text: What you sell and which parts of Durban you cover. We’ll tell you what we’d fix first and the monthly price, before anything starts.
+  text: Send what you sell and which parts of Durban you cover. We’ll come back with what needs doing first and a monthly price, before anything starts.

@@ -11,7 +11,7 @@ areas:
 - Bellville
 - Durbanville
 - Somerset West
-lede: When someone in Claremont or Durbanville searches for what you do, you want them to find you first. Renovo Studio is an SEO company in Cape Town, founded by Matthew Rissik. Each month we build pages for the parts of the city you cover, look after your Google Business Profile and send you a report, and you’ll know the monthly price before anything starts.
+lede: When someone in Claremont or Durbanville searches for what you do, you want them to find you first. Renovo Studio is an SEO company in Cape Town, founded by Matthew Rissik. Each month we build pages for the parts of the city you cover, look after your Google Business Profile and send you a report. You’ll know the monthly price before anything starts.
 search:
   query: electrician durbanville
   title: Electrician in Durbanville · Call now
@@ -62,7 +62,7 @@ monthly:
 
     SEO starts from R600 a month, and we agree the exact price before anything starts. It depends on how many services and areas you want covered and how much the site needs fixing first. We can’t promise rankings, because Google decides those, but you’ll see every piece of work we do in the report.
 
-    There’s no minimum term. We do recommend giving it at least 3 months, because that’s usually how long it takes before you start to see improvements in Search Console.
+    There’s no minimum term, and you can stop after any month. We’d still give it at least 3 months, since the first month goes mostly on fixes and improvements usually take about that long to show in Search Console.
   figure:
     type: months
 sections:
@@ -82,18 +82,18 @@ sections:
     | Blouberg and Milnerton | Milnerton, Table View, Parklands, Bloubergstrand | pool cleaning table view |
     | South Peninsula | Muizenberg, Kalk Bay, Fish Hoek, Noordhoek | vet fish hoek |
 
-    The searches in the table are examples. Before we build anything for you, we check what your own customers type in the areas you serve.
+    The searches in the table are examples. Your own customers may word things differently, and we check that before building anything.
 
     You don’t need a page for every row. Most businesses need two or three: the areas that already send you work, and the one you’d like more work from.
-- h2: Which searches we start with
+- h2: Which Cape Town searches we start with
   body: |
     The biggest search in your trade is usually the city name: “electrician cape town”. It’s also the hardest to win, because every electrician in the city wants it, along with the directories and the big franchises.
 
-    So we don’t start there. We start with the searches your customers make that a small business can realistically win. They’re usually a service plus a suburb, like “electrician durbanville”, or a specific job, like “db board replacement durbanville” or “coc certificate bellville”. Fewer people type each of these, but the people who do are close by and ready to book. Most of them want someone this week.
+    We start with the searches a small business can realistically win. They’re usually a service plus a suburb, like “electrician durbanville”, or a specific job, like “db board replacement durbanville” or “coc certificate bellville”. Fewer people type each of these, but the people who do are close by and ready to book. Most of them want someone this week.
 
     A handful of those pages, each doing well, tends to bring more calls than one page sitting on page three for the city search. Once they’re working, we look at the bigger searches, if they’re worth it for you at all.
 
-    The chart shows how we sort them. Before any work starts, we check what your own customers type in the areas you serve, and the first month’s plan comes from that.
+    The chart plots how often each search is typed against how hard it is to win. Your first month’s plan comes from the same sort, done on your trade and your suburbs.
   figure:
     type: matrix
     searches:
@@ -138,7 +138,7 @@ sections:
     far: Sea Point
 - h2: Working with an SEO company in Cape Town
   body: |
-    We’re based in Cape Town, so the area pages on your site are written by someone who knows where Tokai ends and Constantia begins. We lead the work and bring in specialist writers or developers when a job needs them.
+    We’re based in Cape Town, so the area pages on your site are written by people who know where Tokai ends and Constantia begins. We run the work ourselves and bring in specialist writers or developers when a job calls for it.
 
     To start, we need access to your website, Google Search Console and your Google Business Profile. Then we send you a plan for the first month and the monthly price. Nothing starts until you’ve agreed to both.
 
@@ -150,9 +150,9 @@ faqs:
 - q: How much does SEO cost in Cape Town?
   a: SEO starts from R600 a month. The exact price depends on how many services and areas you want covered and how much the site needs fixing first. A plumber who covers the Northern Suburbs needs less than a clinic with branches in three areas. You get the monthly price before any work starts.
 - q: Do you guarantee rankings?
-  a: No. Google decides who ranks, and it changes how it decides all the time, so nobody can honestly promise you a position. What we can promise is the work each month, and we’ll show you what Search Console says about it.
+  a: No. Google decides who ranks, and it changes how it decides all the time, so nobody can honestly promise you a position. We can promise the work each month, and we’ll show you what Search Console says about it.
 - q: Is there a minimum term?
-  a: No. You can stop at the end of any month. We recommend at least 3 months, because that’s usually how long before you start to see improvements. Google needs time to find the new pages, show them and work out where they belong, and the first month mostly goes on fixes.
+  a: No. You can stop at the end of any month. We recommend at least 3 months, because that’s usually how long before you start to see improvements. New area pages need a few weeks before Google settles on where they rank, and month one is mostly spent fixing what’s already there.
 - q: Should we do SEO or Google Ads in Cape Town?
   a: Ads put you at the top from the day they go live and stop the day you stop paying. SEO is slower, and the pages keep working once they’re built. If you need calls this month, run ads. Many businesses run a small ads budget while SEO builds up.
 - q: Can you do SEO on our existing website?
