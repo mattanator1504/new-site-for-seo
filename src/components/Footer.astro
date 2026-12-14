@@ -1,13 +1,16 @@
 ---
-import { EMAIL, FOOTER_SEO, FOOTER_WEB } from '../data/offer';
+/** Site footer. Landing pages aren't listed here (there could be any number, in any country):
+ * they're on /locations, which the footer links to. */
+import { EMAIL, PROJECTS } from '../data/offer';
 import { waLink } from '../lib/site';
 const wa = waLink();
+const studies = PROJECTS.filter((p) => p.study);
 ---
 <footer class="site-foot"><div class="wrap foot-grid">
 <div><img src="/assets/img/renovo-logo.webp" width="131" height="40" alt="Renovo Studio" loading="lazy">
 <p>A web design and SEO agency for B2B and B2C businesses. Founded by Matthew Rissik, based in Cape Town.</p>
 <ul class="plain"><li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>{wa && <li><a href={wa} target="_blank" rel="noopener">WhatsApp</a></li>}</ul></div>
-<div><p class="foot-h">Websites in South Africa</p><ul class="plain">{FOOTER_WEB.map(([s, n]) => <li><a href={`/${s}`}>{n}</a></li>)}</ul></div>
-<div><p class="foot-h">SEO in South Africa</p><ul class="plain">{FOOTER_SEO.map(([s, n]) => <li><a href={`/${s}`}>{s === 'seo-south-africa' ? 'Nationwide' : n}</a></li>)}</ul></div>
-<div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/work">Work</a></li><li><a href="/about">About us</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+<div><p class="foot-h">Services</p><ul class="plain"><li><a href="/websites">Website design</a></li><li><a href="/seo">SEO</a></li><li><a href="/locations">Locations</a></li></ul></div>
+<div><p class="foot-h">Case studies</p><ul class="plain">{studies.map((p) => <li><a href={`/work/${p.slug}`}>{p.name}</a></li>)}<li><a href="/work">All our work</a></li></ul></div>
+<div><p class="foot-h">Renovo Studio</p><ul class="plain"><li><a href="/about">About us</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Get started</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
 </div><div class="wrap foot-base"><p>© {new Date().getFullYear()} Renovo Studio</p></div></footer>

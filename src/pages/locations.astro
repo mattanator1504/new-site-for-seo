@@ -1,0 +1,20 @@
+---
+/** Every landing page, grouped by country. The footer links here instead of listing them. */
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { CORE } from '../data/core';
+import { landingLink, landingsByCountry } from '../lib/pages';
+const groups = await landingsByCountry();
+const list = groups.flatMap(([, es]) => es.map((e) => ({ name: landingLink(e), url: '/' + e.id, description: e.data.description })));
+---
+<Base page={{ ...CORE.locations, list }}>
+<section class="hero"><div class="wrap narrow">
+<h1>Locations</h1>
+<p class="lede">We work with businesses anywhere, over WhatsApp, email and video calls. Some places have a page of their own, with local examples and, where we have them, local prices.</p>
+</div></section>
+{groups.map(([country, es]) => (
+<section class="tight-list"><div class="wrap"><h2 class="h3">{country}</h2>
+<ul class="loc-list">{es.map((e) => <li><a href={`/${e.id}`}><b>{landingLink(e)}</b><span>{e.data.description}</span></a></li>)}</ul>
+</div></section>))}
+<CtaBand h2="Not on the list?" text="It doesn’t matter where you are. Tell us what you do and where you work, and we’ll send you a fixed price." />
+</Base>

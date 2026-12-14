@@ -98,21 +98,6 @@ export const PROJECTS: Project[] = [
 /** The four live sites shown big on the home, websites and work pages (2×2). */
 export const FEATURED = ['browns-picture-hanging', 'mahn-group', 'jb-custom-design', 'wayland-kitchens'];
 
-/** The South African landing pages, linked from the footer and the websites and SEO pages
- * by place name only (the keywords stay on the landing pages themselves). */
-export const FOOTER_WEB: [string, string][] = [
-  ['website-design-cape-town', 'Cape Town'],
-  ['web-design-pretoria', 'Pretoria'],
-  ['web-design-sandton', 'Sandton'],
-  ['website-design-durban', 'Durban'],
-];
-export const FOOTER_SEO: [string, string][] = [
-  ['seo-cape-town', 'Cape Town'],
-  ['seo-johannesburg', 'Johannesburg'],
-  ['seo-durban', 'Durban'],
-  ['seo-south-africa', 'South Africa'],
-];
-
 export function blockers(): string[] {
   const out: string[] = [];
   if (!WHATSAPP) out.push("WhatsApp number (src/data/offer.ts WHATSAPP). CTAs point to /contact and email until it's set.");
