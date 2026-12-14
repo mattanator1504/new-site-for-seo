@@ -73,6 +73,8 @@ export const SILVER = {
 export interface Project {
   slug: string; name: string; sector: string; note: string;
   url?: string; video?: boolean; preview?: boolean; kind?: string;
+  /** Full-page screenshot at /assets/img/work/<slug>-page.webp: the tile scrolls it on hover. */
+  page?: { w: number; h: number };
 }
 /** Projects as listed on matthewrissik.com/projects. Silver Solutions is never linked (domain hijacked). */
 export const PROJECTS: Project[] = [
@@ -80,13 +82,12 @@ export const PROJECTS: Project[] = [
   { slug: 'mahn-group', video: true, name: 'The M.A.H.N Group', sector: 'Construction', preview: true, note: 'Website for a San Antonio builder of custom homes, rentals and commercial projects.', url: 'https://www.mahnconstruction.com/' },
   { slug: 'jb-custom-design', video: true, name: 'JB Custom Design', sector: 'Cabinetry and interiors', preview: true, note: 'Website for a Las Vegas custom cabinetry and interior design studio.', url: 'https://www.jbcustomdesign.com/' },
   { slug: 'extreme-makeover', video: true, name: 'Extreme Makeover', sector: 'Home repair', preview: true, note: 'Website for a Pelham, NH contractor doing remodels, repairs and decks.', url: 'https://www.extrememakeovercustomhomerepair.com/' },
-  { slug: 'cape-town-dentist', name: 'Cape Town Dentist', sector: 'Dental', note: 'Website for an emergency dental practice in Cape Town.' },
-  { slug: 'silver-solutions', name: 'Silver Solutions Logistics', sector: 'Logistics', note: 'A logistics website redesign that leads with the company’s main services, with a simple quote request.' },
+  { slug: 'cape-town-dentist', page: { w: 332, h: 2000 }, name: 'Cape Town Dentist', sector: 'Dental', note: 'Website for an emergency dental practice in Cape Town.' },
+  { slug: 'silver-solutions', page: { w: 445, h: 2000 }, name: 'Silver Solutions Logistics', sector: 'Logistics', note: 'A logistics website redesign that leads with the company’s main services, with a simple quote request.' },
   { slug: 'karpel-associates', video: true, name: 'Karpel Associates', sector: 'Executive search', note: 'Website for an executive search firm that recruits for renewable energy.', url: 'https://karpelassociates.com/' },
   { slug: 'a-better-quality-roofing', video: true, name: 'A Better Quality Roofing', sector: 'Roofing', note: 'Website for a roofing company serving the St. Louis metro area and Illinois.', url: 'https://www.abetterqualityroofingllc.com/' },
   { slug: 'wayland-kitchens', video: true, name: 'Wayland Kitchens & Baths', sector: 'Kitchens and baths', note: 'Website for a kitchen and bath remodelling company in Needham, Massachusetts.', url: 'https://waylandkitchens.com/' },
-  { slug: 'lloyds-global-logistics', name: 'Lloyd’s Global Logistics', sector: 'Logistics', kind: 'Website and SEO', note: 'Website and SEO for a logistics company.' },
-  { slug: 'ramjee-aesthetics', name: 'Ramjee Aesthetics', sector: 'Medical aesthetics', note: 'Website for a medical aesthetics clinic, with online booking.' },
+  { slug: 'lloyds-global-logistics', page: { w: 304, h: 2000 }, name: 'Lloyd’s Global Logistics', sector: 'Logistics', kind: 'Website and SEO', note: 'Website and SEO for a logistics company.' },
   { slug: 'mike-k-realtor', video: true, name: 'Mike K Realtor', sector: 'Real estate', note: 'A brand website for a new real estate agent.' },
   { slug: 'fractional-ceo', video: true, name: 'Fractional CEO', sector: 'Consulting', kind: 'Website and SEO', note: 'A launch website and SEO plan for a new fractional executive firm.' },
 ];

@@ -19,3 +19,11 @@ document.querySelectorAll<HTMLVideoElement>('video[data-src]').forEach((v) => {
     t.addEventListener('mouseleave', () => { v.pause(); (v.parentNode as HTMLElement).classList.remove('on'); });
   } else io.observe(v);
 });
+
+// Full-page screenshots scroll on hover (CSS); on touch screens they scroll once in view.
+if (!rm && !hov) {
+  const so = new IntersectionObserver((es) => es.forEach((e) => {
+    (e.target.parentNode as HTMLElement).classList.toggle('on', e.isIntersecting);
+  }), { threshold: 0.6 });
+  document.querySelectorAll('img[data-scroll]').forEach((i) => so.observe(i));
+}
