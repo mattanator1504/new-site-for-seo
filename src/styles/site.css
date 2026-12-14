@@ -100,7 +100,7 @@ a:hover>.ic,button:hover>.ic{transform:translateX(3px)}
 @media (min-width:900px){
  main section:not(.hero):not(.closer):not(.tight) .wrap.narrow{max-width:var(--max);display:grid;grid-auto-rows:min-content;grid-template-columns:minmax(220px,4fr) minmax(0,8fr);column-gap:clamp(32px,5vw,96px)}
  main section:not(.hero):not(.closer):not(.tight) .wrap.narrow>*{grid-column:2;min-width:0}
- main section:not(.hero):not(.closer):not(.tight) .wrap.narrow>h2:first-child{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:120px;font-size:clamp(1.9rem,2.8vw,2.8rem)}
+ main section:not(.hero):not(.closer):not(.tight):not(.study-body) .wrap.narrow>h2:first-child{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:120px;font-size:clamp(1.9rem,2.8vw,2.8rem)}
 }
 
 /* tables */
@@ -585,3 +585,27 @@ section.tight p{font-size:clamp(1.12rem,1.5vw,1.36rem);line-height:1.5;color:var
  .fgm-dot{font-size:.76rem}
  .fgm-easy{justify-content:flex-start;align-items:flex-end;padding:6px 8px}
 }
+
+/* Work tiles: case study and live-site links */
+.tile p.tile-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:.7em 0 0;color:var(--ink)}
+.tile-link{color:inherit;text-decoration:none}.tile-link:hover{text-decoration:underline;text-underline-offset:.2em}
+
+/* Case studies (/work/<slug>) */
+.study-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.study-head .lede{margin:0}
+.study-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0 28px;margin:clamp(2em,4vw,3.2em) 0 0;border-top:1px solid var(--line)}
+.study-facts div{padding:16px 0 0}
+.study-facts dt{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:max(12.8px,.72rem);color:var(--muted)}
+.study-facts dd{margin:6px 0 0;font-size:1.02rem;line-height:1.4}
+.study-facts a{color:var(--ink)}
+.study-media{padding-top:0}
+.study-scroll img{aspect-ratio:16/10;object-fit:cover;object-position:50% 0;transition:object-position 1.4s var(--ease)}
+.study-scroll.on img{object-position:50% 100%;transition:object-position 16s cubic-bezier(.45,0,.55,1)}
+@media (hover:hover){.study-scroll:hover img{object-position:50% 100%;transition:object-position 16s cubic-bezier(.45,0,.55,1)}}
+@media (prefers-reduced-motion:reduce){.study-scroll img{transition:none!important;object-position:50% 0!important}}
+.study-gsc{margin-top:2.4em}
+@media (max-width:860px){.study-head{grid-template-columns:1fr}}
+/* the case study body keeps the right-hand column; its first heading isn't a section label */
+main section.study-body .wrap.narrow>h2:first-child{font-size:clamp(1.7rem,2.6vw,2.4rem);margin-top:0}
+.study-head h1{font-size:clamp(2.4rem,4.6vw,4.3rem)}
+.frame-bar span{letter-spacing:.04em}

@@ -20,10 +20,11 @@ document.querySelectorAll<HTMLVideoElement>('video[data-src]').forEach((v) => {
   } else io.observe(v);
 });
 
-// Full-page screenshots scroll on hover (CSS); on touch screens they scroll once in view.
-if (!rm && !hov) {
+// Full-page screenshots scroll on hover (CSS); on touch screens, and for the big one on a case
+// study (data-scroll="auto"), they scroll once in view.
+if (!rm) {
   const so = new IntersectionObserver((es) => es.forEach((e) => {
     (e.target.parentNode as HTMLElement).classList.toggle('on', e.isIntersecting);
   }), { threshold: 0.6 });
-  document.querySelectorAll('img[data-scroll]').forEach((i) => so.observe(i));
+  document.querySelectorAll<HTMLElement>('img[data-scroll]').forEach((i) => { if (!hov || i.dataset.scroll === 'auto') so.observe(i); });
 }

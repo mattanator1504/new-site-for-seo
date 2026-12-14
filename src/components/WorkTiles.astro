@@ -4,6 +4,7 @@
  * way; the rest show their logo. */
 import { PROJECTS } from '../data/offer';
 import External from './icons/External.astro';
+import Arrow from './icons/Arrow.astro';
 interface Props { slugs?: string[]; headingLevel?: number; exclude?: string[] }
 const { slugs, headingLevel = 3, exclude } = Astro.props;
 let items = slugs ? slugs.map((s) => PROJECTS.find((p) => p.slug === s)!) : PROJECTS;
@@ -20,7 +21,7 @@ const H = `h${headingLevel}`;
     : w.video
     ? <><img src={`${prev}-600.webp`} srcset={`${prev}-600.webp 600w, ${prev}.webp 960w`} sizes="(min-width: 900px) 360px, 92vw" width="960" height="600" alt={`${w.name} website home page`} loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src={`/assets/video/${w.slug}.mp4`} data-hover aria-hidden="true" tabindex="-1"></video></>
     : <img src={`${card}.webp`} srcset={`${card}-480.webp 480w, ${card}.webp 800w`} sizes="(min-width: 900px) 360px, 92vw" width="800" height="600" alt={`${w.name} logo`} loading="lazy" decoding="async">}</div>
-  <H>{w.name}</H><p>{w.kind ?? 'Website'} · {w.sector}</p>{w.url && <a class="visit" href={w.url} target="_blank" rel="noopener">Visit the site <External /><span class="sr"> ({w.name}, opens in a new tab)</span></a>}</li>
+  <H>{w.study ? <a class="tile-link" href={`/work/${w.slug}`}>{w.name}</a> : w.name}</H><p>{w.kind ?? 'Website'} · {w.sector}</p><p class="tile-links">{w.study && <a class="visit" href={`/work/${w.slug}`}>Read the case study <Arrow /></a>}{w.url && <a class="visit" href={w.url} target="_blank" rel="noopener">Visit the site <External /><span class="sr"> ({w.name}, opens in a new tab)</span></a>}</p></li>
   );
 })}</ul>
 <script src="../scripts/video.ts"></script>

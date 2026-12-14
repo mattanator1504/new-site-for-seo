@@ -69,4 +69,25 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { landing, blog };
+/** Case studies at /work/<slug>: the file name is a project slug in PROJECTS (src/data/offer.ts).
+ * Markdown body; the facts strip, lede and closing band in the front matter. */
+const work = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/work' }),
+  schema: z.object({
+    keyword: z.string(),
+    title: z.string().min(20).max(65),
+    description: z.string().min(110).max(165),
+    h1: z.string(),
+    lede: z.string(),
+    /** One line for the tile and the ItemList on /work. */
+    summary: z.string(),
+    facts: z.array(z.tuple([z.string(), z.string()])).min(2).max(4),
+    /** Show the Silver Solutions Search Console panel after the body. */
+    gsc: z.boolean().default(false),
+    published: z.string(),
+    updated: z.string(),
+    cta: z.object({ h2: z.string(), text: z.string() }),
+  }),
+});
+
+export const collections = { landing, blog, work };

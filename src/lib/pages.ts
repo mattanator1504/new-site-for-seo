@@ -6,6 +6,7 @@ import type { PageMeta } from './types';
 
 export type Landing = CollectionEntry<'landing'>;
 export type Post = CollectionEntry<'blog'>;
+export type Study = CollectionEntry<'work'>;
 
 export function landingMeta(e: Landing): PageMeta {
   const p = e.data;
@@ -28,15 +29,26 @@ export function postMeta(e: Post): PageMeta {
   };
 }
 
+export function studyMeta(e: Study): PageMeta {
+  const p = e.data;
+  return {
+    path: '/work/' + e.id, title: p.title, description: p.description, h1: p.h1, keyword: p.keyword,
+    priority: '0.6', updated: p.updated, nav: '/work', summary: p.summary, ogSub: OG_SUB,
+    study: { slug: e.id, published: p.published },
+  };
+}
+
 const byId = <T extends { id: string }>(a: T, b: T) => a.id.localeCompare(b.id);
 export const landings = async () => (await getCollection('landing')).sort(byId);
 export const posts = async () => (await getCollection('blog')).sort(byId);
+export const studies = async () => (await getCollection('work')).sort(byId);
 
 /** Every page, in sitemap order. Throws if a primary keyword is used twice. */
 export async function allPages(): Promise<PageMeta[]> {
   const pages = [
     ...(await landings()).map(landingMeta),
     ...(await posts()).map(postMeta),
+    ...(await studies()).map(studyMeta),
     ...Object.values(CORE),
   ];
   const used = new Map<string, string>();
