@@ -27,7 +27,7 @@ glance:
 - label: Areas
   value: Sandton, Rivonia, Bryanston, Morningside, Sunninghill, Fourways, plus Rosebank, Randburg and Midrand
 - label: Meetings
-  value: WhatsApp, a call or email, between your meetings. Same time zone.
+  value: WhatsApp, a call or email, fitted in between your meetings
 problem:
   h2: How a Sandton buyer chooses a firm
   body: |
