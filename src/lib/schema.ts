@@ -14,9 +14,9 @@ export function schemaGraph(page: PageMeta): Node[] {
     founder: { '@id': SITE + '/#matthew' },
     // Based in Cape Town (no street address published); works with businesses in South Africa and abroad.
     address: { '@type': 'PostalAddress', addressLocality: 'Cape Town', addressRegion: 'Western Cape', addressCountry: 'ZA' },
-    areaServed: [{ '@type': 'Country', name: 'South Africa' }, 'Worldwide'],
+    areaServed: ['Worldwide', { '@type': 'Country', name: 'South Africa' }],
     knowsAbout: ['Website design', 'Search engine optimisation', 'Local SEO', 'Google Business Profile', 'Small business websites'],
-    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: EMAIL, availableLanguage: 'en', areaServed: 'ZA' },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: EMAIL, availableLanguage: 'en' },
   };
   if (ORG_SAME_AS.length) org.sameAs = ORG_SAME_AS;
   if (WHATSAPP) (org.contactPoint as Node).telephone = '+' + WHATSAPP;
@@ -28,11 +28,12 @@ export function schemaGraph(page: PageMeta): Node[] {
     knowsAbout: ['Website design', 'Search engine optimisation', 'Local SEO'],
     sameAs: PERSON_SAME_AS,
   };
-  const website: Node = { '@type': 'WebSite', '@id': SITE + '/#website', name: 'Renovo Studio', url: SITE + '/', publisher: { '@id': SITE + '/#org' }, inLanguage: 'en-ZA' };
+  const website: Node = { '@type': 'WebSite', '@id': SITE + '/#website', name: 'Renovo Studio', url: SITE + '/', publisher: { '@id': SITE + '/#org' }, inLanguage: 'en' };
   const url = urlFor(page.path);
+  const lang = page.market === 'za' ? 'en-ZA' : 'en';
   const webpage: Node = {
     '@type': page.pageType ?? 'WebPage', '@id': url + '#page', url, name: page.title, description: page.description,
-    isPartOf: { '@id': SITE + '/#website' }, inLanguage: 'en-ZA', about: { '@id': SITE + '/#org' }, dateModified: page.updated,
+    isPartOf: { '@id': SITE + '/#website' }, inLanguage: lang, about: { '@id': SITE + '/#org' }, dateModified: page.updated,
     primaryImageOfPage: { '@type': 'ImageObject', url: SITE + ogPath(page), width: 1200, height: 630 },
   };
   if (page.pageType === 'AboutPage' || page.pageType === 'ContactPage') webpage.mainEntity = { '@id': SITE + '/#org' };
@@ -87,7 +88,7 @@ export function schemaGraph(page: PageMeta): Node[] {
       '@type': 'Article', '@id': url + '#study', headline: page.h1, description: page.description,
       author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' },
       datePublished: page.study.published, dateModified: page.updated, mainEntityOfPage: { '@id': url + '#page' },
-      image: SITE + ogPath(page), inLanguage: 'en-ZA', isPartOf: { '@id': SITE + '/work#page' },
+      image: SITE + ogPath(page), inLanguage: lang, isPartOf: { '@id': SITE + '/work#page' },
       about: { '@type': p.url ? 'WebSite' : 'CreativeWork', name: p.name, genre: p.sector, creator: { '@id': SITE + '/#org' }, ...(p.url ? { url: p.url } : {}) },
     });
   }
@@ -96,7 +97,7 @@ export function schemaGraph(page: PageMeta): Node[] {
       '@type': 'BlogPosting', '@id': url + '#post', headline: page.h1, description: page.description,
       author: { '@id': SITE + '/#matthew' }, publisher: { '@id': SITE + '/#org' },
       datePublished: page.post.published, dateModified: page.post.updated, mainEntityOfPage: { '@id': url + '#page' },
-      image: SITE + ogPath(page), inLanguage: 'en-ZA', isPartOf: { '@id': SITE + '/blog#page' },
+      image: SITE + ogPath(page), inLanguage: lang, isPartOf: { '@id': SITE + '/blog#page' },
       about: page.keyword ? { '@type': 'Thing', name: page.keyword } : undefined,
     });
   }

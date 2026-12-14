@@ -2,23 +2,21 @@
  * Meta and FAQs for the core pages: home, websites, SEO, work, about, contact, privacy, blog, 404.
  * These are read by businesses anywhere, so they carry no prices. The page bodies are in src/pages/.
  */
-import { FOOTER_SEO, FOOTER_WEB, OG_SUB } from './offer';
+import { OG_SUB } from './offer';
 import { TODAY } from '../lib/site';
 import type { Faq, PageMeta } from '../lib/types';
 
-const zaWeb = FOOTER_WEB.map(([s, n]) => `[${n}](/${s})`).join(', ');
-const zaSeo = FOOTER_SEO.filter(([s]) => s !== 'seo-south-africa').map(([s, n]) => `[${n}](/${s})`).join(', ');
 
 export const homeFaqs: Faq[] = [
-  { q: 'How much does a website cost?', a: 'It depends on how many pages you need, and you get a fixed price before any work starts. If you’re in South Africa, rand prices are on the city pages: ' + zaWeb + '.' },
+  { q: 'How much does a website cost?', a: 'It depends on how many pages you need, and you get a fixed price before any work starts.' },
   { q: 'How long does it take?', a: 'Most sites are ready in 1–3 days once we know what you do, where you work and how customers should get hold of you. Photos and a logo help, but you can send those later.' },
   { q: 'Will our site show up on Google?', a: 'We build every site so Google can understand it, with a page for each service and the areas you work in. We can’t promise a ranking, and nobody honest can. If you want to show up for more searches over time, that’s what [SEO](/seo) is for.' },
   { q: 'Is hosting included?', a: 'Yes. Hosting is free for as long as your site is with us. We set it up as part of the build, so your site goes live the day it’s finished.' },
-  { q: 'Do you work with businesses outside South Africa?', a: 'Yes. We’re based in Cape Town and work with clients in South Africa and the US. Everything happens over WhatsApp, email or video calls, so being in a different city or country isn’t a problem.' },
+  { q: 'Do you work with businesses in other countries?', a: 'Yes. Our clients so far are in the US and South Africa. Everything happens over WhatsApp, email or video calls, so which city or country you’re in makes no difference to the work.' },
 ];
 
 export const webFaqs: Faq[] = [
-  { q: 'How much does a website cost?', a: 'It depends on how many pages you need. Tell us what you offer and where, and we’ll come back with a fixed price before any work starts. If you’re in South Africa, rand pricing is on the city pages: ' + zaWeb + '.' },
+  { q: 'How much does a website cost?', a: 'It depends on how many pages you need. Tell us what you offer and where, and we’ll come back with a fixed price before any work starts.' },
   { q: 'How can it be done in 1–3 days?', a: 'Websites usually take weeks because the owner has to write the text and find photos first. We write the words, and photos can come later, so once we know what you do and where, we can start building.' },
   { q: 'What do we need to send you?', a: 'Just the basics: what you do, where you work, how customers should contact you, and any photos or a logo you have. We’ll write the text. No photos yet? That’s fine, we can work around it.' },
   { q: 'Will our site show up on Google?', a: 'We build every site so Google can understand it, with a page for each service and the areas you cover. We can’t promise a ranking. If you want to show up for more searches later, have a look at [SEO](/seo).' },
@@ -28,7 +26,7 @@ export const webFaqs: Faq[] = [
 
 export const seoFaqs: Faq[] = [
   { q: 'How long does SEO take?', a: 'Usually a few months. Google can find a new page within days, but moving up for searches other businesses want takes steady work. Your monthly report shows what’s been done in the meantime. There’s no minimum term. We recommend at least 3 months before you judge the results.' },
-  { q: 'How much does SEO cost?', a: 'It depends on how many services and areas you want to cover. You’ll get a monthly price before we start. South African businesses can see rand pricing on the city pages: ' + zaSeo + '.' },
+  { q: 'How much does SEO cost?', a: 'It depends on how many services and areas you want to cover. You’ll get a monthly price before we start.' },
   { q: 'Can you guarantee we’ll rank first?', a: 'No. Google decides rankings, so anyone promising a specific position is guessing. We promise the work: new pages, fixes and a report every month.' },
   { q: 'Should we do SEO or Google Ads?', a: 'Ads put you at the top straight away, but they stop as soon as you stop paying. SEO takes longer, and the pages keep working for you afterwards. Some businesses run ads while their SEO builds up.' },
   { q: 'Can you work on our existing website?', a: 'Usually, yes. We’ll take a look first and tell you what we’d fix. If the site itself is holding you back, we’ll tell you that too, since sometimes a rebuild costs less than patching an old site.' },
@@ -38,7 +36,7 @@ const base = { updated: TODAY, ogSub: OG_SUB };
 
 export const CORE: Record<string, PageMeta> = {
   home: { ...base, path: '/', title: 'Websites and SEO for Small Businesses | Renovo Studio',
-    description: 'Websites and SEO for small businesses in South Africa and the US. Most sites are live in 1–3 days, with a fixed price agreed before any work starts.',
+    description: 'Websites and SEO for small businesses, wherever you are. Most sites are live in 1–3 days, with a fixed price agreed before any work starts.',
     h1: 'A new website by the end of the week', ogTitle: 'A new website by the end of the week', faqs: homeFaqs,
     keyword: 'websites and seo for small businesses', priority: '1.0', service: { name: 'Website design', type: 'Website design' } },
   websites: { ...base, path: '/websites', title: 'Small Business Websites · Live in 1–3 Days | Renovo Studio',

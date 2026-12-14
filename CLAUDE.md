@@ -12,7 +12,7 @@
 
 ## Prices (South African city pages only)
 - Websites R999 (3–5 pages) and R1,799 (up to 10), custom above that. Hosting is free while the client stays with Renovo. SEO from R600 a month. All in `src/data/offer.ts`.
-- Renovo also sells to businesses abroad, so the **core pages (home, websites, SEO, work, about, contact) carry no prices**. They say "fixed price, agreed before any work starts" and point South African visitors to the city pages.
+- Renovo sells to businesses anywhere, so the **core pages (home, websites, SEO, work, about, contact) carry no prices and aren't aimed at South Africa** (owner, 14 Dec 2026): no SA city chips, no "rand prices are on the city pages" lines, no SA suburbs in examples. They say "fixed price, agreed before any work starts". The SA landing pages are linked from the footer ("Websites in South Africa", "SEO in South Africa") and use `lang="en-ZA"`; everything else is `en`.
 - Rand prices appear only on South African landing pages (`src/content/landing/*.yaml`, `market: za`, the default) and the SA cost guide. For a landing page aimed at anyone else set `market: intl` (and its own `facts`); the build then leaves out the price cards, hosting row, rand facts and price schema.
 - The platform isn't WordPress and doesn't matter to clients. Never say sites are built on WordPress.
 

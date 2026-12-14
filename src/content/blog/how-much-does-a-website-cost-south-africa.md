@@ -1,4 +1,5 @@
 ---
+market: za
 keyword: how much does a website cost in south africa
 title: How Much Does a Website Cost in South Africa? Rand Prices
 description: How much does a website cost in South Africa? Builders, freelancers and agencies compared, plus the domain, hosting and email costs, with sourced rand prices.

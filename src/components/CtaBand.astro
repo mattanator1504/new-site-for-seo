@@ -4,14 +4,14 @@ import { CTA, EMAIL } from '../data/offer';
 import { inline } from '../lib/markup';
 import { waLink } from '../lib/site';
 import Arrow from './icons/Arrow.astro';
-interface Props { h2: string; text: string; label?: string }
-const { h2, text, label = CTA } = Astro.props;
+interface Props { h2: string; text: string; label?: string; example?: string }
+const { h2, text, label = CTA, example = 'e.g. Electrician, and the areas you cover' } = Astro.props;
 const wa = waLink();
 ---
 <section class="closer" id="enquire"><div class="wrap closer-grid">
 <div><h2>{h2}</h2><p set:html={inline(text)} /><p class="small">{wa ? <><a href={wa}>WhatsApp us</a> or email </> : 'Or email '}<a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p></div>
 <form class="quick" data-quick action={`mailto:${EMAIL}`} method="post" enctype="text/plain">
-<label>What you do and where<input name="about" required placeholder="e.g. Electrician in Durbanville"></label>
+<label>What you do and where<input name="about" required placeholder={example}></label>
 <label>Your phone or email<input name="reply" required autocomplete="email"></label>
 <button class="btn" type="submit">{label} <Arrow /></button>
 <p class="small">This opens your email app with your message filled in. Nothing is stored on this website.</p>
