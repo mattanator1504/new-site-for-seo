@@ -4,7 +4,7 @@ import Figure from './Figure.astro';
 interface Props { searches: { q: string; demand: number; competition: number }[] }
 const { searches } = Astro.props;
 ---
-<Figure cls="fg-matrix" caption="Example searches, placed by judgement rather than measured. We start in the shaded half: searches real customers make that a small business can win. The broad city search comes later, if at all.">
+<Figure cls="fg-matrix" caption="Example searches, placed by judgement rather than measured. We start in the shaded half: searches real customers make that a business like yours can win. The broad city search comes later, if at all.">
 <div class="fgm-plot">
  <div class="fgm-easy"><span class="fg-k">Start here</span></div>
  <span class="fg-k fgm-y">Harder to win</span><span class="fg-k fgm-y2">Easier to win</span>

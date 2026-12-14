@@ -60,9 +60,20 @@ export async function allPages(): Promise<PageMeta[]> {
   return pages;
 }
 
-/** Landing page names for "other pages" links. */
-export async function landingNames(): Promise<Map<string, string>> {
-  return new Map((await landings()).map((e) => [e.id, e.data.navName]));
+/** How a landing page is named in links: by what it is and where ("Websites in Durban",
+ * "SEO in Cape Town"), never by its keyword title. */
+export function landingLink(e: Landing): string {
+  const p = e.data;
+  return p.linkName ?? `${p.kind === 'seo' ? 'SEO' : 'Websites'} in ${p.place}`;
+}
+
+/** Landing pages by country, for /locations: countries A–Z, website pages before SEO pages. */
+export async function landingsByCountry(): Promise<[string, Landing[]][]> {
+  const by = new Map<string, Landing[]>();
+  for (const e of await landings()) by.set(e.data.country, [...(by.get(e.data.country) ?? []), e]);
+  const order = (e: Landing) => (e.data.kind === 'web' ? 0 : 1) + (e.data.linkName ? 2 : 0);
+  return [...by.entries()].sort(([a], [b]) => a.localeCompare(b))
+    .map(([c, es]) => [c, es.sort((x, y) => order(x) - order(y) || x.data.place.localeCompare(y.data.place))]);
 }
 
 export function ogPath(p: PageMeta): string {

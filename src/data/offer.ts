@@ -18,9 +18,9 @@ export const US_CHARTS_OK = false; // ⚠ Extreme Makeover / JB Custom Design / 
 export const CTA = 'Get your website started';
 
 export const ORG_DESCRIPTION =
-  'A web design and SEO agency for small businesses, founded by Matthew Rissik and based in Cape Town. ' +
+  'A web design and SEO agency for B2B and B2C businesses, founded by Matthew Rissik and based in Cape Town. ' +
   'Websites built in 1–3 days at a fixed price agreed before any work starts.';
-export const OG_SUB = 'Renovo Studio · websites and SEO for small businesses';
+export const OG_SUB = 'Renovo Studio · web design and SEO for B2B and B2C';
 export const OG_SUB_ZA = 'Renovo Studio · websites from R999, live in 1–3 days'; // SA landing pages
 export const OG_SUB_BLOG = 'Renovo Studio blog · by Matthew Rissik';
 export const ORG_SAME_AS: string[] = []; // add Google Business Profile, Clutch, GoodFirms etc. as they go live
@@ -97,21 +97,6 @@ export const PROJECTS: Project[] = [
 
 /** The four live sites shown big on the home, websites and work pages (2×2). */
 export const FEATURED = ['browns-picture-hanging', 'mahn-group', 'jb-custom-design', 'wayland-kitchens'];
-
-/** The South African landing pages, linked from the footer and the websites and SEO pages
- * by place name only (the keywords stay on the landing pages themselves). */
-export const FOOTER_WEB: [string, string][] = [
-  ['website-design-cape-town', 'Cape Town'],
-  ['web-design-pretoria', 'Pretoria'],
-  ['web-design-sandton', 'Sandton'],
-  ['website-design-durban', 'Durban'],
-];
-export const FOOTER_SEO: [string, string][] = [
-  ['seo-cape-town', 'Cape Town'],
-  ['seo-johannesburg', 'Johannesburg'],
-  ['seo-durban', 'Durban'],
-  ['seo-south-africa', 'South Africa'],
-];
 
 export function blockers(): string[] {
   const out: string[] = [];

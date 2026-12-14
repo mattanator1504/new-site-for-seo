@@ -609,3 +609,12 @@ section.tight p{font-size:clamp(1.12rem,1.5vw,1.36rem);line-height:1.5;color:var
 main section.study-body .wrap.narrow>h2:first-child{font-size:clamp(1.7rem,2.6vw,2.4rem);margin-top:0}
 .study-head h1{font-size:clamp(2.4rem,4.6vw,4.3rem)}
 .frame-bar span{letter-spacing:.04em}
+
+/* /locations */
+section.tight-list{padding-top:clamp(40px,4vw,64px)}
+.loc-list{list-style:none;padding:0;margin:1.2em 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 32px;border-top:1px solid var(--line)}
+.loc-list li{margin:0;border-bottom:1px solid var(--line)}
+.loc-list a{display:block;padding:18px 0 20px;color:var(--ink);text-decoration:none}
+.loc-list b{display:flex;align-items:center;gap:8px;font-weight:500;font-size:1.08rem}
+.loc-list span{display:block;margin-top:6px;color:var(--muted);font-size:.93rem;line-height:1.45}
+.loc-list a:hover b{text-decoration:underline;text-underline-offset:.2em}

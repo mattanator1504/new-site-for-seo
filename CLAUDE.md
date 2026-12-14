@@ -1,6 +1,6 @@
 # Renovo Studio (renovostudio.co)
 
-**`RENOVO-BRIEF.md` is the authority** (13 Dec 2026). Renovo sells websites to South African small businesses, with SEO alongside. It no longer sells outbound or US B2B work; those case studies 301 to matthewrissik.com/projects.
+**`RENOVO-BRIEF.md` is the authority** (13 Dec 2026), except where the owner has since overruled it. Renovo sells websites and SEO to **B2B and B2C businesses anywhere** (owner, 14 Dec 2026: not "small businesses" on the core pages). The South African landing pages still speak to SA small businesses (R999 sites). It no longer sells outbound; those case studies 301 to matthewrissik.com/projects.
 
 ## Writing
 - **"We", never "I".** Renovo Studio is an agency (owner's instruction, 13 Dec 2026; this overrides the brief's "I" rule). Matthew Rissik is named as founder in the third person (About page, note signature, author byline). Search phrases customers type, like "near me", stay as they are. Never present it as a one-man band.
@@ -12,7 +12,8 @@
 
 ## Prices (South African city pages only)
 - Websites R999 (3–5 pages) and R1,799 (up to 10), custom above that. Hosting is free while the client stays with Renovo. SEO from R600 a month. All in `src/data/offer.ts`.
-- Renovo sells to businesses anywhere, so the **core pages (home, websites, SEO, work, about, contact) carry no prices and aren't aimed at South Africa** (owner, 14 Dec 2026): no SA city chips, no "rand prices are on the city pages" lines, no SA suburbs in examples. They say "fixed price, agreed before any work starts". The SA landing pages are linked from the footer ("Websites in South Africa", "SEO in South Africa") and use `lang="en-ZA"`; everything else is `en`.
+- Renovo sells to businesses anywhere, so the **core pages (home, websites, SEO, work, about, contact) carry no prices and aren't aimed at South Africa** (owner, 14 Dec 2026): no SA city chips, no "rand prices are on the city pages" lines, no SA suburbs in examples. They say "fixed price, agreed before any work starts". South African pages use `lang="en-ZA"`; everything else is `en`.
+- **Landing pages are never listed in the footer** (owner, 14 Dec 2026: there could be any number, in any country). They are listed on `/locations`, grouped by `country` (default South Africa) and named "Websites in <place>" / "SEO in <place>" from each YAML's `place` (or `linkName` for a topic page). A new landing page needs `place`, and `country` if it isn't South African; it then appears on /locations by itself. The footer has Services (Website design, SEO, Locations), Case studies and Renovo Studio.
 - Rand prices appear only on South African landing pages (`src/content/landing/*.yaml`, `market: za`, the default) and the SA cost guide. For a landing page aimed at anyone else set `market: intl` (and its own `facts`); the build then leaves out the price cards, hosting row, rand facts and price schema.
 - The platform isn't WordPress and doesn't matter to clients. Never say sites are built on WordPress.
 

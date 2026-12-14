@@ -30,6 +30,12 @@ const landing = defineCollection({
     h1: z.string(),
     ogTitle: z.string(),
     navName: z.string(),
+    /** The city or area the page is for, as people say it ("Cape Town"). The country itself for a nationwide page. */
+    place: z.string(),
+    /** Groups the page on /locations. */
+    country: z.string().default('South Africa'),
+    /** Link text on /locations and in related links, when "Websites in <place>" doesn't fit (a topic page). */
+    linkName: z.string().optional(),
     serviceName: z.string(),
     areas: z.array(z.string()),
     areaType: z.string().default('City'),
